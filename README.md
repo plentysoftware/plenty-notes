@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Notes that are just files.</strong><br>
-  Notes that are just Markdown files you own. Free and open source, for Android.
+  Free and open source, for Android. Private by design: no account, no ads, no tracking.
 </p>
 
 <p align="center">
@@ -35,7 +35,7 @@
 
 Every note in Plenty Notes is a plain Markdown (.md) file in a folder you choose, so any app or computer can open it, today and in twenty years.
 
-> **Testing.** Plenty Notes is at version 0.2.0. It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
+> **Testing.** Plenty Notes is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
 
 ## What it does
 
@@ -47,7 +47,9 @@ Every note in Plenty Notes is a plain Markdown (.md) file in a folder you choose
 - **History**: With Plenty Connect, old versions of every note are kept for 30 days.
 - **Plenty Connect**: sync and back up with your household's own server, joined by scanning its QR code, over an encrypted link.
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
-- **Make it yours** and **Accessibility**: your colours, light, dark or true black, text size, contrast and more, the same in every Plenty app.
+- **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
+- **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
+- **For tinkerers**: save your settings as a readable JSON file, bring them into another phone, and see exactly what the app stores.
 
 ## Install
 

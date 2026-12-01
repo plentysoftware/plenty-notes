@@ -142,12 +142,22 @@ class NoteStore(private val context: Context) {
             context.contentResolver.openOutputStream(trashed.uri, "wt")!!.use { it.write(text.toByteArray()) }
         }
         find(path)?.delete()
+        family.plenty.bin.PlentyBin.markDeleted(context)
     }
 
-    /** Notes in the recycle bin: (file name, when it was deleted). */
-    fun trashed(): List<Pair<String, Long>> = root().findFile(TRASH)?.takeIf { it.isDirectory }?.listFiles()
-        ?.mapNotNull { f -> f.name?.let { n -> n to (n.substringBefore(' ').toLongOrNull() ?: f.lastModified()) } }
-        ?.sortedByDescending { it.second }.orEmpty()
+    /** Notes in the recycle bin: (file name, when it was deleted). Ones older than 30 days are deleted for good here. */
+    fun trashed(): List<Pair<String, Long>> {
+        val cutoff = System.currentTimeMillis() - family.plenty.bin.PlentyBin.DAYS * 24 * 3600_000L
+        val files = root().findFile(TRASH)?.takeIf { it.isDirectory }?.listFiles() ?: return emptyList()
+        return files.mapNotNull { f ->
+            val n = f.name ?: return@mapNotNull null
+            val at = n.substringBefore(' ').toLongOrNull() ?: f.lastModified()
+            if (at < cutoff) {
+                f.delete()
+                null
+            } else n to at
+        }.sortedByDescending { it.second }
+    }
 
     /** Puts a note from the recycle bin back in the top folder. Returns its path. */
     fun restore(trashedName: String): String {

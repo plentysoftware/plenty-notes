@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/editor_preview_toggle"
+        android:icon="@drawable/ic_eye_vector"
+        android:title="@string/notes_preview"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/editor_pin"
+        android:icon="@drawable/ic_pin_vector"
+        android:title="@string/notes_pin"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/editor_send_once"
+        android:title="@string/plenty_send_once"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/editor_share"
+        android:title="@string/notes_share"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/editor_move"
+        android:title="@string/notes_move"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/editor_delete"
+        android:title="@string/notes_delete"
+        app:showAsAction="never" />
+</menu>

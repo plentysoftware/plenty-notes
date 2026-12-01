@@ -45,6 +45,20 @@ object NotesBackup {
         if (daily(c) && System.currentTimeMillis() - last(c) > DAY) backUp(c, null)
     }
 
+    /** Every note (with its folders) in one .zip. */
+    fun zip(context: Context): ByteArray {
+        val store = NoteStore(context)
+        val out = ByteArrayOutputStream()
+        ZipOutputStream(out).use { zip ->
+            store.all().forEach { note ->
+                zip.putNextEntry(ZipEntry(note.path))
+                zip.write(store.read(note.path).toByteArray())
+                zip.closeEntry()
+            }
+        }
+        return out.toByteArray()
+    }
+
     fun backUp(context: Context, done: ((String?) -> Unit)?) {
         val app = context.applicationContext
         if (!running.compareAndSet(false, true)) {
@@ -53,15 +67,7 @@ object NotesBackup {
         }
         ensureBackgroundThread {
             val problem = try {
-                val store = NoteStore(app)
-                val out = ByteArrayOutputStream()
-                ZipOutputStream(out).use { zip ->
-                    store.all().forEach { note ->
-                        zip.putNextEntry(ZipEntry(note.path))
-                        zip.write(store.read(note.path).toByteArray())
-                        zip.closeEntry()
-                    }
-                }
+                val out = ByteArrayOutputStream().apply { write(zip(app)) }
                 val bytes = out.toByteArray()
                 val name = "plenty-notes-" + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(Date()) + ".zip"
                 var saved = false

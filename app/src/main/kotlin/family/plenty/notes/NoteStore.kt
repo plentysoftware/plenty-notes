@@ -12,6 +12,9 @@ data class Note(
     val modified: Long,
     val preview: String,
     val tags: List<String>,
+    /** Checkboxes in the note: how many ticked, out of how many. */
+    val ticked: Int = 0,
+    val boxes: Int = 0,
 ) {
     val title: String get() = path.substringAfterLast('/').removeSuffix(".md")
     val folder: String get() = if ('/' in path) path.substringBeforeLast('/') else ""
@@ -82,7 +85,8 @@ class NoteStore(private val context: Context) {
                 } catch (_: Exception) {
                     ""
                 }
-                out.add(Note(prefix + name, file.lastModified(), preview(text), tags(text)))
+                val (ticked, boxes) = boxes(text)
+                out.add(Note(prefix + name, file.lastModified(), preview(text), tags(text), ticked, boxes))
             }
         }
     }
@@ -140,6 +144,45 @@ class NoteStore(private val context: Context) {
         find(path)?.delete()
     }
 
+    /** Notes in the recycle bin: (file name, when it was deleted). */
+    fun trashed(): List<Pair<String, Long>> = root().findFile(TRASH)?.takeIf { it.isDirectory }?.listFiles()
+        ?.mapNotNull { f -> f.name?.let { n -> n to (n.substringBefore(' ').toLongOrNull() ?: f.lastModified()) } }
+        ?.sortedByDescending { it.second }.orEmpty()
+
+    /** Puts a note from the recycle bin back in the top folder. Returns its path. */
+    fun restore(trashedName: String): String {
+        val file = root().findFile(TRASH)?.findFile(trashedName) ?: throw IllegalStateException("Gone")
+        val text = context.contentResolver.openInputStream(file.uri)?.use { it.bufferedReader().readText() }.orEmpty()
+        val name = trashedName.substringAfter(' ').removeSuffix(".md") + ".md"
+        val path = unique(name)
+        write(path, text)
+        file.delete()
+        return path
+    }
+
+    fun emptyTrash() {
+        root().findFile(TRASH)?.listFiles()?.forEach { it.delete() }
+    }
+
+    /** Renames or moves a folder (and everything in it). */
+    fun renameFolder(from: String, to: String) {
+        if (from == to) return
+        all().filter { it.folder == from || it.folder.startsWith("$from/") }.forEach { note ->
+            move(note.path, to + note.path.removePrefix(from))
+        }
+        // empty folders inside it too
+        folders().filter { it == from || it.startsWith("$from/") }.forEach { makeFolder(to + it.removePrefix(from)) }
+        deleteFolderIfEmpty(from)
+    }
+
+    /** Deletes a folder if nothing (no notes, at any depth) is left in it. Returns whether it went. */
+    fun deleteFolderIfEmpty(path: String): Boolean {
+        if (all().any { it.folder == path || it.folder.startsWith("$path/") }) return false
+        var dir = root()
+        path.split('/').forEach { part -> dir = dir.findFile(part)?.takeIf { it.isDirectory } ?: return true }
+        return dir.delete()
+    }
+
     fun makeFolder(path: String) {
         folder(path)
     }
@@ -190,6 +233,17 @@ class NoteStore(private val context: Context) {
             .take(3)
             .joinToString(" · ")
             .take(160)
+
+        /** Ticked and all checkboxes ("- [x]" and "- [ ]") in a note. */
+        fun boxes(text: String): Pair<Int, Int> {
+            var ticked = 0
+            var all = 0
+            text.lineSequence().map { it.trimStart() }.forEach { l ->
+                if (l.startsWith("- [ ]") || l.startsWith("* [ ]")) all++
+                if (l.startsWith("- [x]", true) || l.startsWith("* [x]", true)) { all++; ticked++ }
+            }
+            return ticked to all
+        }
 
         /** #tags in a note's text (not headings: "# Title" has a space after the #). */
         fun tags(text: String): List<String> = Regex("(?:^|\\s)#([\\p{L}\\p{N}_-]{1,40})").findAll(text).map { it.groupValues[1].lowercase() }.distinct().toList()

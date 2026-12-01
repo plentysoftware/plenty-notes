@@ -80,6 +80,7 @@ class NotesSettingsActivity : NotesBaseActivity() {
                     SettingsRow.Page(s(R.string.ns_folder), org.fossify.commons.R.drawable.plenty_ic_data, FOLDER, summary = { store.folderName() ?: s(R.string.ns_in_app) }),
                     SettingsRow.Page(s(R.string.ns_accounts), org.fossify.commons.R.drawable.plenty_ic_sync, ACCOUNTS),
                     SettingsRow.Page(s(R.string.nb_backups), org.fossify.commons.R.drawable.plenty_ic_backup, BACKUPS),
+                    family.plenty.share.PlentyTransferActivity.row(this),
                 )
             ),
             SettingsSection(

@@ -88,4 +88,44 @@
     <string name="nb_server_info">Your server keeps the last 10 backups from this phone.</string>
     <string name="nb_nowhere">Pick a folder or connect to Plenty Connect first.</string>
     <string name="nb_folder_gone">The backup folder can\'t be opened any more. Pick it again.</string>
+
+    <!-- 0.2.0: the redesign -->
+    <string name="nt_tab_notes">Notes</string>
+    <string name="nt_tab_folders">Folders</string>
+    <string name="nt_tab_tags">Tags</string>
+    <string name="nt_sort">Sort</string>
+    <string name="nt_sort_recent">Recently changed</string>
+    <string name="nt_sort_az">Title, A to Z</string>
+    <string name="nt_pinned_label">Pinned</string>
+    <string name="nt_recent_label">Recent</string>
+    <string name="nt_others_label">Others</string>
+    <string name="nt_new_folder_or_note">New folder or note</string>
+    <string name="nt_folder_info">Your notes are plain .md files in %1$s. Open them in any app, on any computer.</string>
+    <string name="nt_change_folder">Change folder</string>
+    <string name="nt_folders_label">Folders</string>
+    <string name="nt_top_folder">Not in a folder</string>
+    <string name="nt_more_label">More</string>
+    <string name="nt_bin">Recycle bin</string>
+    <string name="nt_bin_empty">The recycle bin is empty</string>
+    <string name="nt_empty_bin">Empty the bin</string>
+    <string name="nt_empty_bin_confirm">Delete the %1$d notes in the recycle bin for good?</string>
+    <string name="nt_restored">Note put back</string>
+    <string name="nt_synced">Synced %1$s</string>
+    <string name="nt_no_tags">No tags yet. Write #something in a note to tag it.</string>
+    <string name="nt_new_folder_inside">New folder inside</string>
+    <string name="nt_rename_folder">Rename folder</string>
+    <string name="nt_delete_folder">Delete folder</string>
+    <string name="nt_folder_deleted">Folder deleted</string>
+    <string name="nt_folder_not_empty">Move or delete the notes in it first</string>
+    <string name="nt_folder_options">Folder options</string>
+    <string name="nt_folder_description">%1$s, %2$d notes</string>
+    <string name="nt_tag_description">#%1$s, %2$d notes</string>
+    <string name="nt_boxes">%1$d of %2$d ticked</string>
+    <string name="notes_send_once_menu">Send once</string>
+    <string name="nt_import_unknown">That file isn\'t notes Plenty Notes can read.</string>
+    <string name="nt_imported_one">Added the note %1$s</string>
+    <plurals name="nt_imported">
+        <item quantity="one">Added %d note</item>
+        <item quantity="other">Added %d notes</item>
+    </plurals>
 </resources>

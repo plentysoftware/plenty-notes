@@ -68,39 +68,31 @@ class NotesSettingsActivity : NotesBaseActivity() {
             },
             redraw = { screen.draw() },
         )
-        SharedPages.MAKE_IT_YOURS -> SharedPages.makeItYours(this)
-        SharedPages.ACCESSIBILITY -> SharedPages.accessibility(this)
-        SharedPages.PRIVACY -> SharedPages.privacy(this, redraw = { screen.draw() })
-        SharedPages.ADVANCED -> SharedPages.advanced(this)
-        else -> null
+        else -> SharedPages.shared(this, id) { screen.draw() }
     }
 
-    private fun main() = SettingsPage(
-        PlentySettingsScreen.MAIN, s(org.fossify.commons.R.string.settings), org.fossify.commons.R.drawable.plenty_ic_home, s(R.string.ns_desc), listOf(
-            SettingsSection(
-                s(R.string.nsl_notes), listOf(
-                    SettingsRow.Page(s(R.string.ns_folder), org.fossify.commons.R.drawable.plenty_ic_data, FOLDER, summary = { store.folderName() ?: s(R.string.ns_in_app) }),
-                    SettingsRow.Page(s(R.string.ns_accounts), org.fossify.commons.R.drawable.plenty_ic_sync, ACCOUNTS),
-                    SettingsRow.Page(s(R.string.nb_backups), org.fossify.commons.R.drawable.plenty_ic_backup, BACKUPS),
-                    family.plenty.share.PlentyTransferActivity.row(this),
-                    SettingsRow.Page(s(org.fossify.commons.R.string.plenty_privacy), org.fossify.commons.R.drawable.plenty_ic_lock, SharedPages.PRIVACY),
-                    SettingsRow.Page(s(org.fossify.commons.R.string.plenty_advanced), org.fossify.commons.R.drawable.plenty_ic_key, SharedPages.ADVANCED),
-                )
+    private fun main(): SettingsPage {
+        SharedPages.issuesUrl = "$REPO/issues"
+        return SharedPages.main(
+            context = this,
+            icon = org.fossify.commons.R.drawable.plenty_ic_home,
+            description = s(R.string.ns_desc),
+            appSections = listOf(
+                SettingsSection(
+                    s(R.string.nsl_notes), listOf(
+                        SettingsRow.Page(s(R.string.ns_folder), org.fossify.commons.R.drawable.plenty_ic_data, FOLDER, summary = { store.folderName() ?: s(R.string.ns_in_app) }),
+                    )
+                ),
             ),
-            SettingsSection(
-                s(R.string.nsl_look), listOf(
-                    SettingsRow.Page(s(org.fossify.commons.R.string.plenty_make_it_yours), org.fossify.commons.R.drawable.plenty_ic_palette, SharedPages.MAKE_IT_YOURS),
-                    SettingsRow.Page(s(org.fossify.commons.R.string.plenty_accessibility), org.fossify.commons.R.drawable.plenty_ic_accessibility, SharedPages.ACCESSIBILITY),
-                )
+            syncRows = listOf(
+                SettingsRow.Page(s(R.string.ns_accounts), org.fossify.commons.R.drawable.plenty_ic_person, ACCOUNTS),
+                SettingsRow.Page(s(R.string.nb_backups), org.fossify.commons.R.drawable.plenty_ic_backup, BACKUPS),
             ),
-            SettingsSection(
-                s(R.string.nsl_help), listOf(
-                    SettingsRow.Action(s(R.string.ns_feedback), value = { s(R.string.ns_feedback_value) }) { open(it, "$REPO/issues") },
-                    SettingsRow.Page(s(R.string.ns_about), org.fossify.commons.R.drawable.plenty_ic_about, ABOUT),
-                )
-            ),
+            helpUrl = "$REPO#readme",
+            aboutPage = ABOUT,
+            openBin = { a -> a.startActivity(android.content.Intent(a, NotesActivity::class.java).putExtra(NotesActivity.EXTRA_OPEN_BIN, true)) },
         )
-    )
+    }
 
     private fun folder() = SettingsPage(
         FOLDER, s(R.string.ns_folder), org.fossify.commons.R.drawable.plenty_ic_data, s(R.string.ns_folder_desc), listOf(

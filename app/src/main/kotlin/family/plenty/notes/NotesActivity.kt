@@ -81,6 +81,9 @@ class NotesActivity : NotesBaseActivity() {
         if (savedInstanceState == null && intent?.action == Intent.ACTION_SEND && intent.type?.startsWith("text/") == true) {
             openEditor(null, initialText = intent.getStringExtra(Intent.EXTRA_TEXT).orEmpty(), initialTitle = intent.getStringExtra(Intent.EXTRA_SUBJECT))
         }
+        if (savedInstanceState == null && intent?.getBooleanExtra(EXTRA_OPEN_BIN, false) == true) {
+            recycleBin()
+        }
     }
 
     override fun onResume() {
@@ -91,8 +94,8 @@ class NotesActivity : NotesBaseActivity() {
         val bar = PlentyTheme.shownBarColor(this)
         window.setStatusBarAppearance(bar)
         window.setNavigationBarAppearance(bar)
-        binding.notesNew.backgroundTintList = ColorStateList.valueOf(getProperPrimaryColor())
-        binding.notesNew.imageTintList = ColorStateList.valueOf(PlentyTheme.onColor(getProperPrimaryColor()))
+        binding.notesNew.backgroundTintList = ColorStateList.valueOf(family.plenty.theme.PlentyTheme.buttonColor(this))
+        binding.notesNew.imageTintList = ColorStateList.valueOf(family.plenty.theme.PlentyTheme.onColor(family.plenty.theme.PlentyTheme.buttonColor(this)))
         load()
         NotesSync.maybeSync(this) { runOnUiThread { load() } }
         NotesBackup.maybeDaily(this)
@@ -347,6 +350,11 @@ class NotesActivity : NotesBaseActivity() {
         menu.show()
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.getBooleanExtra(EXTRA_OPEN_BIN, false)) recycleBin()
+    }
+
     private fun recycleBin() {
         ensureBackgroundThread {
             val items = store.trashed()
@@ -583,6 +591,7 @@ class NotesActivity : NotesBaseActivity() {
     }
 
     companion object {
+        const val EXTRA_OPEN_BIN = "plenty_open_bin"
         private const val NOTES = "notes"
         private const val FOLDERS = "folders"
         private const val TAGS = "tags"

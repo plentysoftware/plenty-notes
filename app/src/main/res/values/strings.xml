@@ -128,4 +128,7 @@
         <item quantity="one">Added %d note</item>
         <item quantity="other">Added %d notes</item>
     </plurals>
+    <string name="nsl_notes">Notes, sync and your data</string>
+    <string name="nsl_look">Look and feel</string>
+    <string name="nsl_help">Help</string>
 </resources>

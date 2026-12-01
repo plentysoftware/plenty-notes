@@ -1,5 +1,7 @@
 package family.plenty.notes
 
+import family.plenty.ui.showPlenty
+
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -55,6 +57,8 @@ class NotesActivity : NotesBaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+        // first open: welcome, privacy, bring in a backup, join the household server
+        family.plenty.welcome.PlentyWelcome.maybeShow(this)
         binding.notesList.adapter = adapter
         top = PlentyTopBar(this)
         binding.notesTop.addView(top)
@@ -372,7 +376,7 @@ class NotesActivity : NotesBaseActivity() {
                         }
                     }
                     .setNegativeButton(org.fossify.commons.R.string.cancel, null)
-                    .show()
+                    .showPlenty(this)
             }
         }
     }

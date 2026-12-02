@@ -132,7 +132,14 @@ class NoteEditorActivity : NotesBaseActivity() {
             } catch (_: Exception) {
                 ""
             }
+            val viewOnly = NotesSync.viewOnly(this, existing)
             runOnUiThread {
+                if (viewOnly) {
+                    // shared with you view only (a household note): readable, not changeable
+                    listOf(binding.editorTitle, binding.editorText).forEach { it.keyListener = null; it.isFocusable = false }
+                    binding.editorFolder.isEnabled = false
+                    toast(R.string.notes_view_only)
+                }
                 savedTitle = existing.substringAfterLast('/').removeSuffix(".md")
                 savedText = text
                 binding.editorTitle.setText(savedTitle)
@@ -171,6 +178,7 @@ class NoteEditorActivity : NotesBaseActivity() {
                     else -> current
                 }
                 store.write(target, text)
+                family.plenty.connect.ConnectSync.soon(this)
                 if (current != null && current != target) {
                     store.delete(current)
                     if (current in store.pinned()) {

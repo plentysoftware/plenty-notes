@@ -155,6 +155,7 @@ class NotesSettingsActivity : NotesBaseActivity() {
                         }
                     },
                     SettingsRow.Toggle(s(R.string.nb_daily), s(R.string.nb_daily_info), { NotesBackup.daily(this) }, { NotesBackup.setDaily(this, it) }),
+                    family.plenty.share.PlentyBackupLock.row(this) { screen.draw() },
                 )
             ),
             SettingsSection(

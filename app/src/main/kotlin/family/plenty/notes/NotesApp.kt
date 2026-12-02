@@ -11,5 +11,9 @@ class NotesApp : org.fossify.commons.FossifyApp() {
         family.plenty.bin.PlentyBin.emptier = { c -> NoteStore(c).emptyTrash() }
         // Settings > Move your data
         family.plenty.share.PlentyData.app = NotesData
+        // Plenty Connect: background sync at the phone's interval (the same for every Plenty app), soon after changes
+        family.plenty.connect.ConnectSync.register(this) { c, force, done -> NotesSync.maybeSync(c, force, done) }
+        family.plenty.connect.Connect.onLeft = { c -> NotesSync.forget(c) }
+        family.plenty.welcome.PlentyWelcome.connectKinds = listOf(NotesSync.NOTES to getString(R.string.ns_sync_notes))
     }
 }

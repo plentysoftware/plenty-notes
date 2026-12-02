@@ -45,7 +45,7 @@ Every note in Plenty Notes is a plain Markdown (.md) file in a folder you choose
 - **Write**: A formatting row for headings, bold, lists, checkboxes, quotes and links, and a formatted view.
 - **Trash**: Deleted notes wait in the trash, so you can put them back.
 - **History**: With Plenty Connect, old versions of every note are kept for 30 days.
-- **Plenty Connect**: sync and back up with your household's own server, joined by scanning its QR code, over an encrypted link.
+- **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone joins; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick, for every Plenty app) and a few seconds after you change something. The household's notes come into a Household folder, and changes go back.
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.

@@ -101,6 +101,7 @@ class NoteStore(private val context: Context) {
     private fun find(path: String): DocumentFile? {
         var dir = root()
         val parts = path.split('/')
+        if (parts.any { it == ".." || it == "." }) return null
         parts.dropLast(1).forEach { part -> dir = dir.findFile(part)?.takeIf { it.isDirectory } ?: return null }
         return dir.findFile(parts.last())
     }
@@ -111,6 +112,7 @@ class NoteStore(private val context: Context) {
     fun write(path: String, text: String) {
         val dir = folder(path.substringBeforeLast('/', ""))
         val name = path.substringAfterLast('/')
+        require(name.isNotEmpty() && name != "." && name != "..") { "Not a note's name: $name" }
         val file = dir.findFile(name) ?: dir.createFile("text/markdown", name.removeSuffix(".md"))
             ?: throw IllegalStateException("Couldn't make the note's file")
         // some file pickers add their own extension; make sure it's .md
@@ -218,7 +220,8 @@ class NoteStore(private val context: Context) {
     private fun folder(path: String): DocumentFile {
         var dir = root()
         if (path.isEmpty()) return dir
-        path.split('/').filter { it.isNotEmpty() }.forEach { part ->
+        // ".." and "." never: a folder name from someone else's shared note can't reach outside the notes folder
+        path.split('/').filter { it.isNotEmpty() && it != "." && it != ".." }.forEach { part ->
             dir = dir.findFile(part)?.takeIf { it.isDirectory } ?: dir.createDirectory(part) ?: throw IllegalStateException("Couldn't make the folder $part")
         }
         return dir

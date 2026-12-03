@@ -63,14 +63,14 @@ object NotesSync {
     fun isHousehold(path: String) = path == HOUSEHOLD || path.startsWith("$HOUSEHOLD/")
 
     /** Is this note (or folder) someone else's, shared with you? Those aren't sent up as yours. */
-    fun isTheirs(context: Context, path: String): Boolean = isTheirs(load(context), path)
+    fun isTheirs(context: Context, path: String): Boolean = isTheirs(cached(context), path)
 
     private fun isTheirs(shared: Map<String, Shared>, path: String): Boolean =
         isHousehold(path) || shared.values.any { if (it.kind == "folder") path == it.path || path.startsWith(it.path + "/") else it.path == path }
 
     /** Whose it is, for notes and folders shared with you: their name, or null when it's yours. */
     fun ownerOf(context: Context, path: String): String? {
-        val shared = load(context)
+        val shared = cached(context)
         val s = shared.values.firstOrNull { it.kind == "note" && it.path == path }
             ?: shared.values.firstOrNull { it.kind == "folder" && (path == it.path || path.startsWith(it.path + "/")) }
             ?: return if (isHousehold(path)) HOUSEHOLD else null
@@ -80,14 +80,14 @@ object NotesSync {
 
     /** Is this note view only (shared with you, but you can't change it)? A note in a view only folder is too. */
     fun viewOnly(context: Context, path: String): Boolean {
-        val shared = load(context)
+        val shared = cached(context)
         shared.values.firstOrNull { it.kind == "note" && it.path == path }?.let { return it.view }
         return shared.values.any { it.kind == "folder" && it.view && path.startsWith(it.path + "/") }
     }
 
     /** Can new notes go in this folder? Not in someone's folder you can only view. */
     fun canAddTo(context: Context, folder: String): Boolean =
-        load(context).values.none { it.kind == "folder" && it.view && (folder == it.path || folder.startsWith(it.path + "/")) }
+        cached(context).values.none { it.kind == "folder" && it.view && (folder == it.path || folder.startsWith(it.path + "/")) }
 
     fun maybeSync(context: Context, force: Boolean = false, done: ((String?) -> Unit)? = null) {
         val app = context.applicationContext
@@ -122,13 +122,13 @@ object NotesSync {
     internal fun folderIdOf(folder: String) = "f" + idOf(NoteShares.folderKey(folder)).take(31)
 
     /**
-     * A path from the server made safe for the notes folder: no "." or ".." parts and nothing hidden (like the
-     * recycle bin's ".trash"), and a note's file ends in .md (or .txt). Null when nothing usable is left.
+     * A path from the server (or an import) made safe for the notes folder: no "." or ".." parts and nothing hidden
+     * (like the recycle bin's ".trash"), and a note's file ends in .md (or .txt). Null when nothing usable is left.
      */
     internal fun safePath(path: String?, note: Boolean): String? {
-        val parts = path.orEmpty().split('/').map { it.trim() }.filter { it.isNotEmpty() }
+        // characters some folders (a memory card, a cloud folder) can't hold become spaces
+        val parts = path.orEmpty().split('/').map { p -> p.map { if (it in "\\:*?\"<>|\n\r\t" || it.code < 32) ' ' else it }.joinToString("").trim() }.filter { it.isNotEmpty() }
         if (parts.isEmpty() || parts.any { it == "." || it == ".." || it.startsWith(".") || it.length > 120 }) return null
-        if (parts.any { p -> p.any { it in "\\:*?\"<>|\n\r\t\u0000" } }) return null
         val p = parts.joinToString("/")
         if (note && !p.endsWith(".md", true) && !p.endsWith(".txt", true)) return null
         return p
@@ -388,7 +388,8 @@ object NotesSync {
                     // a folder inside their shared folder: the same here
                     val top = obj(parent.data)?.get("path")?.jsonPrimitive?.contentOrNull.orEmpty()
                     val theirs = d["path"]?.jsonPrimitive?.contentOrNull.orEmpty()
-                    val sub = if (top.isNotEmpty() && theirs.startsWith("$top/")) theirs.removePrefix("$top/").substringBeforeLast('/', "") else ""
+                    val sub = (if (top.isNotEmpty() && theirs.startsWith("$top/")) theirs.removePrefix("$top/").substringBeforeLast('/', "") else "")
+                        .let { safePath(it, note = false).orEmpty() } // nothing odd from someone else's path: no "..", nothing hidden
                     if (sub.isEmpty()) parent.path else "${parent.path}/$sub"
                 }
                 ch.owner == "household" -> HOUSEHOLD
@@ -540,6 +541,15 @@ object NotesSync {
 
     private fun file(context: Context) = File(context.filesDir, "household_notes.json")
 
+    /**
+     * What's shared with you, read once and kept until it changes (the list asks for every note, and with thousands
+     * of notes reading the file each time was slow). Only for looking: change a copy from [load] and [save] it.
+     */
+    @Volatile
+    private var cache: Map<String, Shared>? = null
+
+    private fun cached(context: Context): Map<String, Shared> = cache ?: load(context).also { cache = it }
+
     private fun load(context: Context): MutableMap<String, Shared> = try {
         val f = file(context)
         if (!f.exists()) HashMap() else json.decodeFromString<List<Shared>>(f.readText()).associateBy { it.id }.toMutableMap()
@@ -552,6 +562,7 @@ object NotesSync {
         val tmp = File(f.parentFile, f.name + ".tmp")
         tmp.writeText(json.encodeToString(kotlinx.serialization.builtins.ListSerializer(Shared.serializer()), map.values.toList()))
         tmp.renameTo(f)
+        cache = null
     }
 
     /** A note was renamed or moved here: still in step with the same note on the server. */
@@ -581,6 +592,7 @@ object NotesSync {
     /** Left the server: what was shared with you stays as your own notes; nothing is in step any more. */
     fun forget(context: Context) {
         file(context).delete()
+        cache = null
         ConnectPull(context, Connect.client(context), PULL).reset()
         NoteShares.forgetShares(context)
     }

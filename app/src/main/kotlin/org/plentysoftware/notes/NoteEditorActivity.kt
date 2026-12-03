@@ -50,12 +50,25 @@ class NoteEditorActivity : NotesBaseActivity() {
     }
 
     /** The note's current file, or null until it's first saved. */
+    @Volatile
     private var path: String? = null
     private var folder = ""
+    @Volatile
     private var savedTitle = ""
+    @Volatile
     private var savedText = ""
     private var previewing = false
+    /** Deleted (or thrown away before its first save): nothing is saved after that. */
+    @Volatile
+    private var gone = false
     private val autosave = Runnable { save() }
+
+    /**
+     * Saving, moving, pinning and deleting happen one after another, never at once: two saves of a new note at the
+     * same moment (the autosave, then leaving) would otherwise each make a file, and the note would be there twice.
+     */
+    private val saver = java.util.concurrent.Executors.newSingleThreadExecutor()
+    private var pending: java.util.concurrent.Future<*>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -113,7 +126,17 @@ class NoteEditorActivity : NotesBaseActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        // turned sideways just after typing: the save that's under way names the file, so the new screen uses it
+        try {
+            pending?.get(2, java.util.concurrent.TimeUnit.SECONDS)
+        } catch (_: Exception) {
+        }
         outState.putString(PATH, path)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        saver.shutdown() // what's queued still finishes
     }
 
     private fun load() {
@@ -163,20 +186,20 @@ class NoteEditorActivity : NotesBaseActivity() {
 
     /** Saves if anything changed. A new title renames the file. */
     private fun save() {
+        if (gone || saver.isShutdown) return
         val text = currentText()
         val title = binding.editorTitle.text.toString().trim()
-        val current = path
-        if (current == null && text.isBlank() && title.isEmpty()) return
-        if (current != null && text == savedText && title == savedTitle) return
-        // an existing note keeps its file unless its title is changed (an empty title doesn't rename it)
-        val wanted = if (current != null && title.isEmpty()) current else (if (folder.isEmpty()) "" else "$folder/") + NoteStore.fileName(currentTitle())
-        ensureBackgroundThread {
+        val inFolder = folder
+        val fallbackTitle = currentTitle()
+        pending = saver.submit {
+            if (gone) return@submit
+            val current = path
+            if (current == null && text.isBlank() && title.isEmpty()) return@submit
+            if (current != null && text == savedText && title == savedTitle) return@submit
+            // an existing note keeps its file unless its title is changed (an empty title doesn't rename it)
+            val wanted = if (current != null && title.isEmpty()) current else (if (inFolder.isEmpty()) "" else "$inFolder/") + NoteStore.fileName(fallbackTitle)
             try {
-                val target = when {
-                    current == null -> store.unique(wanted)
-                    current != wanted -> store.unique(wanted)
-                    else -> current
-                }
+                val target = if (current == wanted) current else store.unique(wanted)
                 store.write(target, text)
                 org.plentysoftware.connect.ConnectSync.soon(this)
                 if (current != null && current != target) {
@@ -187,11 +210,9 @@ class NoteEditorActivity : NotesBaseActivity() {
                         store.setPinned(target, true)
                     }
                 }
-                runOnUiThread {
-                    path = target
-                    savedText = text
-                    savedTitle = title
-                }
+                path = target
+                savedText = text
+                savedTitle = title
             } catch (e: Exception) {
                 runOnUiThread { toast(e.message ?: getString(R.string.notes_cant_save)) }
             }
@@ -295,11 +316,15 @@ class NoteEditorActivity : NotesBaseActivity() {
 
     private fun togglePin() {
         save()
-        val current = path ?: return toast(R.string.notes_write_first)
-        val on = current !in store.pinned()
-        store.setPinned(current, on)
-        updatePinIcon()
-        toast(if (on) R.string.notes_pinned_one else R.string.notes_unpinned)
+        saver.execute {
+            val current = path ?: return@execute runOnUiThread { toast(R.string.notes_write_first) }
+            val on = current !in store.pinned()
+            store.setPinned(current, on)
+            runOnUiThread {
+                updatePinIcon()
+                toast(if (on) R.string.notes_pinned_one else R.string.notes_unpinned)
+            }
+        }
     }
 
     private fun updatePinIcon() {
@@ -330,14 +355,14 @@ class NoteEditorActivity : NotesBaseActivity() {
                     if (newFolder == folder) return@RadioGroupDialog
                     folder = newFolder
                     showFolder()
-                    val current = path ?: return@RadioGroupDialog
-                    ensureBackgroundThread {
-                        val target = store.move(current, (if (folder.isEmpty()) "" else "$folder/") + current.substringAfterLast('/'))
+                    saver.execute {
+                        val current = path ?: return@execute
+                        val target = store.move(current, (if (newFolder.isEmpty()) "" else "$newFolder/") + current.substringAfterLast('/'))
                         if (current in store.pinned()) {
                             store.setPinned(current, false)
                             store.setPinned(target, true)
                         }
-                        runOnUiThread { path = target }
+                        path = target
                     }
                 }
             }
@@ -345,18 +370,24 @@ class NoteEditorActivity : NotesBaseActivity() {
     }
 
     private fun delete() {
-        val current = path
-        if (current == null) {
+        handler.removeCallbacks(autosave)
+        if (path == null && pending?.isDone != false) {
+            // never saved: nothing to delete, and nothing is saved on the way out
+            gone = true
             finish()
             return
         }
         ConfirmationDialog(this, getString(R.string.notes_delete_confirm, currentTitle()), 0, R.string.notes_delete, org.fossify.commons.R.string.cancel) {
             handler.removeCallbacks(autosave)
-            savedText = currentText()
-            savedTitle = binding.editorTitle.text.toString().trim()
-            ensureBackgroundThread {
-                store.trash(current)
-                store.setPinned(current, false)
+            gone = true
+            saver.execute {
+                // the save under way (if any) has finished first, so this is the note's file
+                val current = path
+                if (current != null) {
+                    store.trash(current)
+                    store.setPinned(current, false)
+                    org.plentysoftware.connect.ConnectSync.soon(this)
+                }
                 runOnUiThread { finish() }
             }
         }

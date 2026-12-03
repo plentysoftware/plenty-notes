@@ -21,13 +21,23 @@ object NoteShares {
 
     fun folderKey(folder: String) = folder.trimEnd('/') + "/"
 
-    private fun shares(c: Context): MutableMap<String, String> {
+    private fun shares(c: Context): MutableMap<String, String> = read(c).toMutableMap()
+
+    // the last sharing read, kept while it's unchanged (the notes list asks about every note)
+    @Volatile
+    private var last: Pair<String, Map<String, String>>? = null
+
+    private fun read(c: Context): Map<String, String> {
+        val raw = prefs(c).getString(SHARES, "{}")!!
+        last?.let { (r, m) -> if (r == raw) return m }
         val o = try {
-            JSONObject(prefs(c).getString(SHARES, "{}")!!)
+            JSONObject(raw)
         } catch (_: Exception) {
             JSONObject()
         }
-        return o.keys().asSequence().associateWith { o.getString(it) }.toMutableMap()
+        val m = o.keys().asSequence().associateWith { o.getString(it) }
+        last = raw to m
+        return m
     }
 
     private fun local(c: Context): MutableSet<String> = prefs(c).getStringSet(LOCAL, emptySet())!!.toMutableSet()
@@ -37,14 +47,14 @@ object NoteShares {
     }
 
     /** A note's or folder's own sharing ("private" when it has none). */
-    fun shareOf(c: Context, key: String): String = shares(c)[key] ?: Sharing.PRIVATE
+    fun shareOf(c: Context, key: String): String = read(c)[key] ?: Sharing.PRIVATE
 
     /** The folders (no "/" on the end) shared with someone. */
-    fun sharedFolders(c: Context): List<String> = shares(c).filter { it.key.endsWith("/") && Sharing.isShared(it.value) }.keys.map { it.trimEnd('/') }
+    fun sharedFolders(c: Context): List<String> = read(c).filter { it.key.endsWith("/") && Sharing.isShared(it.value) }.keys.map { it.trimEnd('/') }
 
     /** The nearest folder around [path] (a note's path, or a folder) that's shared, or null. */
     fun sharedFolderOf(c: Context, path: String): String? {
-        val all = shares(c)
+        val all = read(c)
         var dir = path.substringBeforeLast('/', "")
         while (dir.isNotEmpty()) {
             if (Sharing.isShared(all[folderKey(dir)])) return dir

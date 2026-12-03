@@ -31,18 +31,39 @@ object NotesData : PlentyDataSource {
                 ?: throw IllegalArgumentException(context.getString(R.string.nt_import_unknown))
         }
         var added = 0
+        var total = 0L
         ZipInputStream(bytes.inputStream()).use { zip ->
             while (true) {
                 val entry = zip.nextEntry ?: break
-                val path = entry.name.trimStart('/')
-                if (entry.isDirectory || path.split('/').any { it.startsWith(".") || it == ".." }) continue
-                if (!path.endsWith(".md", true) && !path.endsWith(".txt", true)) continue
-                store.write(store.unique(path), zip.readBytes().toString(Charsets.UTF_8))
+                if (entry.isDirectory) continue
+                // only notes, and only inside the notes folder (no "..", nothing hidden like the recycle bin)
+                val path = NotesSync.safePath(entry.name.replace('\\', '/'), note = true) ?: continue
+                // a broken or booby-trapped file can't fill the phone: a note is at most 5 MB, all of them 500 MB
+                val text = readUpTo(zip, MAX_NOTE) ?: continue
+                total += text.size
+                if (total > MAX_ALL || added >= MAX_NOTES) break
+                store.write(store.unique(path), text.toString(Charsets.UTF_8))
                 added++
             }
         }
         NotesSync.maybeSync(context, force = true)
         return context.resources.getQuantityString(R.plurals.nt_imported, added, added)
+    }
+
+    private const val MAX_NOTE = 5 * 1024 * 1024
+    private const val MAX_ALL = 500L * 1024 * 1024
+    private const val MAX_NOTES = 50_000
+
+    /** The entry's bytes, or null when it's bigger than [max]. */
+    private fun readUpTo(zip: ZipInputStream, max: Int): ByteArray? {
+        val out = java.io.ByteArrayOutputStream()
+        val buf = ByteArray(64 * 1024)
+        while (true) {
+            val n = zip.read(buf)
+            if (n < 0) return out.toByteArray()
+            if (out.size() + n > max) return null
+            out.write(buf, 0, n)
+        }
     }
 
     /** A note as text: "# Title" on the first line (as Send once sends it), or the given name. */

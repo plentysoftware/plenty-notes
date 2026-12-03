@@ -181,6 +181,7 @@ class NoteEditorActivity : NotesBaseActivity() {
                 family.plenty.connect.ConnectSync.soon(this)
                 if (current != null && current != target) {
                     store.delete(current)
+                    store.renamed(current, target)
                     if (current in store.pinned()) {
                         store.setPinned(current, false)
                         store.setPinned(target, true)

@@ -182,6 +182,8 @@ class NotesActivity : NotesBaseActivity() {
         for (n in all) {
             val owner = NotesSync.ownerOf(this, n.path)
             out[n.path] = when {
+                // in their "From Sam" folder already: saying "Sam's" again under it says nothing new
+                owner != null && owner != NotesSync.HOUSEHOLD && n.path.startsWith(getString(R.string.nt_from_person, owner) + "/") -> continue
                 owner != null && owner != NotesSync.HOUSEHOLD -> getString(R.string.nt_theirs_short, owner)
                 owner != null -> continue
                 NoteShares.isLocal(this, n.path) -> getString(R.string.nt_phone_only)

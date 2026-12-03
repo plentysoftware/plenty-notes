@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Plenty Notes</string>
+    <string name="app_launcher_name">Plenty Notes</string>
+
+    <!-- Notes list -->
+    <string name="notes_search">Search notes and #tags</string>
+    <string name="notes_settings">Settings</string>
+    <string name="notes_new">New note</string>
+    <string name="notes_new_folder">New folder</string>
+    <string name="notes_folder_name">Folder name</string>
+    <string name="notes_all">All</string>
+    <string name="notes_pinned">Pinned</string>
+    <string name="notes_pinned_one">Pinned</string>
+    <string name="notes_unpinned">Unpinned</string>
+    <string name="notes_empty">No notes yet. Tap + to write one.</string>
+    <string name="notes_nothing_found">No notes match.</string>
+    <string name="notes_cant_read">Couldn\'t read the notes folder. Pick it again in Settings.</string>
+
+    <!-- Editor -->
+    <string name="notes_title_hint">Title</string>
+    <string name="notes_text_hint">Write here. **bold**, _italic_, - lists and - [ ] checkboxes all work.</string>
+    <string name="notes_untitled">Untitled</string>
+    <string name="notes_in_folder">Folder: %1$s</string>
+    <string name="notes_move_from">%1$s. Tap to move the note</string>
+    <string name="notes_no_folder">None (top level)</string>
+    <string name="notes_preview">Show formatted</string>
+    <string name="notes_edit">Edit</string>
+    <string name="notes_pin">Pin</string>
+    <string name="notes_unpin">Unpin</string>
+    <string name="notes_share">Share</string>
+    <string name="notes_move">Move to folder</string>
+    <string name="notes_delete">Delete</string>
+    <string name="notes_delete_confirm">Delete %1$s? It goes to the .trash folder in your notes folder, where you can still get it back.</string>
+    <string name="notes_write_first">Write something first</string>
+    <string name="notes_cant_save">Couldn\'t save the note. Check the notes folder in Settings.</string>
+    <string name="notes_link_text">link text</string>
+    <string name="notes_tool_heading">Heading</string>
+    <string name="notes_tool_bold">Bold</string>
+    <string name="notes_tool_italic">Italic</string>
+    <string name="notes_tool_list">Bullet list</string>
+    <string name="notes_tool_checkbox">Checkbox</string>
+    <string name="notes_tool_numbered">Numbered list</string>
+    <string name="notes_tool_quote">Quote</string>
+    <string name="notes_tool_link">Link</string>
+
+    <!-- Settings -->
+    <string name="ns_desc">Where your notes are kept, syncing, backups and how Plenty Notes looks.</string>
+    <string name="ns_folder">Notes folder</string>
+    <string name="ns_folder_desc">Your notes are plain .md files in a folder, so any app or computer can open them.</string>
+    <string name="ns_in_app">Inside Plenty Notes</string>
+    <string name="ns_folder_now">Notes are kept in</string>
+    <string name="ns_pick_folder">Pick a folder</string>
+    <string name="ns_pick_folder_info">Any folder on this phone, or a cloud folder (Nextcloud, Dropbox, OneDrive and others appear when their app is installed). Notes already in it show up straight away. Notes made before stay where they were.</string>
+    <string name="ns_use_app_folder">Go back to the folder inside Plenty Notes</string>
+    <string name="ns_folder_note">Folders inside it are your note folders. Syncthing or Nextcloud can keep a folder like this in step with a computer.</string>
+    <string name="ns_folder_set">Notes folder changed</string>
+    <string name="ns_accounts">Accounts and sync</string>
+    <string name="ns_accounts_desc">Keep a copy of your notes on your household\'s own server.</string>
+    <string name="ns_sync_notes">Notes</string>
+    <string name="ns_other_ways">Other ways</string>
+    <string name="ns_other_ways_note">Pick a cloud folder (like Nextcloud) or a Syncthing folder as your notes folder, and that app keeps it in step.</string>
+    <string name="ns_feedback">Send feedback</string>
+    <string name="ns_feedback_value">Report a problem or suggest an idea</string>
+    <string name="ns_about">About</string>
+    <string name="ns_about_desc">Version, licence and where Plenty Notes comes from.</string>
+    <string name="ns_version">Version</string>
+    <string name="ns_licence">Licence</string>
+    <string name="ns_licence_value">GPL-3.0: free and open source</string>
+    <string name="ns_source">Source code</string>
+    <string name="ns_privacy">Plenty Notes has no ads, no tracking and no account. Your notes stay in your folder unless you set up syncing.</string>
+
+    <!-- Backups -->
+    <string name="nb_backups">Backups</string>
+    <string name="nb_desc">Every note in one .zip, in a folder you pick and on your server.</string>
+    <string name="nb_now">Back up now</string>
+    <string name="nb_never">No backups yet</string>
+    <string name="nb_last">Last backup: %1$s</string>
+    <string name="nb_backing_up">Backing up…</string>
+    <string name="nb_done">Backed up</string>
+    <string name="nb_daily">Back up every day</string>
+    <string name="nb_daily_info">When you open Plenty Notes and the last backup is more than a day old, a new one is made in the background.</string>
+    <string name="nb_where">Where backups go</string>
+    <string name="nb_folder">Folder</string>
+    <string name="nb_folder_info">Any folder on this phone or a cloud folder. The newest 10 backups are kept there.</string>
+    <string name="nb_pick">Pick a folder</string>
+    <string name="nb_server">Keep a copy on Plenty Connect</string>
+    <string name="nb_server_info">Your server keeps the last 10 backups from this phone.</string>
+    <string name="nb_nowhere">Pick a folder or connect to Plenty Connect first.</string>
+    <string name="nb_folder_gone">The backup folder can\'t be opened any more. Pick it again.</string>
+
+    <!-- 0.2.0: the redesign -->
+    <string name="nt_tab_notes">Notes</string>
+    <string name="nt_tab_folders">Folders</string>
+    <string name="nt_tab_tags">Tags</string>
+    <string name="nt_sort">Sort</string>
+    <string name="nt_sort_recent">Recently changed</string>
+    <string name="nt_sort_az">Title, A to Z</string>
+    <string name="nt_pinned_label">Pinned</string>
+    <string name="nt_recent_label">Recent</string>
+    <string name="nt_others_label">Others</string>
+    <string name="nt_new_folder_or_note">New folder or note</string>
+    <string name="nt_folder_info">Your notes are plain .md files in %1$s. Open them in any app, on any computer.</string>
+    <string name="nt_change_folder">Change folder</string>
+    <string name="nt_folders_label">Folders</string>
+    <string name="nt_top_folder">Not in a folder</string>
+    <string name="nt_more_label">More</string>
+    <string name="nt_bin">Recycle bin</string>
+    <string name="nt_bin_empty">The recycle bin is empty</string>
+    <string name="nt_empty_bin">Empty the bin</string>
+    <string name="nt_empty_bin_confirm">Delete the %1$d notes in the recycle bin for good?</string>
+    <string name="nt_restored">Note put back</string>
+    <string name="nt_synced">Synced %1$s</string>
+    <string name="nt_no_tags">No tags yet. Write #something in a note to tag it.</string>
+    <string name="nt_new_folder_inside">New folder inside</string>
+    <string name="nt_rename_folder">Rename folder</string>
+    <string name="nt_delete_folder">Delete folder</string>
+    <string name="nt_folder_deleted">Folder deleted</string>
+    <string name="nt_folder_not_empty">Move or delete the notes in it first</string>
+    <string name="nt_folder_options">Folder options</string>
+    <string name="nt_folder_description">%1$s, %2$d notes</string>
+    <string name="nt_tag_description">#%1$s, %2$d notes</string>
+    <string name="nt_boxes">%1$d of %2$d ticked</string>
+    <string name="notes_send_once_menu">Send once</string>
+    <string name="nt_import_unknown">That file isn\'t notes Plenty Notes can read.</string>
+    <string name="nt_imported_one">Added the note %1$s</string>
+    <plurals name="nt_imported">
+        <item quantity="one">Added %d note</item>
+        <item quantity="other">Added %d notes</item>
+    </plurals>
+    <string name="nsl_notes">Notes, sync and your data</string>
+    <string name="nsl_look">Look and feel</string>
+    <string name="nsl_help">Help</string>
+    <string name="notes_view_only">Shared with you view only: you can read it, not change it.</string>
+    <string name="nt_someone">Someone</string>
+    <string name="nt_from_person">From %1$s</string>
+    <string name="nt_share_menu">Share and where it\'s kept</string>
+    <string name="nt_shared_by">Shared by %1$s</string>
+    <string name="nt_shared_by_view">Shared by %1$s · view only</string>
+    <string name="nt_theirs_short">%1$s\'s</string>
+    <string name="nt_phone_only">This phone only</string>
+    <string name="nt_shared_short">Shared</string>
+    <string name="nt_cant_add_view_only">%1$s only lets you view this folder, so new notes can\'t go in it.</string>
+    <string name="nt_in_shared_folder">This note is in %1$s, which is shared: it\'s shared the way the folder is.</string>
+</resources>

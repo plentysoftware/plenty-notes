@@ -84,8 +84,13 @@ class NotesSettingsActivity : NotesBaseActivity() {
                     )
                 ),
             ),
-            syncRows = listOf(
-                SettingsRow.Page(s(R.string.ns_accounts), org.fossify.commons.R.drawable.plenty_ic_person, ACCOUNTS),
+            // Notes has no notifications of its own
+            notifications = false,
+            // Nextcloud, Syncthing and the like keep the notes folder in step
+            connectRows = listOf(
+                SettingsRow.Page(s(R.string.ns_accounts), org.fossify.commons.R.drawable.plenty_ic_sync, ACCOUNTS, summary = { store.folderName() ?: s(R.string.ns_in_app) }),
+            ),
+            backupRows = listOf(
                 SettingsRow.Page(s(R.string.nb_backups), org.fossify.commons.R.drawable.plenty_ic_backup, BACKUPS),
             ),
             helpUrl = "$REPO#readme",
@@ -116,26 +121,17 @@ class NotesSettingsActivity : NotesBaseActivity() {
         )
     )
 
-    private fun accounts(): SettingsPage {
-        val client = Connect.client(this)
-        return SettingsPage(
-            ACCOUNTS, s(R.string.ns_accounts), org.fossify.commons.R.drawable.plenty_ic_person, s(R.string.ns_accounts_desc), listOf(
-                SettingsSection(
-                    s(org.fossify.commons.R.string.plenty_connect_recommended), listOf(
-                        SettingsRow.Page(s(org.fossify.commons.R.string.plenty_connect), org.fossify.commons.R.drawable.plenty_ic_sync, ConnectPage.ID, summary = {
-                            if (client.isJoined) getString(org.fossify.commons.R.string.plenty_connect_connected, client.serverName ?: "") else s(org.fossify.commons.R.string.plenty_connect_not_set_up)
-                        }),
-                    )
-                ),
-                SettingsSection(
-                    s(R.string.ns_other_ways), listOf(
-                        SettingsRow.Note(s(R.string.ns_other_ways_note)),
-                        SettingsRow.Page(s(R.string.ns_folder), org.fossify.commons.R.drawable.plenty_ic_data, FOLDER),
-                    )
-                ),
-            )
+    /** Other ways to keep notes in step (Plenty Connect has its own row above this one): a cloud or Syncthing folder. */
+    private fun accounts() = SettingsPage(
+        ACCOUNTS, s(R.string.ns_accounts), org.fossify.commons.R.drawable.plenty_ic_sync, s(R.string.ns_accounts_desc), listOf(
+            SettingsSection(
+                null, listOf(
+                    SettingsRow.Note(s(R.string.ns_other_ways_note)),
+                    SettingsRow.Page(s(R.string.ns_folder), org.fossify.commons.R.drawable.plenty_ic_data, FOLDER, summary = { store.folderName() ?: s(R.string.ns_in_app) }),
+                )
+            ),
         )
-    }
+    )
 
     private fun backups() = SettingsPage(
         BACKUPS, s(R.string.nb_backups), org.fossify.commons.R.drawable.plenty_ic_backup, s(R.string.nb_desc), listOf(

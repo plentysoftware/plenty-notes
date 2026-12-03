@@ -120,6 +120,17 @@ class NoteStore(private val context: Context) {
         context.contentResolver.openOutputStream(file.uri, "wt")!!.use { it.write(text.toByteArray()) }
     }
 
+    /** Sets when a note was last changed (notes in the app's own folder only: a picked folder keeps the time it was written). */
+    fun setModified(path: String, time: Long) {
+        if (pickedFolder != null || time <= 0) return
+        val parts = path.split('/')
+        if (parts.any { it.isEmpty() || it == "." || it == ".." }) return
+        try {
+            File(File(context.filesDir, "Notes"), path).takeIf { it.isFile }?.setLastModified(time)
+        } catch (_: Exception) {
+        }
+    }
+
     /** Moves or renames a note. Returns its new path (made unique if the name is taken). */
     fun move(from: String, to: String): String {
         if (from == to) return from

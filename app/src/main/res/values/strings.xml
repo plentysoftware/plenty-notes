@@ -58,10 +58,9 @@
     <string name="ns_use_app_folder">Go back to the folder inside Plenty Notes</string>
     <string name="ns_folder_note">Folders inside it are your note folders. Syncthing or Nextcloud can keep a folder like this in step with a computer.</string>
     <string name="ns_folder_set">Notes folder changed</string>
-    <string name="ns_accounts">Accounts and sync</string>
-    <string name="ns_accounts_desc">Keep a copy of your notes on your household\'s own server.</string>
+    <string name="ns_accounts">Other ways to sync</string>
+    <string name="ns_accounts_desc">Keep your notes in step with a cloud folder or another computer.</string>
     <string name="ns_sync_notes">Notes</string>
-    <string name="ns_other_ways">Other ways</string>
     <string name="ns_other_ways_note">Pick a cloud folder (like Nextcloud) or a Syncthing folder as your notes folder, and that app keeps it in step.</string>
     <string name="ns_feedback">Send feedback</string>
     <string name="ns_feedback_value">Report a problem or suggest an idea</string>

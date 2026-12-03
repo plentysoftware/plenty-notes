@@ -5,6 +5,8 @@ import org.plentysoftware.connect.Connect
 import org.plentysoftware.connect.ConnectProtocol
 import org.plentysoftware.connect.ConnectPull
 import org.plentysoftware.connect.ConnectPush
+import org.plentysoftware.connect.ConnectRestore
+import org.plentysoftware.share.ShareSheet
 import org.plentysoftware.share.Sharing
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -41,6 +43,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 object NotesSync {
     const val NOTES = "notes"
     const val HOUSEHOLD = "Household"
+    /** The ids of notes you put in Household or in someone's shared folder (not named after a phone). */
+    private const val NEW_IN_THEIRS = "note_"
     private const val EVERY = 10 * 60 * 1000L
     private const val PULL = "notes-shared-v07"
     private val running = AtomicBoolean(false)
@@ -96,6 +100,8 @@ object NotesSync {
             val problem = try {
                 if (Connect.sends(app, NOTES)) {
                     val store = NoteStore(app)
+                    // your own notes from an old install (a reinstall, the new app ID) or an old phone, back here first
+                    ConnectRestore.run(app, client, Restore(app, store))
                     shared(app, store)
                     pushOwn(app, store)
                 }
@@ -112,8 +118,96 @@ object NotesSync {
     }
 
     // the server's ids can't hold every character a file name can, so name each note (and folder) by its path's hash
-    private fun idOf(path: String) = ConnectProtocol.b64u(ConnectProtocol.sha256(path.toByteArray())).take(32)
-    private fun folderIdOf(folder: String) = "f" + idOf(NoteShares.folderKey(folder)).take(31)
+    internal fun idOf(path: String) = ConnectProtocol.b64u(ConnectProtocol.sha256(path.toByteArray())).take(32)
+    internal fun folderIdOf(folder: String) = "f" + idOf(NoteShares.folderKey(folder)).take(31)
+
+    /**
+     * A path from the server made safe for the notes folder: no "." or ".." parts and nothing hidden (like the
+     * recycle bin's ".trash"), and a note's file ends in .md (or .txt). Null when nothing usable is left.
+     */
+    internal fun safePath(path: String?, note: Boolean): String? {
+        val parts = path.orEmpty().split('/').map { it.trim() }.filter { it.isNotEmpty() }
+        if (parts.isEmpty() || parts.any { it == "." || it == ".." || it.startsWith(".") || it.length > 120 }) return null
+        if (parts.any { p -> p.any { it in "\\:*?\"<>|\n\r\t\u0000" } }) return null
+        val p = parts.joinToString("/")
+        if (note && !p.endsWith(".md", true) && !p.endsWith(".txt", true)) return null
+        return p
+    }
+
+    /**
+     * Your own notes and shared folders coming back from an old install or phone ([ConnectRestore]). Each is put back
+     * where it was, with its sharing and pin. A note already here at the same place with the same text is the same
+     * note (nothing doubled). One with different text there is kept, and the server's comes back next to it ("Shopping 2"),
+     * so nothing is lost. Nothing on the phone is changed or deleted, and notes you keep on this phone only are left
+     * alone (they'd be taken off the server otherwise).
+     */
+    private class Restore(private val context: Context, private val store: NoteStore) : ConnectRestore.App {
+        override val collections = listOf(NOTES)
+        private val shared by lazy { load(context) }
+        private val made = HashSet<String>() // what this made (notes and folders), so a refused move takes back only those
+        private val sharedHere = HashSet<String>() // sharing this put back, taken back with a refused move
+        private val here by lazy { store.all().map { idOf(it.path) }.toHashSet().apply { store.folders().forEach { add(folderIdOf(it)) } } }
+
+        override fun isHere(change: ConnectPull.Change, localId: String) = localId in here
+
+        override fun restore(change: ConnectPull.Change): String? {
+            val d = change.data ?: return null
+            if (d["kind"]?.jsonPrimitive?.contentOrNull == "folder") {
+                val path = safePath(d["path"]?.jsonPrimitive?.contentOrNull, note = false) ?: return null
+                if (isTheirs(shared, path) || NoteShares.isLocal(context, path)) return null
+                if (path !in store.folders()) {
+                    store.makeFolder(path)
+                    made.add("$path/")
+                }
+                val key = NoteShares.folderKey(path)
+                if (Sharing.isShared(change.share) && NoteShares.shareOf(context, key) == Sharing.PRIVATE) {
+                    NoteShares.set(context, key, change.share, ShareSheet.Place.FAMILY)
+                    sharedHere.add(key)
+                }
+                return folderIdOf(path)
+            }
+            val text = d["text"]?.jsonPrimitive?.contentOrNull ?: return null
+            val title = d["title"]?.jsonPrimitive?.contentOrNull ?: "Note"
+            var wanted = safePath(d["path"]?.jsonPrimitive?.contentOrNull, note = true) ?: NoteStore.fileName(title)
+            // never into Household or a folder someone shared with you: yours go at the top instead
+            if (isTheirs(shared, wanted)) wanted = wanted.substringAfterLast('/')
+            if (NoteShares.isLocal(context, wanted)) return null
+            val path = when {
+                !store.exists(wanted) -> wanted
+                store.read(wanted).trimEnd() == text.trimEnd() -> return mergeWith(wanted, change, d) // the same note
+                else -> store.unique(wanted)
+            }
+            store.write(path, text)
+            made.add(path)
+            (d["modified"]?.jsonPrimitive?.longOrNull)?.let { store.setModified(path, it) }
+            return mergeWith(path, change, d)
+        }
+
+        /** Its pin and sharing back (a note in a shared folder has the folder's), and its id. */
+        private fun mergeWith(path: String, change: ConnectPull.Change, d: JsonObject): String {
+            if (d["pinned"]?.jsonPrimitive?.booleanOrNull == true) store.setPinned(path, true)
+            val inFolder = d["folder"]?.jsonPrimitive?.contentOrNull != null && NoteShares.sharedFolderOf(context, path) != null
+            if (!inFolder && Sharing.isShared(change.share) && NoteShares.shareOf(context, path) == Sharing.PRIVATE) {
+                NoteShares.set(context, path, change.share, ShareSheet.Place.FAMILY)
+                sharedHere.add(path)
+            }
+            return idOf(path)
+        }
+
+        override fun discard(change: ConnectPull.Change, localId: String) {
+            val d = change.data ?: return
+            if (d["kind"]?.jsonPrimitive?.contentOrNull == "folder") {
+                val path = store.folders().firstOrNull { folderIdOf(it) == localId } ?: return
+                val key = NoteShares.folderKey(path)
+                if (sharedHere.remove(key)) NoteShares.set(context, key, Sharing.PRIVATE, ShareSheet.Place.ACCOUNT)
+                if (made.remove("$path/")) store.deleteFolderIfEmpty(path)
+                return
+            }
+            val path = (made + sharedHere).firstOrNull { !it.endsWith("/") && idOf(it) == localId } ?: return
+            if (sharedHere.remove(path)) NoteShares.set(context, path, Sharing.PRIVATE, ShareSheet.Place.ACCOUNT)
+            if (made.remove(path)) store.delete(path)
+        }
+    }
 
     /** Your own notes, and the folders you've shared, each shared its own way. */
     private fun pushOwn(context: Context, store: NoteStore) {
@@ -226,81 +320,105 @@ object NotesSync {
         // 1. down: the household's notes, and everyone else's shared with you
         val prefix = client.deviceId?.take(12)?.plus(".")
         val sent = loadSent(context)
-        ConnectPull(context, client, PULL).pull(listOf(NOTES)) { changes ->
-            val mine = store.folders().filter { !isTheirs(shared, it) }.toSet()
-            for (ch in changes) {
-                val known = shared[ch.id]
-                var inYourFolder: String? = null
-                if (ch.owner == me && known == null) {
-                    if (prefix == null) continue
-                    // your own, from this phone: the files here already, unless someone you shared it with changed it
-                    if (ch.id.startsWith(prefix)) {
-                        theirChangeToYours(context, store, ch, prefix, sent)
-                        continue
+        // yours, put in a folder someone shared with you, that came before the folder did: looked at again at the end
+        val later = ArrayList<ConnectPull.Change>()
+        fun handle(ch: ConnectPull.Change, mine: Set<String>, last: Boolean) {
+            val known = shared[ch.id]
+            var inYourFolder: String? = null
+            if (ch.owner == me && known == null) {
+                if (prefix == null) return
+                // your own, from this phone: the files here already, unless someone you shared it with changed it
+                if (ch.id.startsWith(prefix)) {
+                    theirChangeToYours(context, store, ch, prefix, sent)
+                    return
+                }
+                val folder = ch.data?.get("folder")?.jsonPrimitive?.contentOrNull
+                val theirPath = ch.data?.get("path")?.jsonPrimitive?.contentOrNull
+                if (ch.id.startsWith(NEW_IN_THEIRS)) {
+                    // one of yours in Household or in someone's shared folder (made before a reinstall, or on your
+                    // other phone): it comes down like theirs, and stays in step from now on
+                    if (ch.deleted || ch.data == null) return
+                    val inTheirs = folder != null && shared[folder]?.kind == "folder"
+                    val household = ch.data!!["household"]?.jsonPrimitive?.booleanOrNull == true
+                    if (!inTheirs && !household) {
+                        if (folder != null && !last) later.add(ch)
+                        return
                     }
+                } else {
                     // a note someone added to one of your shared folders: it goes in that folder here
-                    val folder = ch.data?.get("folder")?.jsonPrimitive?.contentOrNull
-                    val theirPath = ch.data?.get("path")?.jsonPrimitive?.contentOrNull
-                    if (ch.deleted || folder == null || !folder.startsWith(prefix) || theirPath == null) continue // your other phones' notes
+                    if (ch.deleted || folder == null || !folder.startsWith(prefix) || theirPath == null) return // your other phones' notes
                     inYourFolder = theirPath.substringBeforeLast('/', "")
                 }
-                if (ch.deleted || ch.data == null) {
-                    if (known != null) {
-                        // gone from the server (or not shared with you any more): only kept if you changed it since
-                        if (known.kind == "folder") {
-                            store.deleteFolderIfEmpty(known.path)
-                        } else if (store.exists(known.path) && hash(store.read(known.path)) == known.hash) {
-                            store.delete(known.path)
-                            known.path.substringBeforeLast('/', "").takeIf { it.isNotEmpty() && it != HOUSEHOLD }?.let { store.deleteFolderIfEmpty(it) }
-                        }
-                        shared.remove(ch.id)
-                    }
-                    continue
-                }
-                val d = ch.data!!
-                val view = !Sharing.canEdit(ch.share, ch.owner, me) && !(ch.owner == "household" && admin(context))
-                if (d["kind"]?.jsonPrimitive?.contentOrNull == "folder") {
-                    val name = NoteStore.fileName(d["name"]?.jsonPrimitive?.contentOrNull ?: "Folder").removeSuffix(".md")
-                    val wanted = freeFolder(store, "$name · ${ownerName(context, ch.owner)}", mine)
-                    var dir = known?.path ?: wanted
-                    if (known != null && known.path != wanted && wanted !in store.folders()) {
-                        // renamed by its owner: renamed here too
-                        store.renameFolder(known.path, wanted)
-                        dir = wanted
-                    }
-                    store.makeFolder(dir)
-                    shared[ch.id] = Shared(ch.id, dir, ch.rev, "", view, ch.owner, ch.share, "folder", null, d.toString())
-                    continue
-                }
-                val text = d["text"]?.jsonPrimitive?.contentOrNull.orEmpty()
-                val title = d["title"]?.jsonPrimitive?.contentOrNull ?: d["path"]?.jsonPrimitive?.contentOrNull?.substringAfterLast('/')?.removeSuffix(".md") ?: "Note"
-                val folderId = d["folder"]?.jsonPrimitive?.contentOrNull
-                val parent = folderId?.let { shared[it] }?.takeIf { it.kind == "folder" }
-                val dir = when {
-                    inYourFolder != null -> inYourFolder
-                    parent != null -> {
-                        // a folder inside their shared folder: the same here
-                        val top = obj(parent.data)?.get("path")?.jsonPrimitive?.contentOrNull.orEmpty()
-                        val theirs = d["path"]?.jsonPrimitive?.contentOrNull.orEmpty()
-                        val sub = if (top.isNotEmpty() && theirs.startsWith("$top/")) theirs.removePrefix("$top/").substringBeforeLast('/', "") else ""
-                        if (sub.isEmpty()) parent.path else "${parent.path}/$sub"
-                    }
-                    ch.owner == "household" -> HOUSEHOLD
-                    known != null && isHousehold(known.path) -> HOUSEHOLD // shared with you before 0.7: stays where it was
-                    else -> context.getString(R.string.nt_from_person, ownerName(context, ch.owner))
-                }
-                val wanted = "$dir/${NoteStore.fileName(title)}"
-                val localChanged = known != null && store.exists(known.path) && hash(store.read(known.path)) != known.hash
-                if (localChanged && !view) continue // yours goes up below, and wins
-                var path = known?.path ?: store.unique(wanted)
-                if (known != null && wanted != known.path) {
-                    // renamed or moved by its owner: the same here
-                    if (store.exists(known.path)) store.delete(known.path)
-                    path = store.unique(wanted)
-                }
-                store.write(path, text)
-                shared[ch.id] = Shared(ch.id, path, ch.rev, hash(text), view, ch.owner, ch.share, "note", folderId, d.toString())
             }
+            if (ch.deleted || ch.data == null) {
+                if (known != null) {
+                    // gone from the server (or not shared with you any more): only kept if you changed it since
+                    if (known.kind == "folder") {
+                        store.deleteFolderIfEmpty(known.path)
+                    } else if (store.exists(known.path) && hash(store.read(known.path)) == known.hash) {
+                        store.delete(known.path)
+                        known.path.substringBeforeLast('/', "").takeIf { it.isNotEmpty() && it != HOUSEHOLD }?.let { store.deleteFolderIfEmpty(it) }
+                    }
+                    shared.remove(ch.id)
+                }
+                return
+            }
+            val d = ch.data!!
+            val view = !Sharing.canEdit(ch.share, ch.owner, me) && !(ch.owner == "household" && admin(context))
+            if (d["kind"]?.jsonPrimitive?.contentOrNull == "folder") {
+                val name = NoteStore.fileName(d["name"]?.jsonPrimitive?.contentOrNull ?: "Folder").removeSuffix(".md")
+                val wanted = freeFolder(store, "$name · ${ownerName(context, ch.owner)}", mine)
+                var dir = known?.path ?: wanted
+                if (known != null && known.path != wanted && wanted !in store.folders()) {
+                    // renamed by its owner: renamed here too
+                    store.renameFolder(known.path, wanted)
+                    dir = wanted
+                }
+                store.makeFolder(dir)
+                shared[ch.id] = Shared(ch.id, dir, ch.rev, "", view, ch.owner, ch.share, "folder", null, d.toString())
+                return
+            }
+            val text = d["text"]?.jsonPrimitive?.contentOrNull.orEmpty()
+            val title = d["title"]?.jsonPrimitive?.contentOrNull ?: d["path"]?.jsonPrimitive?.contentOrNull?.substringAfterLast('/')?.removeSuffix(".md") ?: "Note"
+            val folderId = d["folder"]?.jsonPrimitive?.contentOrNull
+            val parent = folderId?.let { shared[it] }?.takeIf { it.kind == "folder" }
+            val dir = when {
+                inYourFolder != null -> inYourFolder
+                parent != null -> {
+                    // a folder inside their shared folder: the same here
+                    val top = obj(parent.data)?.get("path")?.jsonPrimitive?.contentOrNull.orEmpty()
+                    val theirs = d["path"]?.jsonPrimitive?.contentOrNull.orEmpty()
+                    val sub = if (top.isNotEmpty() && theirs.startsWith("$top/")) theirs.removePrefix("$top/").substringBeforeLast('/', "") else ""
+                    if (sub.isEmpty()) parent.path else "${parent.path}/$sub"
+                }
+                ch.owner == "household" -> HOUSEHOLD
+                // made in Household by someone who isn't an admin (theirs, shared with everyone): in Household too
+                d["household"]?.jsonPrimitive?.booleanOrNull == true && (known == null || isHousehold(known.path)) -> HOUSEHOLD
+                known != null && isHousehold(known.path) -> HOUSEHOLD // shared with you before 0.7: stays where it was
+                else -> context.getString(R.string.nt_from_person, ownerName(context, ch.owner))
+            }
+            val wanted = "$dir/${NoteStore.fileName(title)}"
+            val localChanged = known != null && store.exists(known.path) && hash(store.read(known.path)) != known.hash
+            if (localChanged && !view) return // yours goes up below, and wins
+            // new here: the same note already in that place (a notes folder you picked kept it through a reinstall) is it
+            val same = wanted.takeIf { known == null && inYourFolder == null && store.exists(it) && shared.values.none { s -> s.path == it } && store.read(it).trimEnd() == text.trimEnd() }
+            var path = known?.path ?: same ?: store.unique(wanted)
+            if (known != null && wanted != known.path) {
+                // renamed or moved by its owner: the same here
+                if (store.exists(known.path)) store.delete(known.path)
+                path = store.unique(wanted)
+            }
+            store.write(path, text)
+            shared[ch.id] = Shared(ch.id, path, ch.rev, hash(text), view, ch.owner, ch.share, "note", folderId, d.toString())
+        }
+        ConnectPull(context, client, PULL).pull(listOf(NOTES)) { changes ->
+            val mine = store.folders().filter { !isTheirs(shared, it) }.toSet()
+            for (ch in changes) handle(ch, mine, last = false)
+            save(context, shared)
+        }
+        if (later.isNotEmpty()) {
+            val mine = store.folders().filter { !isTheirs(shared, it) }.toSet()
+            later.forEach { handle(it, mine, last = true) }
             save(context, shared)
         }
         saveSent(context, sent)

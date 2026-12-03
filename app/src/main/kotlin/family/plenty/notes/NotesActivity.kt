@@ -143,11 +143,17 @@ class NotesActivity : NotesBaseActivity() {
             } catch (_: Exception) {
                 0
             }
+            val words = try {
+                shareWords(all, f)
+            } catch (_: Exception) {
+                emptyMap()
+            }
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
                 notes = all
                 folders = f
                 trashed = bin
+                subs = words
                 if (filter != ALL && filter != PINNED && !filter.startsWith("#") && filter !in folders) filter = ALL
                 draw()
             }
@@ -155,6 +161,57 @@ class NotesActivity : NotesBaseActivity() {
     }
 
     private val sort get() = prefs.getString("sort", "recent") ?: "recent"
+
+    /** Each folder's and note's sharing in words: folders in full ("Shared by Emily"), notes short ("Shared"). */
+    private var subs: Map<String, String> = emptyMap()
+
+    private fun shareWords(all: List<Note>, folders: List<String>): Map<String, String> {
+        val out = HashMap<String, String>()
+        val joined = Connect.client(this).isJoined
+        for (f in folders) {
+            val owner = NotesSync.ownerOf(this, f)
+            out[NoteShares.folderKey(f)] = when {
+                owner != null && owner != NotesSync.HOUSEHOLD -> getString(if (NotesSync.canAddTo(this, f)) R.string.nt_shared_by else R.string.nt_shared_by_view, owner)
+                owner != null -> continue
+                NoteShares.isLocal(this, f) -> getString(R.string.nt_phone_only)
+                joined && family.plenty.share.Sharing.isShared(NoteShares.shareOf(this, NoteShares.folderKey(f))) ->
+                    family.plenty.share.Sharing.label(this, NoteShares.shareOf(this, NoteShares.folderKey(f)))
+                else -> continue
+            }
+        }
+        for (n in all) {
+            val owner = NotesSync.ownerOf(this, n.path)
+            out[n.path] = when {
+                owner != null && owner != NotesSync.HOUSEHOLD -> getString(R.string.nt_theirs_short, owner)
+                owner != null -> continue
+                NoteShares.isLocal(this, n.path) -> getString(R.string.nt_phone_only)
+                joined && family.plenty.share.Sharing.isShared(NoteShares.effectiveShare(this, n.path)) -> getString(R.string.nt_shared_short)
+                else -> continue
+            }
+        }
+        return out
+    }
+
+    /** Where a note or folder of yours is kept, and who it's shared with. A note in a shared folder goes with its folder. */
+    private fun share(path: String, isFolder: Boolean) {
+        ensureBackgroundThread {
+            val inFolder = if (isFolder) null else NoteShares.sharedFolderOf(this, path)
+            val key = if (isFolder) NoteShares.folderKey(path) else if (inFolder != null) NoteShares.folderKey(inFolder) else path
+            val share = NoteShares.shareOf(this, key)
+            val place = NoteShares.place(this, key)
+            val title = key.trimEnd('/').substringAfterLast('/').removeSuffix(".md")
+            runOnUiThread {
+                if (inFolder != null) toast(getString(R.string.nt_in_shared_folder, inFolder.substringAfterLast('/')))
+                family.plenty.share.ShareSheet.show(this, title, share, place) { newShare, newPlace ->
+                    ensureBackgroundThread {
+                        NoteShares.set(this, key, newShare, newPlace)
+                        NotesSync.maybeSync(this, force = true) { runOnUiThread { load() } }
+                        runOnUiThread { load() }
+                    }
+                }
+            }
+        }
+    }
 
     // ------------------------------------------------------------------ drawing
 
@@ -226,7 +283,7 @@ class NotesActivity : NotesBaseActivity() {
         rows.add(Row.Info(getString(R.string.nt_folder_info, store.folderName() ?: getString(R.string.ns_in_app))))
         rows.add(Row.Label(getString(R.string.nt_folders_label)))
         rows.add(Row.Folder("", getString(R.string.nt_top_folder), notes.count { it.folder.isEmpty() }, 0))
-        folders.forEach { f -> rows.add(Row.Folder(f, f.substringAfterLast('/'), notes.count { it.folder == f || it.folder.startsWith("$f/") }, f.count { it == '/' })) }
+        folders.forEach { f -> rows.add(Row.Folder(f, f.substringAfterLast('/'), notes.count { it.folder == f || it.folder.startsWith("$f/") }, f.count { it == '/' }, subs[NoteShares.folderKey(f)])) }
         rows.add(Row.Label(getString(R.string.nt_more_label)))
         rows.add(Row.Bin(trashed))
         val client = Connect.client(this)
@@ -272,9 +329,17 @@ class NotesActivity : NotesBaseActivity() {
             menu.show()
         } else {
             val folder = if (filter != ALL && filter != PINNED && !filter.startsWith("#")) filter else ""
+            if (!canAdd(folder)) return
             val tagText = if (filter.startsWith("#")) "\n\n$filter" else null
             openEditor(null, folder = folder, initialText = tagText)
         }
+    }
+
+    /** Not in someone's folder you can only view (says so). */
+    private fun canAdd(folder: String): Boolean {
+        if (folder.isEmpty() || NotesSync.canAddTo(this, folder)) return true
+        toast(getString(R.string.nt_cant_add_view_only, NotesSync.ownerOf(this, folder) ?: getString(R.string.nt_someone)))
+        return false
     }
 
     private fun openEditor(path: String?, folder: String = "", initialText: String? = null, initialTitle: String? = null) {
@@ -322,14 +387,17 @@ class NotesActivity : NotesBaseActivity() {
         val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
         menu.menu.add(0, 1, 0, R.string.notes_new)
         menu.menu.add(0, 2, 1, R.string.nt_new_folder_inside)
-        if (folder.isNotEmpty()) {
-            menu.menu.add(0, 3, 2, R.string.nt_rename_folder)
-            menu.menu.add(0, 4, 3, R.string.nt_delete_folder)
+        val theirs = folder.isNotEmpty() && NotesSync.isTheirs(this, folder)
+        if (folder.isNotEmpty() && !theirs) {
+            menu.menu.add(0, 5, 2, R.string.nt_share_menu)
+            menu.menu.add(0, 3, 3, R.string.nt_rename_folder)
+            menu.menu.add(0, 4, 4, R.string.nt_delete_folder)
         }
         menu.setOnMenuItemClickListener {
             when (it.itemId) {
-                1 -> openEditor(null, folder = folder)
-                2 -> newFolder(folder)
+                1 -> if (canAdd(folder)) openEditor(null, folder = folder)
+                2 -> if (canAdd(folder)) newFolder(folder)
+                5 -> share(folder, isFolder = true)
                 3 -> nameDialog(R.string.nt_rename_folder, folder.substringAfterLast('/')) { name ->
                     val to = if ('/' in folder) folder.substringBeforeLast('/') + "/" + name else name
                     ensureBackgroundThread {
@@ -394,7 +462,7 @@ class NotesActivity : NotesBaseActivity() {
     sealed class Row {
         data class Label(val text: String) : Row()
         data class NoteRow(val note: Note, val pinned: Boolean) : Row()
-        data class Folder(val path: String, val name: String, val count: Int, val depth: Int) : Row()
+        data class Folder(val path: String, val name: String, val count: Int, val depth: Int, val sub: String? = null) : Row()
         data class Tag(val tag: String, val count: Int) : Row()
         data class Info(val text: String) : Row()
         data class Bin(val count: Int) : Row()
@@ -477,9 +545,13 @@ class NotesActivity : NotesBaseActivity() {
         is Row.Folder -> card {
             setPadding(PlentyUi.dp(context, 14 + row.depth * 20), paddingTop, paddingRight, paddingBottom)
             addView(icon(R.drawable.nt_ic_folders))
-            addView(PlentyUi.text(context, row.name, 1f, bold = row.depth == 0), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            addView(LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                addView(PlentyUi.text(context, row.name, 1f, bold = row.depth == 0))
+                if (row.sub != null) addView(PlentyUi.text(context, row.sub, 0.78f).apply { alpha = 0.7f })
+            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             addView(count(row.count))
-            contentDescription = getString(R.string.nt_folder_description, row.name, row.count)
+            contentDescription = getString(R.string.nt_folder_description, row.name, row.count) + (row.sub?.let { ". $it" } ?: "")
             setOnClickListener {
                 filter = if (row.path.isEmpty()) ALL else row.path
                 switchTo(NOTES)
@@ -548,7 +620,8 @@ class NotesActivity : NotesBaseActivity() {
             }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = PlentyUi.dp(context, 6) })
         }
         val when_ = DateUtils.getRelativeTimeSpanString(note.modified, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString()
-        meta.addView(PlentyUi.text(context, listOfNotNull(note.folder.ifEmpty { null }, when_).joinToString(" · "), 0.72f).apply { alpha = 0.65f })
+        val sub = subs[note.path]
+        meta.addView(PlentyUi.text(context, listOfNotNull(note.folder.ifEmpty { null }, sub, when_).joinToString(" · "), 0.72f).apply { alpha = 0.65f })
         addView(meta)
         contentDescription = listOfNotNull(
             note.title,
@@ -557,6 +630,7 @@ class NotesActivity : NotesBaseActivity() {
             note.preview.ifEmpty { null },
             note.tags.joinToString(" ") { "#$it" }.ifEmpty { null },
             note.folder.ifEmpty { null },
+            sub,
             when_,
         ).joinToString(". ")
         setOnClickListener { openEditor(note.path) }
@@ -565,6 +639,7 @@ class NotesActivity : NotesBaseActivity() {
             menu.menu.add(0, 1, 0, if (pinned) R.string.notes_unpin else R.string.notes_pin)
             menu.menu.add(0, 2, 1, R.string.notes_send_once_menu)
             menu.menu.add(0, 3, 2, R.string.notes_delete)
+            if (!NotesSync.isTheirs(context, note.path)) menu.menu.add(0, 4, 3, R.string.nt_share_menu)
             menu.setOnMenuItemClickListener {
                 when (it.itemId) {
                     1 -> {
@@ -575,6 +650,7 @@ class NotesActivity : NotesBaseActivity() {
                         val text = store.read(note.path)
                         runOnUiThread { family.plenty.share.SendOnce(this@NotesActivity, note.title, "# ${note.title}\n\n$text") }
                     }
+                    4 -> share(note.path, isFolder = false)
                     3 -> ConfirmationDialog(this@NotesActivity, getString(R.string.notes_delete_confirm, note.title), 0, R.string.notes_delete, org.fossify.commons.R.string.cancel) {
                         ensureBackgroundThread {
                             store.trash(note.path)

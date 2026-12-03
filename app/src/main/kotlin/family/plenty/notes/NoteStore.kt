@@ -124,7 +124,14 @@ class NoteStore(private val context: Context) {
         val target = unique(to)
         write(target, read(from))
         find(from)?.delete()
+        renamed(from, target)
         return target
+    }
+
+    /** A note's file got a new name or folder: its sharing, and what it's in step with, go with it. */
+    fun renamed(from: String, to: String) {
+        NoteShares.moved(context, from, to)
+        NotesSync.moved(context, from, to)
     }
 
     /** Deletes a note's file for good (used when a note is renamed: its text is already in the new file). */
@@ -183,6 +190,8 @@ class NoteStore(private val context: Context) {
         // empty folders inside it too
         folders().filter { it == from || it.startsWith("$from/") }.forEach { makeFolder(to + it.removePrefix(from)) }
         deleteFolderIfEmpty(from)
+        NoteShares.folderMoved(context, from, to)
+        NotesSync.folderMoved(context, from, to)
     }
 
     /** Deletes a folder if nothing (no notes, at any depth) is left in it. Returns whether it went. */

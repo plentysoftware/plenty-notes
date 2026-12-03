@@ -132,4 +132,14 @@
     <string name="nsl_look">Look and feel</string>
     <string name="nsl_help">Help</string>
     <string name="notes_view_only">Shared with you view only: you can read it, not change it.</string>
+    <string name="nt_someone">Someone</string>
+    <string name="nt_from_person">From %1$s</string>
+    <string name="nt_share_menu">Share and where it\'s kept</string>
+    <string name="nt_shared_by">Shared by %1$s</string>
+    <string name="nt_shared_by_view">Shared by %1$s · view only</string>
+    <string name="nt_theirs_short">%1$s\'s</string>
+    <string name="nt_phone_only">This phone only</string>
+    <string name="nt_shared_short">Shared</string>
+    <string name="nt_cant_add_view_only">%1$s only lets you view this folder, so new notes can\'t go in it.</string>
+    <string name="nt_in_shared_folder">This note is in %1$s, which is shared: it\'s shared the way the folder is.</string>
 </resources>

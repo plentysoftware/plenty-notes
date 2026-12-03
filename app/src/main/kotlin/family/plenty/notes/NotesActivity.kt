@@ -276,7 +276,13 @@ class NotesActivity : NotesBaseActivity() {
             if (rest.isNotEmpty()) rows.add(Row.Label(getString(if (sort == "az") R.string.nt_others_label else R.string.nt_recent_label)))
         }
         (if (filter == PINNED) pins else rest).forEach { rows.add(Row.NoteRow(it, it.path in pinned)) }
-        if (shown.isEmpty()) rows.add(Row.Empty(getString(if (q.isEmpty()) R.string.notes_empty else R.string.notes_nothing_found)))
+        // empty because of the chip picked (Pinned, a folder, a #tag), not because there are no notes: say that
+        if (shown.isEmpty()) rows.add(Row.Empty(when {
+            q.isNotEmpty() -> getString(R.string.notes_nothing_found)
+            filter == PINNED -> getString(R.string.nt_no_pinned)
+            filter != ALL && notes.isNotEmpty() -> getString(R.string.nt_none_here)
+            else -> getString(R.string.notes_empty)
+        }))
         return rows
     }
 
@@ -291,7 +297,7 @@ class NotesActivity : NotesBaseActivity() {
         val client = Connect.client(this)
         rows.add(Row.Sync(if (client.isJoined) {
             val at = Connect.lastSync(this)
-            getString(R.string.nt_synced, if (at == 0L) getString(org.fossify.commons.R.string.plenty_connect_never) else DateUtils.getRelativeTimeSpanString(at, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString())
+            getString(R.string.nt_synced, if (at == 0L) getString(org.fossify.commons.R.string.plenty_connect_never) else family.plenty.ui.PlentyUi.ago(this@NotesActivity, at).toString())
         } else getString(org.fossify.commons.R.string.plenty_connect_not_set_up)))
         return rows
     }
@@ -433,7 +439,7 @@ class NotesActivity : NotesBaseActivity() {
                     toast(R.string.nt_bin_empty)
                     return@runOnUiThread
                 }
-                val names = items.map { it.first.substringAfter(' ').removeSuffix(".md") + "  ·  " + DateUtils.getRelativeTimeSpanString(it.second, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS) }.toTypedArray()
+                val names = items.map { it.first.substringAfter(' ').removeSuffix(".md") + "  ·  " + family.plenty.ui.PlentyUi.ago(this@NotesActivity, it.second) }.toTypedArray()
                 androidx.appcompat.app.AlertDialog.Builder(this)
                     .setTitle(R.string.nt_bin)
                     .setItems(names) { _, i ->
@@ -621,7 +627,7 @@ class NotesActivity : NotesBaseActivity() {
                 setPadding(PlentyUi.dp(context, 8), PlentyUi.dp(context, 2), PlentyUi.dp(context, 8), PlentyUi.dp(context, 2))
             }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = PlentyUi.dp(context, 6) })
         }
-        val when_ = DateUtils.getRelativeTimeSpanString(note.modified, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString()
+        val when_ = family.plenty.ui.PlentyUi.ago(this@NotesActivity, note.modified).toString()
         val sub = subs[note.path]
         meta.addView(PlentyUi.text(context, listOfNotNull(note.folder.ifEmpty { null }, sub, when_).joinToString(" · "), 0.72f).apply { alpha = 0.65f })
         addView(meta)

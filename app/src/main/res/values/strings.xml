@@ -14,6 +14,8 @@
     <string name="notes_pinned_one">Pinned</string>
     <string name="notes_unpinned">Unpinned</string>
     <string name="notes_empty">No notes yet. Tap + to write one.</string>
+    <string name="nt_no_pinned">No pinned notes. Hold a note to pin it.</string>
+    <string name="nt_none_here">No notes here yet. Tap + to write one.</string>
     <string name="notes_nothing_found">No notes match.</string>
     <string name="notes_cant_read">Couldn\'t read the notes folder. Pick it again in Settings.</string>
 

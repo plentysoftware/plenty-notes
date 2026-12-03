@@ -119,7 +119,7 @@ class NotesSettingsActivity : NotesBaseActivity() {
     private fun accounts(): SettingsPage {
         val client = Connect.client(this)
         return SettingsPage(
-            ACCOUNTS, s(R.string.ns_accounts), org.fossify.commons.R.drawable.plenty_ic_sync, s(R.string.ns_accounts_desc), listOf(
+            ACCOUNTS, s(R.string.ns_accounts), org.fossify.commons.R.drawable.plenty_ic_person, s(R.string.ns_accounts_desc), listOf(
                 SettingsSection(
                     s(org.fossify.commons.R.string.plenty_connect_recommended), listOf(
                         SettingsRow.Page(s(org.fossify.commons.R.string.plenty_connect), org.fossify.commons.R.drawable.plenty_ic_sync, ConnectPage.ID, summary = {
@@ -143,7 +143,7 @@ class NotesSettingsActivity : NotesBaseActivity() {
                 null, listOf(
                     SettingsRow.Action(s(R.string.nb_now), value = {
                         NotesBackup.lastProblem(this) ?: NotesBackup.last(this).let {
-                            if (it == 0L) s(R.string.nb_never) else getString(R.string.nb_last, DateUtils.getRelativeTimeSpanString(it, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS))
+                            if (it == 0L) s(R.string.nb_never) else getString(R.string.nb_last, family.plenty.ui.PlentyUi.ago(this@NotesSettingsActivity, it))
                         }
                     }) {
                         toast(R.string.nb_backing_up)

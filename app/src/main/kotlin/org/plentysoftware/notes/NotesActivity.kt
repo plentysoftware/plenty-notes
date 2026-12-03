@@ -1,6 +1,6 @@
-package family.plenty.notes
+package org.plentysoftware.notes
 
-import family.plenty.ui.showPlenty
+import org.plentysoftware.ui.showPlenty
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -15,11 +15,11 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.RecyclerView
-import family.plenty.connect.Connect
-import family.plenty.theme.PlentyTheme
-import family.plenty.ui.PlentyBottomBar
-import family.plenty.ui.PlentyTopBar
-import family.plenty.ui.PlentyUi
+import org.plentysoftware.connect.Connect
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyBottomBar
+import org.plentysoftware.ui.PlentyTopBar
+import org.plentysoftware.ui.PlentyUi
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.extensions.getAlertDialogBuilder
@@ -32,7 +32,7 @@ import org.fossify.commons.extensions.setupDialogStuff
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.ensureBackgroundThread
-import family.plenty.notes.databinding.ActivityNotesBinding
+import org.plentysoftware.notes.databinding.ActivityNotesBinding
 
 /**
  * Plenty Notes' main screen, as designed: Notes, Folders and Tags along the bottom. The top bar holds the
@@ -58,7 +58,7 @@ class NotesActivity : NotesBaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         // first open: welcome, privacy, bring in a backup, join the household server
-        family.plenty.welcome.PlentyWelcome.maybeShow(this)
+        org.plentysoftware.welcome.PlentyWelcome.maybeShow(this)
         binding.notesList.adapter = adapter
         top = PlentyTopBar(this)
         binding.notesTop.addView(top)
@@ -94,8 +94,8 @@ class NotesActivity : NotesBaseActivity() {
         val bar = PlentyTheme.shownBarColor(this)
         window.setStatusBarAppearance(bar)
         window.setNavigationBarAppearance(bar)
-        binding.notesNew.backgroundTintList = ColorStateList.valueOf(family.plenty.theme.PlentyTheme.buttonColor(this))
-        binding.notesNew.imageTintList = ColorStateList.valueOf(family.plenty.theme.PlentyTheme.onColor(family.plenty.theme.PlentyTheme.buttonColor(this)))
+        binding.notesNew.backgroundTintList = ColorStateList.valueOf(org.plentysoftware.theme.PlentyTheme.buttonColor(this))
+        binding.notesNew.imageTintList = ColorStateList.valueOf(org.plentysoftware.theme.PlentyTheme.onColor(org.plentysoftware.theme.PlentyTheme.buttonColor(this)))
         load()
         NotesSync.maybeSync(this) { runOnUiThread { load() } }
         NotesBackup.maybeDaily(this)
@@ -174,8 +174,8 @@ class NotesActivity : NotesBaseActivity() {
                 owner != null && owner != NotesSync.HOUSEHOLD -> getString(if (NotesSync.canAddTo(this, f)) R.string.nt_shared_by else R.string.nt_shared_by_view, owner)
                 owner != null -> continue
                 NoteShares.isLocal(this, f) -> getString(R.string.nt_phone_only)
-                joined && family.plenty.share.Sharing.isShared(NoteShares.shareOf(this, NoteShares.folderKey(f))) ->
-                    family.plenty.share.Sharing.label(this, NoteShares.shareOf(this, NoteShares.folderKey(f)))
+                joined && org.plentysoftware.share.Sharing.isShared(NoteShares.shareOf(this, NoteShares.folderKey(f))) ->
+                    org.plentysoftware.share.Sharing.label(this, NoteShares.shareOf(this, NoteShares.folderKey(f)))
                 else -> continue
             }
         }
@@ -187,7 +187,7 @@ class NotesActivity : NotesBaseActivity() {
                 owner != null && owner != NotesSync.HOUSEHOLD -> getString(R.string.nt_theirs_short, owner)
                 owner != null -> continue
                 NoteShares.isLocal(this, n.path) -> getString(R.string.nt_phone_only)
-                joined && family.plenty.share.Sharing.isShared(NoteShares.effectiveShare(this, n.path)) -> getString(R.string.nt_shared_short)
+                joined && org.plentysoftware.share.Sharing.isShared(NoteShares.effectiveShare(this, n.path)) -> getString(R.string.nt_shared_short)
                 else -> continue
             }
         }
@@ -204,7 +204,7 @@ class NotesActivity : NotesBaseActivity() {
             val title = key.trimEnd('/').substringAfterLast('/').removeSuffix(".md")
             runOnUiThread {
                 if (inFolder != null) toast(getString(R.string.nt_in_shared_folder, inFolder.substringAfterLast('/')))
-                family.plenty.share.ShareSheet.show(this, title, share, place) { newShare, newPlace ->
+                org.plentysoftware.share.ShareSheet.show(this, title, share, place) { newShare, newPlace ->
                     ensureBackgroundThread {
                         NoteShares.set(this, key, newShare, newPlace)
                         NotesSync.maybeSync(this, force = true) { runOnUiThread { load() } }
@@ -297,7 +297,7 @@ class NotesActivity : NotesBaseActivity() {
         val client = Connect.client(this)
         rows.add(Row.Sync(if (client.isJoined) {
             val at = Connect.lastSync(this)
-            getString(R.string.nt_synced, if (at == 0L) getString(org.fossify.commons.R.string.plenty_connect_never) else family.plenty.ui.PlentyUi.ago(this@NotesActivity, at).toString())
+            getString(R.string.nt_synced, if (at == 0L) getString(org.fossify.commons.R.string.plenty_connect_never) else org.plentysoftware.ui.PlentyUi.ago(this@NotesActivity, at).toString())
         } else getString(org.fossify.commons.R.string.plenty_connect_not_set_up)))
         return rows
     }
@@ -439,7 +439,7 @@ class NotesActivity : NotesBaseActivity() {
                     toast(R.string.nt_bin_empty)
                     return@runOnUiThread
                 }
-                val names = items.map { it.first.substringAfter(' ').removeSuffix(".md") + "  ·  " + family.plenty.ui.PlentyUi.ago(this@NotesActivity, it.second) }.toTypedArray()
+                val names = items.map { it.first.substringAfter(' ').removeSuffix(".md") + "  ·  " + org.plentysoftware.ui.PlentyUi.ago(this@NotesActivity, it.second) }.toTypedArray()
                 androidx.appcompat.app.AlertDialog.Builder(this)
                     .setTitle(R.string.nt_bin)
                     .setItems(names) { _, i ->
@@ -547,7 +547,7 @@ class NotesActivity : NotesBaseActivity() {
             addView(PlentyUi.text(context, row.text, 0.9f))
             addView(PlentyUi.text(context, getString(R.string.nt_change_folder), 0.9f, color = getProperPrimaryColor(), bold = true).apply { setPadding(0, PlentyUi.dp(context, 8), 0, 0) })
             contentDescription = row.text + ". " + getString(R.string.nt_change_folder)
-            setOnClickListener { family.plenty.settings.PlentySettingsScreen.open(this@NotesActivity, NotesSettingsActivity::class.java, NotesSettingsActivity.FOLDER) }
+            setOnClickListener { org.plentysoftware.settings.PlentySettingsScreen.open(this@NotesActivity, NotesSettingsActivity::class.java, NotesSettingsActivity.FOLDER) }
         }
         is Row.NoteRow -> noteCard(row.note, row.pinned)
         is Row.Folder -> card {
@@ -595,7 +595,7 @@ class NotesActivity : NotesBaseActivity() {
                 addView(PlentyUi.text(context, row.text, 0.82f).apply { alpha = 0.75f })
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             contentDescription = getString(org.fossify.commons.R.string.plenty_connect) + ", " + row.text
-            setOnClickListener { family.plenty.settings.PlentySettingsScreen.open(this@NotesActivity, NotesSettingsActivity::class.java, family.plenty.settings.ConnectPage.ID) }
+            setOnClickListener { org.plentysoftware.settings.PlentySettingsScreen.open(this@NotesActivity, NotesSettingsActivity::class.java, org.plentysoftware.settings.ConnectPage.ID) }
         }
     }
 
@@ -627,7 +627,7 @@ class NotesActivity : NotesBaseActivity() {
                 setPadding(PlentyUi.dp(context, 8), PlentyUi.dp(context, 2), PlentyUi.dp(context, 8), PlentyUi.dp(context, 2))
             }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = PlentyUi.dp(context, 6) })
         }
-        val when_ = family.plenty.ui.PlentyUi.ago(this@NotesActivity, note.modified).toString()
+        val when_ = org.plentysoftware.ui.PlentyUi.ago(this@NotesActivity, note.modified).toString()
         val sub = subs[note.path]
         meta.addView(PlentyUi.text(context, listOfNotNull(note.folder.ifEmpty { null }, sub, when_).joinToString(" · "), 0.72f).apply { alpha = 0.65f })
         addView(meta)
@@ -656,7 +656,7 @@ class NotesActivity : NotesBaseActivity() {
                     }
                     2 -> ensureBackgroundThread {
                         val text = store.read(note.path)
-                        runOnUiThread { family.plenty.share.SendOnce(this@NotesActivity, note.title, "# ${note.title}\n\n$text") }
+                        runOnUiThread { org.plentysoftware.share.SendOnce(this@NotesActivity, note.title, "# ${note.title}\n\n$text") }
                     }
                     4 -> share(note.path, isFolder = false)
                     3 -> ConfirmationDialog(this@NotesActivity, getString(R.string.notes_delete_confirm, note.title), 0, R.string.notes_delete, org.fossify.commons.R.string.cancel) {

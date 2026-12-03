@@ -1,4 +1,4 @@
-package family.plenty.notes
+package org.plentysoftware.notes
 
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -10,7 +10,7 @@ import android.text.TextWatcher
 import android.util.TypedValue
 import android.view.Gravity
 import android.widget.TextView
-import family.plenty.share.SendOnce
+import org.plentysoftware.share.SendOnce
 import io.noties.markwon.Markwon
 import io.noties.markwon.ext.strikethrough.StrikethroughPlugin
 import io.noties.markwon.ext.tables.TablePlugin
@@ -30,7 +30,7 @@ import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.models.RadioItem
-import family.plenty.notes.databinding.ActivityNoteEditorBinding
+import org.plentysoftware.notes.databinding.ActivityNoteEditorBinding
 
 /**
  * Writing a note. The title is the file name; the text is plain Markdown with a row of buttons for the
@@ -178,7 +178,7 @@ class NoteEditorActivity : NotesBaseActivity() {
                     else -> current
                 }
                 store.write(target, text)
-                family.plenty.connect.ConnectSync.soon(this)
+                org.plentysoftware.connect.ConnectSync.soon(this)
                 if (current != null && current != target) {
                     store.delete(current)
                     store.renamed(current, target)
@@ -373,5 +373,5 @@ class NoteEditorActivity : NotesBaseActivity() {
 
 /** Colours for things on the coloured top bar. */
 object PlentyColors {
-    fun onBar(context: android.content.Context) = family.plenty.theme.PlentyTheme.onColor(family.plenty.theme.PlentyTheme.barColor(context))
+    fun onBar(context: android.content.Context) = org.plentysoftware.theme.PlentyTheme.onColor(org.plentysoftware.theme.PlentyTheme.barColor(context))
 }

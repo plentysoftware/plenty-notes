@@ -1,4 +1,4 @@
-package family.plenty.notes
+package org.plentysoftware.notes
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

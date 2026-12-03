@@ -1,11 +1,11 @@
-package family.plenty.notes
+package org.plentysoftware.notes
 
 import android.content.Context
-import family.plenty.connect.Connect
-import family.plenty.connect.ConnectProtocol
-import family.plenty.connect.ConnectPull
-import family.plenty.connect.ConnectPush
-import family.plenty.share.Sharing
+import org.plentysoftware.connect.Connect
+import org.plentysoftware.connect.ConnectProtocol
+import org.plentysoftware.connect.ConnectPull
+import org.plentysoftware.connect.ConnectPush
+import org.plentysoftware.share.Sharing
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -176,7 +176,7 @@ object NotesSync {
      * One of your own notes, changed or deleted by someone you shared it with (or its folder): the same here, unless
      * you've changed it since it last went up (then yours goes up and wins).
      */
-    private fun theirChangeToYours(context: Context, store: NoteStore, ch: family.plenty.connect.ConnectPull.Change, prefix: String, sent: MutableMap<String, String>) {
+    private fun theirChangeToYours(context: Context, store: NoteStore, ch: org.plentysoftware.connect.ConnectPull.Change, prefix: String, sent: MutableMap<String, String>) {
         val note = store.all().firstOrNull { prefix + idOf(it.path) == ch.id } ?: return
         val was = sent[ch.id] ?: return
         val local = store.read(note.path)

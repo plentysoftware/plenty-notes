@@ -1,8 +1,8 @@
-package family.plenty.notes
+package org.plentysoftware.notes
 
 import android.content.Context
-import family.plenty.share.ShareSheet
-import family.plenty.share.Sharing
+import org.plentysoftware.share.ShareSheet
+import org.plentysoftware.share.Sharing
 import org.json.JSONObject
 
 /**

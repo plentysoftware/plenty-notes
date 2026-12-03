@@ -14,7 +14,7 @@ base {
 }
 
 android {
-    namespace = "family.plenty.notes"
+    namespace = "org.plentysoftware.notes"
     compileSdk = libs.versions.app.build.compileSDKVersion.get().toInt()
 
     defaultConfig {

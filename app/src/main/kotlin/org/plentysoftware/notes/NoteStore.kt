@@ -1,4 +1,4 @@
-package family.plenty.notes
+package org.plentysoftware.notes
 
 import android.content.Context
 import android.content.Intent
@@ -151,12 +151,12 @@ class NoteStore(private val context: Context) {
             context.contentResolver.openOutputStream(trashed.uri, "wt")!!.use { it.write(text.toByteArray()) }
         }
         find(path)?.delete()
-        family.plenty.bin.PlentyBin.markDeleted(context)
+        org.plentysoftware.bin.PlentyBin.markDeleted(context)
     }
 
     /** Notes in the recycle bin: (file name, when it was deleted). Ones older than 30 days are deleted for good here. */
     fun trashed(): List<Pair<String, Long>> {
-        val cutoff = System.currentTimeMillis() - family.plenty.bin.PlentyBin.DAYS * 24 * 3600_000L
+        val cutoff = System.currentTimeMillis() - org.plentysoftware.bin.PlentyBin.DAYS * 24 * 3600_000L
         val files = root().findFile(TRASH)?.takeIf { it.isDirectory }?.listFiles() ?: return emptyList()
         return files.mapNotNull { f ->
             val n = f.name ?: return@mapNotNull null

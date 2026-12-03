@@ -1,11 +1,11 @@
-package family.plenty.notes
+package org.plentysoftware.notes
 
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.DocumentsContract
 import androidx.documentfile.provider.DocumentFile
-import family.plenty.connect.Connect
+import org.plentysoftware.connect.Connect
 import org.fossify.commons.helpers.ensureBackgroundThread
 import java.io.ByteArrayOutputStream
 import java.text.SimpleDateFormat
@@ -74,7 +74,7 @@ object NotesBackup {
                 folder(app)?.let { tree ->
                     val dir = DocumentFile.fromTreeUri(app, tree) ?: throw IllegalStateException(app.getString(R.string.nb_folder_gone))
                     // locked with the backup password, if one is set (Backups, Password for backups)
-                    val (locked, lockedName) = family.plenty.share.PlentyBackupLock.apply(app, bytes, name)
+                    val (locked, lockedName) = org.plentysoftware.share.PlentyBackupLock.apply(app, bytes, name)
                     val file = dir.createFile(if (lockedName != name) "application/octet-stream" else "application/zip", lockedName) ?: throw IllegalStateException(app.getString(R.string.nb_folder_gone))
                     app.contentResolver.openOutputStream(file.uri)!!.use { it.write(locked) }
                     dir.listFiles().filter { it.name?.startsWith("plenty-notes-") == true }.sortedByDescending { it.name }.drop(KEEP).forEach {

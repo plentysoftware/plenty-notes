@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Plenty Notes</string>
     <string name="app_launcher_name">Plenty Notes</string>
+    <string name="app_home_name">Notes</string>
 
     <!-- Notes list -->
     <string name="notes_search">Search notes and #tags</string>

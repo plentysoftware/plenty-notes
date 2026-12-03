@@ -1,4 +1,4 @@
-package family.plenty.notes
+package org.plentysoftware.notes
 
 import android.app.Activity
 import android.content.Intent
@@ -6,13 +6,13 @@ import android.net.Uri
 import android.os.Bundle
 import android.text.format.DateUtils
 import androidx.activity.result.contract.ActivityResultContracts
-import family.plenty.connect.Connect
-import family.plenty.settings.ConnectPage
-import family.plenty.settings.PlentySettingsScreen
-import family.plenty.settings.SettingsPage
-import family.plenty.settings.SettingsRow
-import family.plenty.settings.SettingsSection
-import family.plenty.settings.SharedPages
+import org.plentysoftware.connect.Connect
+import org.plentysoftware.settings.ConnectPage
+import org.plentysoftware.settings.PlentySettingsScreen
+import org.plentysoftware.settings.SettingsPage
+import org.plentysoftware.settings.SettingsRow
+import org.plentysoftware.settings.SettingsSection
+import org.plentysoftware.settings.SharedPages
 import org.fossify.commons.extensions.toast
 
 /** Plenty Notes' settings, Restock style. */
@@ -143,7 +143,7 @@ class NotesSettingsActivity : NotesBaseActivity() {
                 null, listOf(
                     SettingsRow.Action(s(R.string.nb_now), value = {
                         NotesBackup.lastProblem(this) ?: NotesBackup.last(this).let {
-                            if (it == 0L) s(R.string.nb_never) else getString(R.string.nb_last, family.plenty.ui.PlentyUi.ago(this@NotesSettingsActivity, it))
+                            if (it == 0L) s(R.string.nb_never) else getString(R.string.nb_last, org.plentysoftware.ui.PlentyUi.ago(this@NotesSettingsActivity, it))
                         }
                     }) {
                         toast(R.string.nb_backing_up)
@@ -155,7 +155,7 @@ class NotesSettingsActivity : NotesBaseActivity() {
                         }
                     },
                     SettingsRow.Toggle(s(R.string.nb_daily), s(R.string.nb_daily_info), { NotesBackup.daily(this) }, { NotesBackup.setDaily(this, it) }),
-                    family.plenty.share.PlentyBackupLock.row(this) { screen.draw() },
+                    org.plentysoftware.share.PlentyBackupLock.row(this) { screen.draw() },
                 )
             ),
             SettingsSection(
@@ -200,6 +200,6 @@ class NotesSettingsActivity : NotesBaseActivity() {
         const val ACCOUNTS = "accounts"
         const val BACKUPS = "backups"
         const val ABOUT = "about"
-        private const val REPO = "https://github.com/d-plenty/plenty-notes"
+        private const val REPO = "https://github.com/plentysoftware/plenty-notes"
     }
 }

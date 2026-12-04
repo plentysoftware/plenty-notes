@@ -288,7 +288,7 @@ class NotesActivity : NotesBaseActivity() {
 
     private fun folderRows(): List<Row> {
         val rows = ArrayList<Row>()
-        rows.add(Row.Info(getString(R.string.nt_folder_info, store.folderName() ?: getString(R.string.ns_in_app))))
+        rows.add(Row.Info(store.folderName()?.let { getString(R.string.nt_folder_info, it) } ?: getString(R.string.nt_folder_info_app)))
         rows.add(Row.Label(getString(R.string.nt_folders_label)))
         rows.add(Row.Folder("", getString(R.string.nt_top_folder), notes.count { it.folder.isEmpty() }, 0))
         folders.forEach { f -> rows.add(Row.Folder(f, f.substringAfterLast('/'), notes.count { it.folder == f || it.folder.startsWith("$f/") }, f.count { it == '/' }, subs[NoteShares.folderKey(f)])) }
@@ -431,39 +431,10 @@ class NotesActivity : NotesBaseActivity() {
         if (intent.getBooleanExtra(EXTRA_OPEN_BIN, false)) recycleBin()
     }
 
-    private fun recycleBin() {
-        ensureBackgroundThread {
-            val items = store.trashed()
-            runOnUiThread {
-                if (items.isEmpty()) {
-                    toast(R.string.nt_bin_empty)
-                    return@runOnUiThread
-                }
-                val names = items.map { it.first.substringAfter(' ').removeSuffix(".md") + "  ·  " + org.plentysoftware.ui.PlentyUi.ago(this@NotesActivity, it.second) }.toTypedArray()
-                androidx.appcompat.app.AlertDialog.Builder(this)
-                    .setTitle(R.string.nt_bin)
-                    .setItems(names) { _, i ->
-                        ensureBackgroundThread {
-                            store.restore(items[i].first)
-                            runOnUiThread {
-                                toast(R.string.nt_restored)
-                                load()
-                            }
-                        }
-                    }
-                    .setPositiveButton(R.string.nt_empty_bin) { _, _ ->
-                        ConfirmationDialog(this, getString(R.string.nt_empty_bin_confirm, items.size), 0, R.string.nt_empty_bin, org.fossify.commons.R.string.cancel) {
-                            ensureBackgroundThread {
-                                store.emptyTrash()
-                                runOnUiThread { load() }
-                            }
-                        }
-                    }
-                    .setNegativeButton(org.fossify.commons.R.string.cancel, null)
-                    .showPlenty(this)
-            }
-        }
-    }
+    private fun recycleBin() = NotesBin.show(this) { load() }
+
+    /** The list read again (a note came back from the recycle bin). */
+    fun reload() = load()
 
     // ------------------------------------------------------------------ rows
 

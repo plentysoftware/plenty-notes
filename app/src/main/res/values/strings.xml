@@ -102,7 +102,8 @@
     <string name="nt_recent_label">Recent</string>
     <string name="nt_others_label">Others</string>
     <string name="nt_new_folder_or_note">New folder or note</string>
-    <string name="nt_folder_info">Your notes are plain .md files in %1$s. Open them in any app, on any computer.</string>
+    <string name="nt_folder_info">Your notes are plain .md files in the folder %1$s. Open them in any app, on any computer.</string>
+    <string name="nt_folder_info_app">Your notes are plain .md files kept inside Plenty Notes. Pick a folder of your own to open them in other apps or on a computer.</string>
     <string name="nt_change_folder">Change folder</string>
     <string name="nt_folders_label">Folders</string>
     <string name="nt_top_folder">Not in a folder</string>
@@ -130,7 +131,7 @@
         <item quantity="one">Added %d note</item>
         <item quantity="other">Added %d notes</item>
     </plurals>
-    <string name="nsl_notes">Notes, sync and your data</string>
+    <string name="nsl_notes">Notes</string>
     <string name="nsl_look">Look and feel</string>
     <string name="nsl_help">Help</string>
     <string name="notes_view_only">Shared with you view only: you can read it, not change it.</string>

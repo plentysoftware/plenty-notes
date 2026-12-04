@@ -88,14 +88,14 @@ class NotesSettingsActivity : NotesBaseActivity() {
             notifications = false,
             // Nextcloud, Syncthing and the like keep the notes folder in step
             connectRows = listOf(
-                SettingsRow.Page(s(R.string.ns_accounts), org.fossify.commons.R.drawable.plenty_ic_sync, ACCOUNTS, summary = { store.folderName() ?: s(R.string.ns_in_app) }),
+                SettingsRow.Page(s(R.string.ns_accounts), org.fossify.commons.R.drawable.plenty_ic_sync, ACCOUNTS),
             ),
             backupRows = listOf(
                 SettingsRow.Page(s(R.string.nb_backups), org.fossify.commons.R.drawable.plenty_ic_backup, BACKUPS),
             ),
             helpUrl = "$REPO#readme",
             aboutPage = ABOUT,
-            openBin = { a -> a.startActivity(android.content.Intent(a, NotesActivity::class.java).putExtra(NotesActivity.EXTRA_OPEN_BIN, true)) },
+            openBin = { a -> NotesBin.show(a) },
         )
     }
 

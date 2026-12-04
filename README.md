@@ -33,6 +33,13 @@
 </p>
 
 
+<p align="center">
+  <img src="https://apps.plentysoftware.org/notes/shots/1.webp" width="200" alt="Plenty Notes: main screen">
+  <img src="https://apps.plentysoftware.org/notes/shots/2.webp" width="200" alt="Plenty Notes: Folders, tab 2 of 3">
+  <img src="https://apps.plentysoftware.org/notes/shots/3.webp" width="200" alt="Plenty Notes: Tags, tab 3 of 3">
+  <img src="https://apps.plentysoftware.org/notes/shots/4.webp" width="200" alt="Plenty Notes: opened">
+</p>
+
 Every note in Plenty Notes is a plain Markdown (.md) file in a folder you choose, so any app or computer can open it, today and in twenty years.
 
 > **Testing.** Plenty Notes is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
@@ -81,6 +88,12 @@ cd plenty-notes
 ## Credits
 
 Built on [ideas from Joplin and FUTO Notes (the code is new)](https://joplinapp.org/) and [Fossify Commons](https://github.com/FossifyOrg/Commons). Thank you to everyone who made them.
+
+| Also uses | Licence |
+|---|---|
+| [Markwon](https://github.com/noties/Markwon) | Apache-2.0 |
+
+And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://apps.plentysoftware.org/credits/).
 
 ## Privacy
 

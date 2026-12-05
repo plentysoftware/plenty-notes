@@ -106,6 +106,8 @@ object NotesSync {
                     pushOwn(app, store)
                 }
                 Connect.setLastSync(app, System.currentTimeMillis())
+                // notes that came down show on the home screen too
+                NotesWidgets.refresh(app)
                 null
             } catch (e: Exception) {
                 e.message ?: e.javaClass.simpleName

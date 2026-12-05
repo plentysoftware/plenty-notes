@@ -62,7 +62,7 @@ object NoteFiles {
 
     /** A file name that's safe everywhere and fits a Markdown link: no spaces, slashes or brackets. */
     fun safeName(name: String): String {
-        val clean = name.trim().replace(Regex("[\\s\\\\/:*?\"<>|()\\[\\]#%]+"), "-").trim('-', '.').take(80)
+        val clean = name.trim().replace(Regex("[\\s\\\\/:*?\"<>|()\\[\\]#%]+"), "-").replace(Regex("-+\\."), ".").trim('-', '.').take(80)
         return clean.ifEmpty { "file" }
     }
 

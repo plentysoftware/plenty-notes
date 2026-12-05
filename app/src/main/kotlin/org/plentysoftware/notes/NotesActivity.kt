@@ -107,12 +107,18 @@ class NotesActivity : NotesBaseActivity() {
         }
     }
 
+    /**
+     * A file from another app is only ever another app's: never one of Plenty Notes' own (its provider, or a file:
+     * path into its private folder), so no app can trick it into putting its own private files in a note.
+     */
+    private fun fromOutside(uri: android.net.Uri) = uri.scheme == "content" && uri.authority?.startsWith(packageName) != true
+
     /** Something shared to Plenty Notes: text becomes a new note; photos and files go into a new note; a .md file can be read or added. */
     private fun shared(intent: Intent) {
         @Suppress("DEPRECATION")
-        val streams: List<android.net.Uri> = if (intent.action == Intent.ACTION_SEND_MULTIPLE) {
+        val streams: List<android.net.Uri> = (if (intent.action == Intent.ACTION_SEND_MULTIPLE) {
             intent.getParcelableArrayListExtra<android.net.Uri>(Intent.EXTRA_STREAM).orEmpty()
-        } else listOfNotNull(intent.getParcelableExtra<android.net.Uri>(Intent.EXTRA_STREAM))
+        } else listOfNotNull(intent.getParcelableExtra<android.net.Uri>(Intent.EXTRA_STREAM))).filter { fromOutside(it) }.take(20)
         val text = intent.getStringExtra(Intent.EXTRA_TEXT)
         when {
             streams.size == 1 && isTextFile(streams[0], intent.type) && text.isNullOrBlank() -> openOutside(streams[0])
@@ -141,6 +147,7 @@ class NotesActivity : NotesBaseActivity() {
 
     /** A .md or .txt file from a file app (or shared): read it here first, or add it to your notes. */
     private fun openOutside(uri: android.net.Uri) {
+        if (!fromOutside(uri)) return toast(R.string.ne_not_text)
         ensureBackgroundThread {
             val name = displayName(uri) ?: getString(R.string.notes_untitled)
             val text = try {

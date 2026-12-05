@@ -234,6 +234,7 @@
     <string name="nf_remove">Take it out of the note</string>
     <string name="nf_remove_confirm">Take %1$s out of the note? The file is deleted.</string>
     <string name="nf_missing">That file isn\'t in the notes folder any more.</string>
+    <string name="nf_locked_meanwhile">The note locked itself while that was being added. Unlock it and add it again.</string>
     <string name="nf_no_app">No app on this phone can open that kind of file.</string>
     <plurals name="nf_count">
         <item quantity="one">%d photo or file</item>

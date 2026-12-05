@@ -164,7 +164,12 @@ class NoteEditorActivity : NotesBaseActivity() {
             .usePlugin(StrikethroughPlugin.create())
             .usePlugin(TablePlugin.create(this))
             .usePlugin(TaskListPlugin.create(this))
-            .usePlugin(ImagesPlugin.create { it.addSchemeHandler(NoteImages()) })
+            .usePlugin(ImagesPlugin.create {
+                it.addSchemeHandler(NoteImages())
+                // pictures from the internet are never fetched: a note (maybe someone else's) can't tell a website
+                // when and where it was opened
+                it.addSchemeHandler(NoInternetImages())
+            })
             .usePlugin(object : AbstractMarkwonPlugin() {
                 override fun configureConfiguration(builder: MarkwonConfiguration.Builder) {
                     // a link to one of the note's files opens it; any other link opens as usual
@@ -186,6 +191,12 @@ class NoteEditorActivity : NotesBaseActivity() {
         }
 
         override fun supportedSchemes(): Collection<String> = listOf(SCHEME_NAME)
+    }
+
+    /** Pictures from web addresses in a note: shown as nothing, never downloaded. */
+    private class NoInternetImages : SchemeHandler() {
+        override fun handle(raw: String, uri: Uri): ImageItem = ImageItem.withDecodingNeeded("image/png", ByteArray(0).inputStream())
+        override fun supportedSchemes(): Collection<String> = listOf("http", "https")
     }
 
     // ------------------------------------------------------------------ start
@@ -775,6 +786,11 @@ class NoteEditorActivity : NotesBaseActivity() {
             done()
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
+                if (added.isNotEmpty() && waitingForPassword) {
+                    // the note locked itself while the photo was being taken: it's in the note's folder, not the note
+                    toast(R.string.nf_locked_meanwhile)
+                    return@runOnUiThread
+                }
                 if (added.isNotEmpty()) {
                     if (previewing) setPreview(false)
                     insertBlock(added.joinToString("\n") { it.markdown })
@@ -788,6 +804,9 @@ class NoteEditorActivity : NotesBaseActivity() {
             }
         }
     }
+
+    /** Small pictures of the note's photos, made once each. */
+    private val thumbCache = java.util.concurrent.ConcurrentHashMap<String, android.graphics.Bitmap>()
 
     /** The note's photos and files in a row under its title: tap to open, hold for more. */
     private fun showFiles() {
@@ -803,14 +822,14 @@ class NoteEditorActivity : NotesBaseActivity() {
         val k = key
         ensureBackgroundThread {
             val thumbs = names.map { n ->
-                n to if (NoteFiles.isImage(n)) try {
+                n to if (NoteFiles.isImage(n)) thumbCache[n] ?: try {
                     NoteFiles.read(store, target, n, k)?.let { b ->
                         val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                         BitmapFactory.decodeByteArray(b, 0, b.size, o)
                         var s = 1
                         while (o.outWidth / (s * 2) >= 160) s *= 2
                         BitmapFactory.decodeByteArray(b, 0, b.size, BitmapFactory.Options().apply { inSampleSize = s })
-                    }
+                    }?.also { thumbCache[n] = it }
                 } catch (_: Exception) {
                     null
                 } else null

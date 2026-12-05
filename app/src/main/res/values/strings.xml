@@ -206,14 +206,14 @@
     <string name="nd_file">File</string>
 
     <!-- Opened from another app -->
-    <string name="ne_outside_body">Read it here, or add it to your notes as a new note. The file itself isn't changed either way.</string>
+    <string name="ne_outside_body">Read it here, or add it to your notes as a new note. The file itself isn\'t changed either way.</string>
     <string name="ne_add_to_notes">Add to my notes</string>
     <string name="ne_add_info">A new note at the top of your notes, to change like any other.</string>
     <string name="ne_just_read">Just read it</string>
     <string name="ne_just_read_info">Opens it here without adding it. Nothing is saved.</string>
-    <string name="ne_outside_banner">Reading a file from another app. It isn't in your notes.</string>
+    <string name="ne_outside_banner">Reading a file from another app. It isn\'t in your notes.</string>
     <string name="ne_added">Added to your notes</string>
-    <string name="ne_not_text">That file isn't text Plenty Notes can open.</string>
+    <string name="ne_not_text">That file isn\'t text Plenty Notes can open.</string>
 
     <!-- Photos and files -->
     <string name="nf_add">Add a photo or file</string>
@@ -223,17 +223,17 @@
     <string name="nf_file">Choose a file</string>
     <string name="nf_adding">Adding…</string>
     <string name="nf_too_big">That file is too big for a note (the biggest is %1$d MB).</string>
-    <string name="nf_cant_read">Couldn't read that file.</string>
-    <string name="nf_too_big_to_sync">Added. Files over 8 MB stay on this phone: they aren't sent to Plenty Connect.</string>
-    <string name="nf_no_camera">Plenty Notes needs the camera to take a photo. You can allow it in Android's settings.</string>
-    <string name="nf_no_camera_app">There's no camera app to take the photo.</string>
+    <string name="nf_cant_read">Couldn\'t read that file.</string>
+    <string name="nf_too_big_to_sync">Added. Files over 8 MB stay on this phone: they aren\'t sent to Plenty Connect.</string>
+    <string name="nf_no_camera">Plenty Notes needs the camera to take a photo. You can allow it in Android\'s settings.</string>
+    <string name="nf_no_camera_app">There\'s no camera app to take the photo.</string>
     <string name="nf_tile">%1$s. Tap to open, hold for more</string>
     <string name="nf_open">Open</string>
     <string name="nf_send">Send to an app</string>
     <string name="nf_save_copy">Save a copy</string>
     <string name="nf_remove">Take it out of the note</string>
     <string name="nf_remove_confirm">Take %1$s out of the note? The file is deleted.</string>
-    <string name="nf_missing">That file isn't in the notes folder any more.</string>
+    <string name="nf_missing">That file isn\'t in the notes folder any more.</string>
     <string name="nf_no_app">No app on this phone can open that kind of file.</string>
     <plurals name="nf_count">
         <item quantity="one">%d photo or file</item>
@@ -242,14 +242,14 @@
 
     <!-- Locked notes -->
     <string name="nl_lock">Lock with a password</string>
-    <string name="nl_lock_body">Only someone with this password can read the note: not another app, not Plenty Connect, not us. Share the note and they'll need the password too.
+    <string name="nl_lock_body">Only someone with this password can read the note: not another app, not Plenty Connect, not us. Share the note and they\'ll need the password too.
 
-If you forget it, the note can't be opened. Nobody can get it back for you.</string>
+If you forget it, the note can\'t be opened. Nobody can get it back for you.</string>
     <string name="nl_lock_button">Lock</string>
     <string name="nl_password">Password</string>
     <string name="nl_password_again">The password again</string>
     <string name="nl_too_short">At least %1$d characters</string>
-    <string name="nl_mismatch">The two passwords aren't the same</string>
+    <string name="nl_mismatch">The two passwords aren\'t the same</string>
     <string name="nl_locking">Locking…</string>
     <string name="nl_locked_done">Locked. It closes again when you leave it for 5 minutes or lock the phone.</string>
     <string name="nl_locked_title">This note is locked</string>
@@ -257,8 +257,8 @@ If you forget it, the note can't be opened. Nobody can get it back for you.</str
     <string name="nl_locked_short">Locked</string>
     <string name="nl_unlock">Unlock</string>
     <string name="nl_opening">Opening…</string>
-    <string name="nl_wrong">That isn't the password</string>
-    <string name="nl_forgot">Forgotten the password? Without it the note can't be opened.</string>
+    <string name="nl_wrong">That isn\'t the password</string>
+    <string name="nl_forgot">Forgotten the password? Without it the note can\'t be opened.</string>
     <string name="nl_options">Lock options</string>
     <string name="nl_options_body">This note is locked with a password.</string>
     <string name="nl_lock_now">Close it now</string>
@@ -269,16 +269,16 @@ If you forget it, the note can't be opened. Nobody can get it back for you.</str
     <string name="nl_removed">The lock is off</string>
     <string name="nl_notice">🔒 This note is locked with a password in Plenty Notes. Open it in Plenty Notes to read it.</string>
     <string name="nl_section">Locked notes</string>
-    <string name="nl_section_note">Any note of yours can have a password of its own (a note's menu, Lock with a password). It's sealed with AES-256 on this phone, so the file, a backup and Plenty Connect only ever hold the sealed note. An unlocked note closes again 5 minutes after you leave it, and when the phone is locked.</string>
+    <string name="nl_section_note">Any note of yours can have a password of its own (a note\'s menu, Lock with a password). It\'s sealed with AES-256 on this phone, so the file, a backup and Plenty Connect only ever hold the sealed note. An unlocked note closes again 5 minutes after you leave it, and when the phone is locked.</string>
     <string name="nl_close_all">Close open locked notes</string>
-    <string name="nl_close_all_info">Locked notes you've opened need their password again.</string>
+    <string name="nl_close_all_info">Locked notes you\'ve opened need their password again.</string>
     <string name="nl_closed_all">Locked notes closed</string>
 
     <!-- Old versions -->
     <string name="nh_title">Old versions</string>
     <string name="nh_looking">Looking for old versions…</string>
-    <string name="nh_none">No old versions of this note yet. This phone keeps a copy as you write (at most every 10 minutes), and Plenty Connect keeps every version it's sent, both for 30 days.</string>
-    <string name="nh_server_problem">Plenty Connect couldn't be reached: %1$s</string>
+    <string name="nh_none">No old versions of this note yet. This phone keeps a copy as you write (at most every 10 minutes), and Plenty Connect keeps every version it\'s sent, both for 30 days.</string>
+    <string name="nh_server_problem">Plenty Connect couldn\'t be reached: %1$s</string>
     <string name="nh_this_phone">this phone</string>
     <string name="nh_web">the Plenty Connect page</string>
     <string name="nh_other">another phone</string>
@@ -286,9 +286,9 @@ If you forget it, the note can't be opened. Nobody can get it back for you.</str
     <string name="nh_put_back_done">Put back. The version it replaced is kept too.</string>
     <string name="nh_locked_other">That version was locked with a different password.</string>
     <string name="nh_on_phone">Old versions on this phone</string>
-    <string name="nh_on_phone_info">Copies of notes as they were, kept 30 days so you can put one back (a note's menu, Old versions).</string>
+    <string name="nh_on_phone_info">Copies of notes as they were, kept 30 days so you can put one back (a note\'s menu, Old versions).</string>
     <string name="nh_clear">Delete old versions on this phone</string>
-    <string name="nh_clear_info">Plenty Connect's old versions aren't changed.</string>
+    <string name="nh_clear_info">Plenty Connect\'s old versions aren\'t changed.</string>
     <string name="nh_clear_confirm">Delete every old version kept on this phone?</string>
 
     <!-- Export and print -->
@@ -300,15 +300,15 @@ If you forget it, the note can't be opened. Nobody can get it back for you.</str
     <string name="nx_pdf_info">Formatted, with its photos, on A4 pages.</string>
     <string name="nx_text">Plain text (.txt)</string>
     <string name="nx_text_info">Just the words, the Markdown marks taken out.</string>
-    <string name="nx_unlocked_warning">This note is locked, but what leaves the app isn't: anyone with the copy can read it.</string>
+    <string name="nx_unlocked_warning">This note is locked, but what leaves the app isn\'t: anyone with the copy can read it.</string>
     <string name="nx_send_anyway">Send it anyway</string>
     <string name="nx_save_to_folder">Save to a folder</string>
     <string name="nx_send_to_app">Send to an app</string>
     <string name="nx_saved">Saved</string>
-    <string name="nx_cant_save">Couldn't save it there</string>
-    <string name="nx_cant_make">Couldn't make the file</string>
+    <string name="nx_cant_save">Couldn\'t save it there</string>
+    <string name="nx_cant_make">Couldn\'t make the file</string>
     <string name="nx_preparing">Getting it ready…</string>
-    <string name="nx_no_print">Printing isn't available on this phone</string>
+    <string name="nx_no_print">Printing isn\'t available on this phone</string>
 
     <!-- Templates -->
     <string name="tpl_title">Templates</string>
@@ -319,7 +319,7 @@ If you forget it, the note can't be opened. Nobody can get it back for you.</str
     <string name="tpl_none">No templates yet. Make one with New template, or open a note and use Save as template.</string>
     <string name="tpl_new">New template</string>
     <string name="tpl_close">Close</string>
-    <string name="tpl_one_info">A new note starts with this template's text, its photos and files.</string>
+    <string name="tpl_one_info">A new note starts with this template\'s text, its photos and files.</string>
     <string name="tpl_use">New note from it</string>
     <string name="tpl_edit">Change it</string>
     <string name="tpl_rename">Rename</string>
@@ -328,7 +328,7 @@ If you forget it, the note can't be opened. Nobody can get it back for you.</str
     <string name="tpl_deleted">Template deleted</string>
     <string name="tpl_save_as">Save as template</string>
     <string name="tpl_name_hint">Template name</string>
-    <string name="tpl_save_note">Put {{date}} in the name (like Journal {{date}}) and each new note gets that day's date as its title.</string>
+    <string name="tpl_save_note">Put {{date}} in the name (like Journal {{date}}) and each new note gets that day\'s date as its title.</string>
     <string name="tpl_saved">Saved the template %1$s</string>
     <string name="tpl_editing">Template (new notes start with this)</string>
     <plurals name="tpl_imported">
@@ -354,7 +354,7 @@ If you forget it, the note can't be opened. Nobody can get it back for you.</str
     <string name="nd_export_notes">Export notes</string>
     <string name="nd_export_notes_info">A .zip laid out like your notes folder, that any computer can open. You pick what goes in, and can lock it with a password.</string>
     <string name="nd_bring_in">Bring in notes</string>
-    <string name="nd_bring_in_info">.md and .txt files, or a .zip from Export notes or a backup. They're added next to your notes; nothing of yours is changed.</string>
+    <string name="nd_bring_in_info">.md and .txt files, or a .zip from Export notes or a backup. They\'re added next to your notes; nothing of yours is changed.</string>
     <string name="nd_pick_body">What goes in the file:</string>
     <string name="nd_part_notes">Notes and folders</string>
     <string name="nd_part_notes_info">Every note, as a .md file, in its folder</string>
@@ -377,7 +377,7 @@ If you forget it, the note can't be opened. Nobody can get it back for you.</str
     <string name="fb_github_info">For people with a GitHub account: everyone can see it and follow along.</string>
     <string name="fb_no_email">No email app found. The address is copied: %1$s</string>
     <string name="ns_testing">(testing)</string>
-    <string name="ns_whats_new">What's new</string>
+    <string name="ns_whats_new">What\'s new</string>
     <string name="ns_whats_new_value">Every release, on GitHub</string>
     <string name="ns_made_by">Made by</string>
     <string name="ns_support">Support</string>
@@ -386,7 +386,7 @@ If you forget it, the note can't be opened. Nobody can get it back for you.</str
     <string name="ns_credits">Thanks to</string>
     <string name="ns_credits_note">Fossify Commons (GPL-3.0), the base every Plenty app is built on. Markwon (Apache-2.0) and commonmark-java (BSD-2-Clause), which show notes formatted. Ideas from Joplin and FUTO Notes (no code from either).</string>
     <string name="ns_privacy_files">Photos and files in notes</string>
-    <string name="ns_privacy_files_note">Photos are made smaller as they come in and saved again, which leaves out where they were taken and with what phone. Files go in as they are. They're kept next to the note in your notes folder, and go to Plenty Connect only with notes that sync there (files over 8 MB never do).</string>
+    <string name="ns_privacy_files_note">Photos are made smaller as they come in and saved again, which leaves out where they were taken and with what phone. Files go in as they are. They\'re kept next to the note in your notes folder, and go to Plenty Connect only with notes that sync there (files over 8 MB never do).</string>
 
     <!-- Widgets and Quick Settings -->
     <string name="wg_new_name">New note</string>
@@ -399,7 +399,7 @@ If you forget it, the note can't be opened. Nobody can get it back for you.</str
     <string name="wg_no_pinned">No pinned notes. Hold a note in Plenty Notes to pin it.</string>
     <string name="wg_pick_title">Pick a note for the widget</string>
     <string name="wg_pick">Tap to pick a note</string>
-    <string name="wg_gone">This note isn't there any more. Tap to pick another.</string>
+    <string name="wg_gone">This note isn\'t there any more. Tap to pick another.</string>
     <string name="wg_locked">Locked. Open it in Plenty Notes.</string>
     <string name="wg_private">App lock is on, so only the title shows here.</string>
 </resources>

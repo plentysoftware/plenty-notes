@@ -326,12 +326,20 @@ object NotesSync {
             val p = NoteFiles.pathOf(notePath, name)
             val size = store.size(p)
             if (size <= 0 || size > NoteFiles.MAX_SYNC) continue
-            val bytes = store.readBytes(p) ?: continue
-            val sha = ConnectProtocol.b64u(ConnectProtocol.sha256(bytes))
+            // a file read once is known by its size and time: not read again every sync
+            val seen = "$size:${store.modified(p)}"
+            var sha = prefs.getString("m_$p", null)?.takeIf { it.startsWith("$seen:") }?.substringAfterLast(':')
+            var bytes: ByteArray? = null
+            if (sha == null) {
+                bytes = store.readBytes(p) ?: continue
+                sha = ConnectProtocol.b64u(ConnectProtocol.sha256(bytes))
+                prefs.edit().putString("m_$p", "$seen:$sha").apply()
+            }
             val key = "sent_$sha"
             if (!prefs.getBoolean(key, false)) {
                 try {
-                    val answer = client.upload("/api/v1/files", bytes, NoteFiles.mime(name)).jsonObject
+                    val up = bytes ?: store.readBytes(p) ?: continue
+                    val answer = client.upload("/api/v1/files", up, NoteFiles.mime(name)).jsonObject
                     val got = answer["hash"]?.jsonPrimitive?.contentOrNull
                     if (got != sha) continue
                     prefs.edit().putBoolean(key, true).apply()
@@ -342,7 +350,7 @@ object NotesSync {
             out.add(buildJsonObject {
                 put("name", name)
                 put("hash", sha)
-                put("size", bytes.size.toLong())
+                put("size", size)
                 put("type", NoteFiles.mime(name))
             })
         }

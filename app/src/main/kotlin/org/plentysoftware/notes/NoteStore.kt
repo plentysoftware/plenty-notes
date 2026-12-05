@@ -131,6 +131,9 @@ class NoteStore(private val context: Context) {
 
     fun size(path: String): Long = find(path)?.length() ?: -1
 
+    /** When a file last changed (0 when it isn't there). */
+    fun modified(path: String): Long = find(path)?.lastModified() ?: 0
+
     /** A file in a folder: its name, size and when it last changed. */
     class FileInfo(val name: String, val size: Long, val modified: Long)
 

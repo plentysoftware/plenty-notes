@@ -1597,7 +1597,11 @@ class NoteEditorActivity : NotesBaseActivity() {
                 // the save under way (if any) has finished first, so this is the note's file
                 val current = path
                 if (current != null) {
-                    if (template) store.delete(current) else store.trash(current)
+                    if (template) {
+                        // a template has no bin: its photos go with it
+                        NoteFiles.linked(store.read(current)).forEach { NoteFiles.remove(store, current, it) }
+                        store.delete(current)
+                    } else store.trash(current)
                     org.plentysoftware.connect.ConnectSync.soon(this)
                     NotesWidgets.refresh(this)
                 }

@@ -25,6 +25,31 @@
         android:orientation="vertical"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
+        <!-- Find in note: shown from the menu -->
+        <LinearLayout
+            android:id="@+id/editor_find_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="52dp"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/activity_margin"
+            android:paddingEnd="4dp"
+            android:visibility="gone" />
+
+        <!-- A note opened from another app, read only: Add to my notes -->
+        <LinearLayout
+            android:id="@+id/editor_banner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/activity_margin"
+            android:paddingTop="8dp"
+            android:paddingEnd="@dimen/activity_margin"
+            android:paddingBottom="8dp"
+            android:visibility="gone" />
+
         <EditText
             android:id="@+id/editor_title"
             android:layout_width="match_parent"
@@ -44,13 +69,55 @@
             android:id="@+id/editor_folder"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:alpha="0.7"
+            android:alpha="0.8"
             android:background="?attr/selectableItemBackground"
-            android:minHeight="40dp"
             android:gravity="center_vertical"
+            android:minHeight="40dp"
             android:paddingStart="@dimen/activity_margin"
             android:paddingEnd="@dimen/activity_margin"
             android:textSize="@dimen/normal_text_size" />
+
+        <!-- A new, empty note: start from a template -->
+        <HorizontalScrollView
+            android:id="@+id/editor_templates"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/activity_margin"
+            android:paddingEnd="@dimen/activity_margin"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/editor_templates_row"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp" />
+        </HorizontalScrollView>
+
+        <!-- The note's photos and files -->
+        <HorizontalScrollView
+            android:id="@+id/editor_files"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/activity_margin"
+            android:paddingEnd="@dimen/activity_margin"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/editor_files_row"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp" />
+        </HorizontalScrollView>
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -90,6 +157,23 @@
                     android:lineSpacingMultiplier="1.2"
                     android:padding="@dimen/activity_margin"
                     android:textIsSelectable="true" />
+            </ScrollView>
+
+            <!-- A locked note, before its password is given -->
+            <ScrollView
+                android:id="@+id/editor_locked"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/editor_locked_box"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="32dp" />
             </ScrollView>
         </FrameLayout>
 

@@ -1,6 +1,7 @@
 package org.plentysoftware.notes
 
 import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.choose
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -77,12 +78,96 @@ class NotesActivity : NotesBaseActivity() {
         bottom.onReselect = { binding.notesList.smoothScrollToPosition(0) }
         PlentyUi.placeFab(binding.notesNew, bottom)
         binding.notesNew.setOnClickListener { plus() }
-        // a note shared to Plenty Notes from another app
-        if (savedInstanceState == null && intent?.action == Intent.ACTION_SEND && intent.type?.startsWith("text/") == true) {
-            openEditor(null, initialText = intent.getStringExtra(Intent.EXTRA_TEXT).orEmpty(), initialTitle = intent.getStringExtra(Intent.EXTRA_SUBJECT))
+        binding.notesNew.setOnLongClickListener {
+            NotesTemplatesDialog.show(this)
+            true
         }
-        if (savedInstanceState == null && intent?.getBooleanExtra(EXTRA_OPEN_BIN, false) == true) {
-            recycleBin()
+        binding.notesNew.tooltipText = getString(R.string.nt_new_tooltip)
+        setLayout()
+        if (savedInstanceState == null) handle(intent)
+    }
+
+    /**
+     * What opened the app: a widget, a shortcut or the tile (a new note, a note), text or files shared from another
+     * app, a .md or .txt file opened from a file app, or the recycle bin.
+     */
+    private fun handle(intent: Intent?) {
+        intent ?: return
+        val open = intent.getStringExtra(NotesWidgets.EXTRA_OPEN)
+        when {
+            open != null -> openEditor(open)
+            intent.action == NotesWidgets.ACTION_NEW -> openEditor(null)
+            intent.action == ACTION_SEARCH -> top.searchField?.let {
+                it.requestFocus()
+                (getSystemService(INPUT_METHOD_SERVICE) as? android.view.inputmethod.InputMethodManager)?.showSoftInput(it, 0)
+            }
+            intent.getBooleanExtra(EXTRA_OPEN_BIN, false) -> recycleBin()
+            intent.action == Intent.ACTION_VIEW && intent.data != null -> openOutside(intent.data!!)
+            intent.action == Intent.ACTION_SEND || intent.action == Intent.ACTION_SEND_MULTIPLE -> shared(intent)
+        }
+    }
+
+    /** Something shared to Plenty Notes: text becomes a new note; photos and files go into a new note; a .md file can be read or added. */
+    private fun shared(intent: Intent) {
+        @Suppress("DEPRECATION")
+        val streams: List<android.net.Uri> = if (intent.action == Intent.ACTION_SEND_MULTIPLE) {
+            intent.getParcelableArrayListExtra<android.net.Uri>(Intent.EXTRA_STREAM).orEmpty()
+        } else listOfNotNull(intent.getParcelableExtra<android.net.Uri>(Intent.EXTRA_STREAM))
+        val text = intent.getStringExtra(Intent.EXTRA_TEXT)
+        when {
+            streams.size == 1 && isTextFile(streams[0], intent.type) && text.isNullOrBlank() -> openOutside(streams[0])
+            streams.isNotEmpty() -> startActivity(Intent(this, NoteEditorActivity::class.java).apply {
+                putExtra(NoteEditorActivity.TEXT, text.orEmpty())
+                putExtra(NoteEditorActivity.TITLE, intent.getStringExtra(Intent.EXTRA_SUBJECT))
+                putParcelableArrayListExtra(NoteEditorActivity.FILES, ArrayList(streams))
+                // the other app let Plenty Notes read these: the note screen may read them too
+                clipData = android.content.ClipData.newRawUri("", streams[0]).apply { streams.drop(1).forEach { addItem(android.content.ClipData.Item(it)) } }
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            })
+            !text.isNullOrEmpty() -> openEditor(null, initialText = text, initialTitle = intent.getStringExtra(Intent.EXTRA_SUBJECT))
+        }
+    }
+
+    private fun isTextFile(uri: android.net.Uri, type: String?): Boolean {
+        val name = displayName(uri).orEmpty().lowercase()
+        return type?.startsWith("text/") == true || name.endsWith(".md") || name.endsWith(".markdown") || name.endsWith(".txt")
+    }
+
+    private fun displayName(uri: android.net.Uri): String? = try {
+        contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
+    } catch (_: Exception) {
+        null
+    } ?: uri.lastPathSegment?.substringAfterLast('/')
+
+    /** A .md or .txt file from a file app (or shared): read it here first, or add it to your notes. */
+    private fun openOutside(uri: android.net.Uri) {
+        ensureBackgroundThread {
+            val name = displayName(uri) ?: getString(R.string.notes_untitled)
+            val text = try {
+                contentResolver.openInputStream(uri)?.use { NoteFiles.readUpTo(it, 5L * 1024 * 1024) }?.let { b ->
+                    // a text file, not a picture or a program
+                    if (b.take(4096).count { it == 0.toByte() } > 0) null else String(b, Charsets.UTF_8)
+                }
+            } catch (_: Exception) {
+                null
+            }
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                if (text == null) return@runOnUiThread toast(R.string.ne_not_text)
+                val title = name.substringBeforeLast('.').ifEmpty { name }
+                org.plentysoftware.ui.PlentyDialogs.choose(this, name, getString(R.string.ne_outside_body), listOf(
+                    org.plentysoftware.ui.PlentyChoice(getString(R.string.ne_add_to_notes), getString(R.string.ne_add_info)) {
+                        openEditor(null, initialText = text, initialTitle = title)
+                    },
+                    org.plentysoftware.ui.PlentyChoice(getString(R.string.ne_just_read), getString(R.string.ne_just_read_info)) {
+                        startActivity(Intent(this, NoteEditorActivity::class.java).apply {
+                            putExtra(NoteEditorActivity.TEXT, text)
+                            putExtra(NoteEditorActivity.TITLE, title)
+                            putExtra(NoteEditorActivity.READ_ONLY, true)
+                        })
+                    },
+                ))
+            }
         }
     }
 
@@ -96,9 +181,26 @@ class NotesActivity : NotesBaseActivity() {
         window.setNavigationBarAppearance(bar)
         binding.notesNew.backgroundTintList = ColorStateList.valueOf(org.plentysoftware.theme.PlentyTheme.buttonColor(this))
         binding.notesNew.imageTintList = ColorStateList.valueOf(org.plentysoftware.theme.PlentyTheme.onColor(org.plentysoftware.theme.PlentyTheme.buttonColor(this)))
+        // the search hint, easier to read than the family's for now (85%: see the Plenty Connect list)
+        top.searchField?.setHintTextColor((PlentyTheme.onColor(PlentyTheme.shownBarColor(this)) and 0x00FFFFFF) or 0xD9000000.toInt())
+        setLayout()
         load()
         NotesSync.maybeSync(this) { runOnUiThread { load() } }
         NotesBackup.maybeDaily(this)
+        tidyNow()
+    }
+
+    /** Once a day: photos no note uses any more, after 30 days (see [NoteFiles.tidy]). */
+    private fun tidyNow() {
+        val last = prefs.getLong("tidied", 0)
+        if (System.currentTimeMillis() - last < 24 * 3600_000L) return
+        prefs.edit().putLong("tidied", System.currentTimeMillis()).apply()
+        ensureBackgroundThread {
+            try {
+                NoteFiles.tidy(store)
+            } catch (_: Exception) {
+            }
+        }
     }
 
     override fun onBackPressedCompat(): Boolean = when {
@@ -160,7 +262,19 @@ class NotesActivity : NotesBaseActivity() {
         }
     }
 
-    private val sort get() = prefs.getString("sort", "recent") ?: "recent"
+    private val sort get() = prefs.getString("sort", SORT_CHANGED) ?: SORT_CHANGED
+    private val viewStyle get() = prefs.getString("view", VIEW_LIST) ?: VIEW_LIST
+    private var shownView = ""
+
+    /** The list as a list, a compact list or a grid of cards (Sort and view). */
+    private fun setLayout() {
+        if (shownView == viewStyle) return
+        shownView = viewStyle
+        binding.notesList.layoutManager = if (viewStyle == VIEW_GRID) {
+            androidx.recyclerview.widget.StaggeredGridLayoutManager(if (resources.configuration.screenWidthDp >= 600) 3 else 2, androidx.recyclerview.widget.StaggeredGridLayoutManager.VERTICAL)
+        } else androidx.recyclerview.widget.LinearLayoutManager(this)
+        if (::top.isInitialized) draw()
+    }
 
     /** Each folder's and note's sharing in words: folders in full ("Shared by Emily"), notes short ("Shared"). */
     private var subs: Map<String, String> = emptyMap()
@@ -224,7 +338,7 @@ class NotesActivity : NotesBaseActivity() {
             TAGS -> R.string.nt_tab_tags
             else -> R.string.nt_tab_notes
         }))
-        if (tab == NOTES) top.addAction(org.fossify.commons.R.drawable.ic_sort_vector, getString(R.string.nt_sort)) { sortMenu(it) }
+        if (tab == NOTES) top.addAction(org.fossify.commons.R.drawable.ic_sort_vector, getString(R.string.nt_sort)) { sortMenu() }
         top.addAction(org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(R.string.notes_settings)) {
             startActivity(Intent(this, NotesSettingsActivity::class.java))
         }
@@ -263,17 +377,26 @@ class NotesActivity : NotesBaseActivity() {
                 }
             }
             .filter {
-                q.isEmpty() || it.title.lowercase().contains(q) || it.preview.lowercase().contains(q) ||
-                    it.tags.any { tag -> "#$tag".contains(q.removePrefix("#")) } || it.folder.lowercase().contains(q)
+                // the whole note is searched (a locked one by its title only)
+                q.isEmpty() || it.title.lowercase().contains(q) || it.search.contains(q) ||
+                    (q.startsWith("#") && it.tags.any { tag -> tag.startsWith(q.removePrefix("#")) }) || it.folder.lowercase().contains(q)
             }
-            .let { list -> if (sort == "az") list.sortedBy { it.title.lowercase() } else list.sortedByDescending { it.modified } }
+            .let { list ->
+                when (sort) {
+                    SORT_AZ -> list.sortedBy { it.title.lowercase() }
+                    SORT_ZA -> list.sortedByDescending { it.title.lowercase() }
+                    SORT_OLDEST -> list.sortedBy { it.modified }
+                    SORT_MADE -> list.sortedByDescending { it.created }
+                    else -> list.sortedByDescending { it.modified }
+                }
+            }
         val rows = ArrayList<Row>()
         val pins = shown.filter { it.path in pinned }
         val rest = shown.filter { it.path !in pinned }
         if (pins.isNotEmpty() && filter != PINNED) {
             rows.add(Row.Label(getString(R.string.nt_pinned_label)))
             pins.forEach { rows.add(Row.NoteRow(it, true)) }
-            if (rest.isNotEmpty()) rows.add(Row.Label(getString(if (sort == "az") R.string.nt_others_label else R.string.nt_recent_label)))
+            if (rest.isNotEmpty()) rows.add(Row.Label(getString(if (sort == SORT_CHANGED) R.string.nt_recent_label else R.string.nt_others_label)))
         }
         (if (filter == PINNED) pins else rest).forEach { rows.add(Row.NoteRow(it, it.path in pinned)) }
         // empty because of the chip picked (Pinned, a folder, a #tag), not because there are no notes: say that
@@ -293,6 +416,7 @@ class NotesActivity : NotesBaseActivity() {
         rows.add(Row.Folder("", getString(R.string.nt_top_folder), notes.count { it.folder.isEmpty() }, 0))
         folders.forEach { f -> rows.add(Row.Folder(f, f.substringAfterLast('/'), notes.count { it.folder == f || it.folder.startsWith("$f/") }, f.count { it == '/' }, subs[NoteShares.folderKey(f)])) }
         rows.add(Row.Label(getString(R.string.nt_more_label)))
+        rows.add(Row.Templates)
         rows.add(Row.Bin(trashed))
         val client = Connect.client(this)
         rows.add(Row.Sync(if (client.isJoined) {
@@ -310,17 +434,48 @@ class NotesActivity : NotesBaseActivity() {
         return rows
     }
 
-    private fun sortMenu(anchor: View) {
-        val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
-        menu.menu.add(0, 1, 0, R.string.nt_sort_recent).isChecked = sort == "recent"
-        menu.menu.add(0, 2, 1, R.string.nt_sort_az).isChecked = sort == "az"
-        menu.menu.setGroupCheckable(0, true, true)
-        menu.setOnMenuItemClickListener {
-            prefs.edit().putString("sort", if (it.itemId == 2) "az" else "recent").apply()
-            draw()
-            true
+    /** Sort and view, together: how the notes are ordered, and how they're shown. Changes straight away. */
+    private fun sortMenu() {
+        val dp = { v: Int -> PlentyUi.dp(this, v) }
+        fun group(heading: Int, options: List<Pair<String, Int>>, now: String, set: (String) -> Unit): View {
+            val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+            box.addView(label(getString(heading)))
+            val radios = android.widget.RadioGroup(this)
+            options.forEachIndexed { i, (key, words) ->
+                radios.addView(org.fossify.commons.views.MyCompatRadioButton(this).apply {
+                    id = View.generateViewId()
+                    text = getString(words)
+                    setTextColor(getProperTextColor())
+                    buttonTintList = ColorStateList.valueOf(getProperPrimaryColor())
+                    minHeight = dp(if (PlentyTheme.bigTouch(context)) 56 else 48)
+                    isChecked = key == now
+                    setOnCheckedChangeListener { _, on -> if (on) set(key) }
+                    tag = i
+                })
+            }
+            box.addView(radios)
+            return box
         }
-        menu.show()
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(4), dp(20), 0)
+        }
+        box.addView(group(R.string.nt_sort_label, listOf(
+            SORT_CHANGED to R.string.nt_sort_recent,
+            SORT_OLDEST to R.string.nt_sort_oldest,
+            SORT_MADE to R.string.nt_sort_made,
+            SORT_AZ to R.string.nt_sort_az,
+            SORT_ZA to R.string.nt_sort_za,
+        ), sort) { prefs.edit().putString("sort", it).apply(); draw() })
+        box.addView(group(R.string.nt_view_label, listOf(
+            VIEW_LIST to R.string.nt_view_list,
+            VIEW_COMPACT to R.string.nt_view_compact,
+            VIEW_GRID to R.string.nt_view_grid,
+        ), viewStyle) { prefs.edit().putString("view", it).apply(); setLayout(); draw() })
+        androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.nt_sort)
+            .setView(android.widget.ScrollView(this).apply { addView(box) })
+            .setPositiveButton(R.string.nt_done, null)
+            .showPlenty(this)
     }
 
     // ------------------------------------------------------------------ actions
@@ -428,7 +583,8 @@ class NotesActivity : NotesBaseActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        if (intent.getBooleanExtra(EXTRA_OPEN_BIN, false)) recycleBin()
+        setIntent(intent)
+        handle(intent)
     }
 
     private fun recycleBin() = NotesBin.show(this) { load() }
@@ -445,6 +601,7 @@ class NotesActivity : NotesBaseActivity() {
         data class Tag(val tag: String, val count: Int) : Row()
         data class Info(val text: String) : Row()
         data class Bin(val count: Int) : Row()
+        object Templates : Row()
         data class Sync(val text: String) : Row()
         data class Empty(val text: String) : Row()
     }
@@ -463,7 +620,7 @@ class NotesActivity : NotesBaseActivity() {
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
             val holder = LinearLayout(parent.context).apply {
                 orientation = LinearLayout.VERTICAL
-                layoutParams = RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+                layoutParams = androidx.recyclerview.widget.StaggeredGridLayoutManager.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             }
             return object : RecyclerView.ViewHolder(holder) {}
         }
@@ -471,7 +628,11 @@ class NotesActivity : NotesBaseActivity() {
         override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
             val box = holder.itemView as LinearLayout
             box.removeAllViews()
-            box.addView(view(rows[position]))
+            val row = rows[position]
+            // in the grid, only notes sit side by side: labels and the rest go across
+            (box.layoutParams as? androidx.recyclerview.widget.StaggeredGridLayoutManager.LayoutParams)?.isFullSpan = row !is Row.NoteRow
+            box.setPadding(if (shownView == VIEW_GRID && row is Row.NoteRow) PlentyUi.dp(box.context, 3) else 0, 0, if (shownView == VIEW_GRID && row is Row.NoteRow) PlentyUi.dp(box.context, 3) else 0, 0)
+            box.addView(view(row))
         }
     }
 
@@ -551,6 +712,16 @@ class NotesActivity : NotesBaseActivity() {
                 switchTo(NOTES)
             }
         }
+        is Row.Templates -> card {
+            addView(icon(R.drawable.nt_ic_template))
+            addView(LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                addView(PlentyUi.text(context, getString(R.string.tpl_title), 1f))
+                addView(PlentyUi.text(context, getString(R.string.tpl_row_info), 0.82f).apply { alpha = 0.75f })
+            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            contentDescription = getString(R.string.tpl_title) + ". " + getString(R.string.tpl_row_info)
+            setOnClickListener { NotesTemplatesDialog.show(this@NotesActivity) }
+        }
         is Row.Bin -> card {
             addView(icon(R.drawable.nt_ic_bin))
             addView(PlentyUi.text(context, getString(R.string.nt_bin), 1f), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
@@ -579,20 +750,27 @@ class NotesActivity : NotesBaseActivity() {
             background = PlentyUi.rounded(context, getProperPrimaryColor(), 10)
             setPadding(PlentyUi.dp(context, 8), PlentyUi.dp(context, 2), PlentyUi.dp(context, 8), PlentyUi.dp(context, 2))
         })
+        if (note.locked) head.addView(ImageView(context).apply {
+            setImageResource(org.fossify.commons.R.drawable.plenty_ic_lock)
+            imageTintList = ColorStateList.valueOf(getProperPrimaryColor())
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }, LinearLayout.LayoutParams(PlentyUi.dp(context, 18), PlentyUi.dp(context, 18)).apply { marginStart = PlentyUi.dp(context, 8) })
         if (pinned) head.addView(ImageView(context).apply {
             setImageResource(R.drawable.nt_ic_pin)
             imageTintList = ColorStateList.valueOf(getProperPrimaryColor())
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }, LinearLayout.LayoutParams(PlentyUi.dp(context, 18), PlentyUi.dp(context, 18)).apply { marginStart = PlentyUi.dp(context, 8) })
         addView(head)
-        if (note.preview.isNotEmpty()) addView(PlentyUi.text(context, note.preview, 0.88f).apply {
+        val compact = shownView == VIEW_COMPACT
+        val words = if (note.locked) getString(R.string.nl_locked_short) else note.preview
+        if (!compact && words.isNotEmpty()) addView(PlentyUi.text(context, words, 0.88f).apply {
             alpha = 0.8f
-            maxLines = 2
+            maxLines = if (shownView == VIEW_GRID) 8 else 2
             ellipsize = android.text.TextUtils.TruncateAt.END
             setPadding(0, PlentyUi.dp(context, 4), 0, 0)
         })
-        val meta = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(0, PlentyUi.dp(context, 8), 0, 0) }
-        note.tags.take(3).forEach { tag ->
+        val meta = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(0, PlentyUi.dp(context, if (compact) 2 else 8), 0, 0) }
+        if (!compact) note.tags.take(if (shownView == VIEW_GRID) 2 else 3).forEach { tag ->
             meta.addView(PlentyUi.text(context, "#$tag", 0.72f, bold = true).apply {
                 background = PlentyUi.rounded(context, PlentyTheme.mix(getProperTextColor(), PlentyUi.cardColor(context), 0.88f), 10)
                 setPadding(PlentyUi.dp(context, 8), PlentyUi.dp(context, 2), PlentyUi.dp(context, 8), PlentyUi.dp(context, 2))
@@ -600,13 +778,21 @@ class NotesActivity : NotesBaseActivity() {
         }
         val when_ = org.plentysoftware.ui.PlentyUi.ago(this@NotesActivity, note.modified).toString()
         val sub = subs[note.path]
-        meta.addView(PlentyUi.text(context, listOfNotNull(note.folder.ifEmpty { null }, sub, when_).joinToString(" · "), 0.72f).apply { alpha = 0.65f })
+        val files = if (note.files > 0) "📎 ${note.files}" else null
+        meta.addView(PlentyUi.text(context, listOfNotNull(files, note.folder.ifEmpty { null }, sub, when_).joinToString(" · "), 0.72f).apply {
+            alpha = 0.75f
+            maxLines = if (shownView == VIEW_GRID) 2 else 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+        })
         addView(meta)
+        if (compact) minimumHeight = PlentyUi.dp(context, if (PlentyTheme.bigTouch(context)) 56 else 48)
         contentDescription = listOfNotNull(
             note.title,
+            if (note.locked) getString(R.string.nl_locked_short) else null,
             if (pinned) getString(R.string.notes_pinned_one) else null,
+            if (note.files > 0) resources.getQuantityString(R.plurals.nf_count, note.files, note.files) else null,
             if (note.boxes > 0) getString(R.string.nt_boxes, note.ticked, note.boxes) else null,
-            note.preview.ifEmpty { null },
+            note.preview.ifEmpty { null }.takeIf { !compact },
             note.tags.joinToString(" ") { "#$it" }.ifEmpty { null },
             note.folder.ifEmpty { null },
             sub,
@@ -616,13 +802,14 @@ class NotesActivity : NotesBaseActivity() {
         setOnLongClickListener {
             val menu = androidx.appcompat.widget.PopupMenu(context, this)
             menu.menu.add(0, 1, 0, if (pinned) R.string.notes_unpin else R.string.notes_pin)
-            menu.menu.add(0, 2, 1, R.string.notes_send_once_menu)
-            menu.menu.add(0, 3, 2, R.string.notes_delete)
+            if (!note.locked) menu.menu.add(0, 2, 1, R.string.notes_send_once_menu)
+            if (!NotesSync.viewOnly(context, note.path)) menu.menu.add(0, 3, 2, R.string.notes_delete)
             if (!NotesSync.isTheirs(context, note.path)) menu.menu.add(0, 4, 3, R.string.nt_share_menu)
             menu.setOnMenuItemClickListener {
                 when (it.itemId) {
                     1 -> {
                         store.setPinned(note.path, !pinned)
+                        NotesWidgets.refresh(this@NotesActivity)
                         draw()
                     }
                     2 -> ensureBackgroundThread {
@@ -633,7 +820,8 @@ class NotesActivity : NotesBaseActivity() {
                     3 -> ConfirmationDialog(this@NotesActivity, getString(R.string.notes_delete_confirm, note.title), 0, R.string.notes_delete, org.fossify.commons.R.string.cancel) {
                         ensureBackgroundThread {
                             store.trash(note.path)
-                            store.setPinned(note.path, false)
+                            org.plentysoftware.connect.ConnectSync.soon(this@NotesActivity)
+                            NotesWidgets.refresh(this@NotesActivity)
                             runOnUiThread { load() }
                         }
                     }
@@ -647,6 +835,15 @@ class NotesActivity : NotesBaseActivity() {
 
     companion object {
         const val EXTRA_OPEN_BIN = "plenty_open_bin"
+        const val ACTION_SEARCH = "org.plentysoftware.notes.SEARCH"
+        private const val SORT_CHANGED = "recent"
+        private const val SORT_OLDEST = "oldest"
+        private const val SORT_MADE = "made"
+        private const val SORT_AZ = "az"
+        private const val SORT_ZA = "za"
+        private const val VIEW_LIST = "list"
+        private const val VIEW_COMPACT = "compact"
+        private const val VIEW_GRID = "grid"
         private const val NOTES = "notes"
         private const val FOLDERS = "folders"
         private const val TAGS = "tags"

@@ -12,16 +12,57 @@
         android:title="@string/notes_pin"
         app:showAsAction="ifRoom" />
     <item
+        android:id="@+id/editor_add_to_notes"
+        android:title="@string/ne_add_to_notes"
+        android:visible="false"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/editor_find"
+        android:title="@string/ne_find"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/editor_details"
+        android:title="@string/ne_details"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/editor_history"
+        android:title="@string/nh_title"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/editor_lock"
+        android:title="@string/nl_lock"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/editor_lock_options"
+        android:title="@string/nl_options"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/editor_export"
+        android:title="@string/nx_export"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/editor_print"
+        android:title="@string/nx_print"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/editor_send_once"
         android:title="@string/plenty_send_once"
         app:showAsAction="never" />
     <item
         android:id="@+id/editor_share"
-        android:title="@string/notes_share"
+        android:title="@string/notes_share_text"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/editor_sharing"
+        android:title="@string/nt_share_menu"
         app:showAsAction="never" />
     <item
         android:id="@+id/editor_move"
         android:title="@string/notes_move"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/editor_save_template"
+        android:title="@string/tpl_save_as"
         app:showAsAction="never" />
     <item
         android:id="@+id/editor_delete"

@@ -89,5 +89,6 @@ dependencies {
     implementation(libs.markwon.tasklist)
     implementation(libs.markwon.strikethrough)
     implementation(libs.markwon.tables)
+    implementation(libs.markwon.image)
     testImplementation(libs.junit)
 }

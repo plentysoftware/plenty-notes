@@ -13,5 +13,33 @@ class NotesApp : org.fossify.commons.FossifyApp() {
         org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> NotesSync.maybeSync(c, force, done) }
         org.plentysoftware.connect.Connect.onLeft = { c -> NotesSync.forget(c) }
         org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf(NotesSync.NOTES to getString(R.string.ns_sync_notes))
+        // long-press the app's icon: New note, Search notes
+        try {
+            androidx.core.content.pm.ShortcutManagerCompat.setDynamicShortcuts(this, listOf(
+                shortcut("new", R.string.notes_new, NotesWidgets.ACTION_NEW, R.drawable.nt_ic_shortcut_new),
+                shortcut("search", R.string.nt_search_short, NotesActivity.ACTION_SEARCH, R.drawable.nt_ic_shortcut_search),
+            ))
+        } catch (_: Exception) {
+        }
+        // notes left open (unlocked) are closed when the phone is locked
+        try {
+            val off = android.content.IntentFilter(android.content.Intent.ACTION_SCREEN_OFF)
+            androidx.core.content.ContextCompat.registerReceiver(this, object : android.content.BroadcastReceiver() {
+                override fun onReceive(c: android.content.Context, i: android.content.Intent) = NoteLock.forgetAll()
+            }, off, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
+        } catch (_: Exception) {
+        }
+        // copies of files made for other apps to open, from last time
+        try {
+            java.io.File(cacheDir, "open").deleteRecursively()
+        } catch (_: Exception) {
+        }
     }
+
+    private fun shortcut(id: String, label: Int, action: String, icon: Int) =
+        androidx.core.content.pm.ShortcutInfoCompat.Builder(this, id)
+            .setShortLabel(getString(label))
+            .setIcon(androidx.core.graphics.drawable.IconCompat.createWithResource(this, icon))
+            .setIntent(android.content.Intent(this, NotesActivity::class.java).setAction(action))
+            .build()
 }

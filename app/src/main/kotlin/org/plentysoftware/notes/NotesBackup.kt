@@ -16,8 +16,9 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
 /**
- * Backups: every note (with its folders) in one .zip, to a folder or cloud folder you pick and to Plenty
- * Connect (which keeps the last 10). Unzip one anywhere to get the notes back as .md files.
+ * Backups: every note (with its folders, photos and files) and your templates in one .zip, to a folder or cloud
+ * folder you pick and to Plenty Connect (which keeps the last 10). Unzip one anywhere to get the notes back as .md
+ * files, their photos next to them.
  */
 object NotesBackup {
     private const val KEEP = 10
@@ -45,19 +46,14 @@ object NotesBackup {
         if (daily(c) && System.currentTimeMillis() - last(c) > DAY) backUp(c, null)
     }
 
-    /** Every note (with its folders) in one .zip. */
-    fun zip(context: Context): ByteArray {
-        val store = NoteStore(context)
-        val out = ByteArrayOutputStream()
-        ZipOutputStream(out).use { zip ->
-            store.all().forEach { note ->
-                zip.putNextEntry(ZipEntry(note.path))
-                zip.write(store.read(note.path).toByteArray())
-                zip.closeEntry()
-            }
-        }
-        return out.toByteArray()
-    }
+    /** What a backup holds: notes, their photos and files, and templates. */
+    val PARTS = setOf(NotesData.Part.NOTES, NotesData.Part.FILES, NotesData.Part.TEMPLATES)
+
+    /** Every note (with its folders, photos and files) and the templates, in one .zip. */
+    fun zip(context: Context): ByteArray = NotesData.zip(context, PARTS)
+
+    /** The biggest backup sent to Plenty Connect (bigger ones go to the folder only). */
+    private const val SERVER_MAX = 48L * 1024 * 1024
 
     fun backUp(context: Context, done: ((String?) -> Unit)?) {
         val app = context.applicationContext
@@ -66,15 +62,16 @@ object NotesBackup {
             return
         }
         ensureBackgroundThread {
+            val tmp = java.io.File(app.cacheDir, "backup.zip")
             val problem = try {
-                val out = ByteArrayOutputStream().apply { write(zip(app)) }
-                val bytes = out.toByteArray()
+                tmp.outputStream().buffered().use { NotesData.zipTo(app, PARTS, it) }
                 val name = "plenty-notes-" + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(Date()) + ".zip"
                 var saved = false
+                val small = tmp.length() <= SERVER_MAX
                 folder(app)?.let { tree ->
                     val dir = DocumentFile.fromTreeUri(app, tree) ?: throw IllegalStateException(app.getString(R.string.nb_folder_gone))
                     // locked with the backup password, if one is set (Backups, Password for backups)
-                    val (locked, lockedName) = org.plentysoftware.share.PlentyBackupLock.apply(app, bytes, name)
+                    val (locked, lockedName) = org.plentysoftware.share.PlentyBackupLock.apply(app, tmp.readBytes(), name)
                     val file = dir.createFile(if (lockedName != name) "application/octet-stream" else "application/zip", lockedName) ?: throw IllegalStateException(app.getString(R.string.nb_folder_gone))
                     app.contentResolver.openOutputStream(file.uri)!!.use { it.write(locked) }
                     dir.listFiles().filter { it.name?.startsWith("plenty-notes-") == true }.sortedByDescending { it.name }.drop(KEEP).forEach {
@@ -86,13 +83,18 @@ object NotesBackup {
                     saved = true
                 }
                 if (toServer(app) && Connect.client(app).isJoined) {
-                    Connect.client(app).upload("/api/v1/backups?app=notes&name=" + Uri.encode(name), bytes, "application/zip")
-                    saved = true
+                    if (small) {
+                        Connect.client(app).upload("/api/v1/backups?app=notes&name=" + Uri.encode(name), tmp.readBytes(), "application/zip")
+                        saved = true
+                    } else if (!saved) throw IllegalStateException(app.getString(R.string.nb_too_big_for_server))
                 }
                 if (!saved) app.getString(R.string.nb_nowhere) else null
             } catch (e: Exception) {
                 e.message ?: e.javaClass.simpleName
+            } catch (e: OutOfMemoryError) {
+                app.getString(R.string.nb_too_big_for_server)
             } finally {
+                tmp.delete()
                 running.set(false)
             }
             prefs(app).edit().putString("problem", problem).apply { if (problem == null) putLong("last", System.currentTimeMillis()) }.apply()

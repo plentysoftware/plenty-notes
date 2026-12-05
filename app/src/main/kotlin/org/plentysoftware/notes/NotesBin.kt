@@ -27,19 +27,30 @@ object NotesBin {
                     builder.setMessage(R.string.nt_bin_empty).setPositiveButton(org.fossify.commons.R.string.ok, null).showPlenty(activity)
                     return@runOnUiThread
                 }
-                val names = items.map { it.first.substringAfter(' ').removeSuffix(".md") + "  ·  " + org.plentysoftware.ui.PlentyUi.ago(activity, it.second) }.toTypedArray()
+                // its name, the folder it goes back to, and when it was deleted
+                val names = items.map {
+                    val was = NoteStore.trashedPath(it.first)
+                    listOfNotNull(
+                        was.substringAfterLast('/').removeSuffix(".md").removeSuffix(".txt"),
+                        was.substringBeforeLast('/', "").ifEmpty { null },
+                        org.plentysoftware.ui.PlentyUi.ago(activity, it.second).toString(),
+                    ).joinToString("  ·  ")
+                }.toTypedArray()
                 builder
                     .setItems(names) { _, i ->
                         ensureBackgroundThread {
+                            var back: String? = null
                             val problem = try {
-                                store.restore(items[i].first)
+                                back = store.restore(items[i].first)
                                 null
                             } catch (e: Exception) {
                                 e.message ?: activity.getString(R.string.notes_cant_save)
                             }
                             org.plentysoftware.connect.ConnectSync.soon(activity)
+                            NotesWidgets.refresh(activity)
                             activity.runOnUiThread {
-                                activity.toast(problem ?: activity.getString(R.string.nt_restored))
+                                val folder = back?.substringBeforeLast('/', "").orEmpty()
+                                activity.toast(problem ?: if (folder.isEmpty()) activity.getString(R.string.nt_restored) else activity.getString(R.string.nt_restored_in, folder))
                                 changed()
                             }
                         }

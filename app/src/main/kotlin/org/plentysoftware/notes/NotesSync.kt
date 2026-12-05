@@ -146,12 +146,31 @@ object NotesSync {
         private val shared by lazy { load(context) }
         private val made = HashSet<String>() // what this made (notes and folders), so a refused move takes back only those
         private val sharedHere = HashSet<String>() // sharing this put back, taken back with a refused move
-        private val here by lazy { store.all().map { idOf(it.path) }.toHashSet().apply { store.folders().forEach { add(folderIdOf(it)) } } }
+        private val here by lazy {
+            store.all().map { idOf(it.path) }.toHashSet().apply {
+                store.folders().forEach { add(folderIdOf(it)) }
+                NoteTemplates.list(store).forEach { add(templateIdOf(it.path)) }
+            }
+        }
 
         override fun isHere(change: ConnectPull.Change, localId: String) = localId in here
 
         override fun restore(change: ConnectPull.Change): String? {
             val d = change.data ?: return null
+            if (d["kind"]?.jsonPrimitive?.contentOrNull == "template") {
+                val text = d["text"]?.jsonPrimitive?.contentOrNull ?: return null
+                val name = safePath(d["path"]?.jsonPrimitive?.contentOrNull?.substringAfterLast('/'), note = true) ?: return null
+                val wanted = "${NoteTemplates.DIR}/$name"
+                val path = when {
+                    !store.exists(wanted) -> wanted
+                    store.read(wanted).trimEnd() == text.trimEnd() -> return templateIdOf(wanted)
+                    else -> store.unique(wanted)
+                }
+                store.write(path, text)
+                made.add(path)
+                fetchFiles(context, store, path, d)
+                return templateIdOf(path)
+            }
             if (d["kind"]?.jsonPrimitive?.contentOrNull == "folder") {
                 val path = safePath(d["path"]?.jsonPrimitive?.contentOrNull, note = false) ?: return null
                 if (isTheirs(shared, path) || NoteShares.isLocal(context, path)) return null
@@ -179,6 +198,7 @@ object NotesSync {
             }
             store.write(path, text)
             made.add(path)
+            fetchFiles(context, store, path, d)
             (d["modified"]?.jsonPrimitive?.longOrNull)?.let { store.setModified(path, it) }
             return mergeWith(path, change, d)
         }
@@ -203,13 +223,13 @@ object NotesSync {
                 if (made.remove("$path/")) store.deleteFolderIfEmpty(path)
                 return
             }
-            val path = (made + sharedHere).firstOrNull { !it.endsWith("/") && idOf(it) == localId } ?: return
+            val path = (made + sharedHere).firstOrNull { !it.endsWith("/") && (idOf(it) == localId || templateIdOf(it) == localId) } ?: return
             if (sharedHere.remove(path)) NoteShares.set(context, path, Sharing.PRIVATE, ShareSheet.Place.ACCOUNT)
             if (made.remove(path)) store.delete(path)
         }
     }
 
-    /** Your own notes, and the folders you've shared, each shared its own way. */
+    /** Your own notes, the folders you've shared and your templates, each shared its own way. */
     private fun pushOwn(context: Context, store: NoteStore) {
         val client = Connect.client(context)
         val prefix = (client.deviceId ?: return).take(12) + "."
@@ -217,6 +237,8 @@ object NotesSync {
         val pinned = store.pinned()
         val records = LinkedHashMap<String, JsonObject>()
         val shares = HashMap<String, String>()
+        // what isn't a note (folders, templates): not looked at for changes made by someone else
+        val notNotes = HashSet<String>()
         val folders = store.folders().toSet()
         // folders first, so the notes in them find them
         for (f in NoteShares.sharedFolders(context)) {
@@ -228,26 +250,122 @@ object NotesSync {
                 put("path", f)
             }
             shares[id] = NoteShares.shareOf(context, NoteShares.folderKey(f))
+            notNotes.add(id)
         }
         for (note in store.all()) {
             if (isTheirs(shared, note.path) || NoteShares.isLocal(context, note.path)) continue
             val id = idOf(note.path)
             val inFolder = NoteShares.sharedFolderOf(context, note.path)?.takeIf { folderIdOf(it) in records }
             val text = store.read(note.path)
+            val files = filesFor(context, store, note.path, text)
             records[id] = buildJsonObject {
-                put("title", note.path.substringAfterLast('/').removeSuffix(".md"))
+                put("title", note.title)
                 put("path", note.path)
                 put("text", text)
                 put("tags", buildJsonArray { note.tags.forEach { add(JsonPrimitive(it)) } })
                 put("pinned", note.path in pinned)
                 put("modified", note.modified)
+                if (note.locked) put("locked", true)
+                if (files.isNotEmpty()) put("files", files)
                 if (inFolder != null) put("folder", prefix + folderIdOf(inFolder))
             }
             shares[id] = if (inFolder != null) NoteShares.shareOf(context, NoteShares.folderKey(inFolder)) else NoteShares.shareOf(context, note.path)
         }
+        // templates: yours only, so a new phone gets them back
+        for (t in NoteTemplates.list(store)) {
+            val id = templateIdOf(t.path)
+            val text = store.read(t.path)
+            val files = filesFor(context, store, t.path, text)
+            records[id] = buildJsonObject {
+                put("kind", "template")
+                put("name", t.name)
+                put("path", t.path)
+                put("text", text)
+                if (files.isNotEmpty()) put("files", files)
+            }
+            shares[id] = Sharing.PRIVATE
+            notNotes.add(id)
+        }
         ConnectPush(context, client).push(NOTES, records) { shares[it] ?: Sharing.PRIVATE }
         // what each of yours said when it went up, so a change someone else makes to it can come back down
-        saveSent(context, records.filterKeys { !it.startsWith("f") }.map { (id, d) -> prefix + id to hash(d["text"]?.jsonPrimitive?.contentOrNull.orEmpty()) }.toMap())
+        saveSent(context, records.filterKeys { it !in notNotes }.map { (id, d) -> prefix + id to hash(d["text"]?.jsonPrimitive?.contentOrNull.orEmpty()) }.toMap())
+    }
+
+    internal fun templateIdOf(path: String) = "t" + idOf(path).take(31)
+
+    /**
+     * The server's name for a note's record, for its old versions: someone else's (shared with you) or your own
+     * (once it's been sent). Null when the server hasn't got it.
+     */
+    fun serverId(context: Context, path: String): String? {
+        cached(context).values.firstOrNull { it.kind == "note" && it.path == path }?.let { return it.id }
+        if (isTheirs(context, path)) return null
+        val prefix = Connect.client(context).prefix ?: return null
+        val id = prefix + idOf(path)
+        return id.takeIf { it in ConnectPush.sentIds(context, NOTES) }
+    }
+
+    // ------------------------------------------------------------------ photos and files in notes
+
+    private fun filePrefs(context: Context) = context.getSharedPreferences("plenty_notes_files", Context.MODE_PRIVATE)
+
+    /**
+     * A note's photos and files, sent to the server once each (it keeps them by their sha256), as the note's "files":
+     * [{ name, hash, size, type }]. Files over 8 MB stay on this phone. One that can't be sent now is tried again
+     * next time.
+     */
+    private fun filesFor(context: Context, store: NoteStore, notePath: String, text: String): JsonArray {
+        val names = NoteFiles.linked(text)
+        if (names.isEmpty()) return JsonArray(emptyList())
+        val prefs = filePrefs(context)
+        val client = Connect.client(context)
+        val out = ArrayList<JsonObject>()
+        for (name in names) {
+            val p = NoteFiles.pathOf(notePath, name)
+            val size = store.size(p)
+            if (size <= 0 || size > NoteFiles.MAX_SYNC) continue
+            val bytes = store.readBytes(p) ?: continue
+            val sha = ConnectProtocol.b64u(ConnectProtocol.sha256(bytes))
+            val key = "sent_$sha"
+            if (!prefs.getBoolean(key, false)) {
+                try {
+                    val answer = client.upload("/api/v1/files", bytes, NoteFiles.mime(name)).jsonObject
+                    val got = answer["hash"]?.jsonPrimitive?.contentOrNull
+                    if (got != sha) continue
+                    prefs.edit().putBoolean(key, true).apply()
+                } catch (_: Exception) {
+                    continue
+                }
+            }
+            out.add(buildJsonObject {
+                put("name", name)
+                put("hash", sha)
+                put("size", bytes.size.toLong())
+                put("type", NoteFiles.mime(name))
+            })
+        }
+        return JsonArray(out)
+    }
+
+    /** A note's files from the server, put next to it here (ones already here are left as they are). */
+    private fun fetchFiles(context: Context, store: NoteStore, notePath: String, data: JsonObject) {
+        val files = (data["files"] as? JsonArray) ?: return
+        val client = Connect.client(context)
+        for (e in files) {
+            val f = e as? JsonObject ?: continue
+            val name = f["name"]?.jsonPrimitive?.contentOrNull?.let { NoteFiles.safeName(it) } ?: continue
+            val hash = f["hash"]?.jsonPrimitive?.contentOrNull?.takeIf { Regex("[A-Za-z0-9_-]{43}").matches(it) } ?: continue
+            val p = NoteFiles.pathOf(notePath, name)
+            if (store.exists(p)) continue
+            try {
+                val bytes = client.download("/api/v1/files/$hash")
+                // only what was promised: the server's file must be the one named
+                if (ConnectProtocol.b64u(ConnectProtocol.sha256(bytes)) != hash) continue
+                store.writeBytes(p, bytes)
+                filePrefs(context).edit().putBoolean("sent_$hash", true).apply()
+            } catch (_: Exception) {
+            }
+        }
     }
 
     private fun sentFile(context: Context) = File(context.filesDir, "notes_sent.json")
@@ -283,6 +401,7 @@ object NotesSync {
         val text = ch.data!!["text"]?.jsonPrimitive?.contentOrNull ?: return
         if (text == local) return
         store.write(note.path, text)
+        fetchFiles(context, store, note.path, ch.data!!)
         sent[ch.id] = hash(text)
     }
 
@@ -410,6 +529,7 @@ object NotesSync {
                 path = store.unique(wanted)
             }
             store.write(path, text)
+            fetchFiles(context, store, path, d)
             shared[ch.id] = Shared(ch.id, path, ch.rev, hash(text), view, ch.owner, ch.share, "note", folderId, d.toString())
         }
         ConnectPull(context, client, PULL).pull(listOf(NOTES)) { changes ->
@@ -449,7 +569,7 @@ object NotesSync {
                 put("id", s.id)
                 put("base", s.rev)
                 if (s.owner == "household") put("owner", "household")
-                put("data", noteData(s.path, text, obj(s.data)))
+                put("data", noteData(s.path, text, obj(s.data), filesFor(context, store, s.path, text)))
             })
             order.add(s.id)
         }
@@ -465,10 +585,10 @@ object NotesSync {
                 // in their folder, laid out the way theirs is
                 val top = obj(folder.data)?.get("path")?.jsonPrimitive?.contentOrNull ?: folder.path
                 buildJsonObject {
-                    noteFields(this, top + n.path.removePrefix(folder.path), text)
+                    noteFields(this, top + n.path.removePrefix(folder.path), text, filesFor(context, store, n.path, text))
                     put("folder", folder.id)
                 }
-            } else noteData(n.path, text, null)
+            } else noteData(n.path, text, null, filesFor(context, store, n.path, text))
             changes.add(buildJsonObject {
                 put("c", NOTES)
                 put("id", id)
@@ -515,19 +635,21 @@ object NotesSync {
         save(context, shared)
     }
 
-    private fun noteFields(b: kotlinx.serialization.json.JsonObjectBuilder, path: String, text: String) = with(b) {
-        put("title", path.substringAfterLast('/').removeSuffix(".md"))
+    private fun noteFields(b: kotlinx.serialization.json.JsonObjectBuilder, path: String, text: String, files: JsonArray) = with(b) {
+        put("title", path.substringAfterLast('/').removeSuffix(".md").removeSuffix(".txt"))
         put("path", path)
         put("text", text)
         put("tags", buildJsonArray { NoteStore.tags(text).forEach { add(JsonPrimitive(it)) } })
+        if (NoteLock.isLocked(text)) put("locked", true)
+        if (files.isNotEmpty()) put("files", files)
     }
 
-    /** A note to send: the server's copy (so it stays in their folder, laid out their way) with the new title and text. */
-    private fun noteData(path: String, text: String, theirs: JsonObject?) = buildJsonObject {
-        val title = path.substringAfterLast('/').removeSuffix(".md")
-        theirs?.forEach { (k, v) -> if (k !in setOf("title", "path", "text", "tags")) put(k, v) }
+    /** A note to send: the server's copy (so it stays in their folder, laid out their way) with the new title, text and files. */
+    private fun noteData(path: String, text: String, theirs: JsonObject?, files: JsonArray) = buildJsonObject {
+        val title = path.substringAfterLast('/').removeSuffix(".md").removeSuffix(".txt")
+        theirs?.forEach { (k, v) -> if (k !in setOf("title", "path", "text", "tags", "files", "locked")) put(k, v) }
         val theirPath = theirs?.get("path")?.jsonPrimitive?.contentOrNull
-        noteFields(this, if (theirPath != null) theirPath.substringBeforeLast('/', "").let { if (it.isEmpty()) "$title.md" else "$it/$title.md" } else path, text)
+        noteFields(this, if (theirPath != null) theirPath.substringBeforeLast('/', "").let { if (it.isEmpty()) "$title.md" else "$it/$title.md" } else path, text, files)
         if (theirs == null) put("household", true)
     }
 

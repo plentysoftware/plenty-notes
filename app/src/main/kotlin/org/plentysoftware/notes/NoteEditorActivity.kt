@@ -663,7 +663,7 @@ class NoteEditorActivity : NotesBaseActivity() {
                     alpha = 0.8f
                     setPadding(0, 0, PlentyUi.dp(context, 8), 0)
                 })
-                list.forEach { t -> row.addView(chip(t.name) { useTemplate(t) }) }
+                list.forEach { t -> row.addView(chip(t.shown) { useTemplate(t) }) }
                 row.addView(chip(getString(R.string.tpl_manage)) { NotesTemplatesDialog.show(this) { showTemplates() } })
                 binding.editorTemplates.beVisible()
             }

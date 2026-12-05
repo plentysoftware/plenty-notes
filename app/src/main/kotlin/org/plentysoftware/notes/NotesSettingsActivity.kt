@@ -393,7 +393,7 @@ class NotesSettingsActivity : NotesBaseActivity() {
     private fun advanced(): SettingsPage {
         val shared = SharedPages.advanced(this)
         val file = s(org.fossify.commons.R.string.plenty_settings_file_label)
-        return SettingsPage(shared.id, shared.title, shared.icon, shared.description, listOf(
+        return SettingsPage(shared.id, shared.title, shared.icon, s(R.string.ns_advanced_desc), listOf(
             SettingsSection(s(R.string.nh_title), listOf(
                 SettingsRow.Action(s(R.string.nh_on_phone), s(R.string.nh_on_phone_info), value = {
                     android.text.format.Formatter.formatShortFileSize(this, NoteHistory.size(this))

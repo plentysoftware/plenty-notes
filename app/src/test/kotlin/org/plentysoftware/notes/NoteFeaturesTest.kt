@@ -54,6 +54,7 @@ class NoteFeaturesTest {
     fun templatesFillInTheDate() {
         assertEquals("Journal 6/12/2026, Sunday at 9:30", NoteTemplates.fillWith("Journal {{date}}, {{ weekday }} at {{TIME}}", "6/12/2026", "9:30", "Sunday"))
         assertEquals("No braces", NoteTemplates.fillWith("No braces", "d", "t", "w"))
+        assertEquals("Journal (date)", NoteTemplates.Template("Journal {{ Date }}", ".templates/x.md").shown)
     }
 
     @Test

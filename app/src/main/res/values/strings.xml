@@ -377,6 +377,7 @@ If you forget it, the note can\'t be opened. Nobody can get it back for you.</st
     <string name="fb_github">Open an issue on GitHub</string>
     <string name="fb_github_info">For people with a GitHub account: everyone can see it and follow along.</string>
     <string name="fb_no_email">No email app found. The address is copied: %1$s</string>
+    <string name="ns_advanced_desc">For tinkerers: old versions kept on this phone, what\'s stored, and starting over.</string>
     <string name="ns_testing">(testing)</string>
     <string name="ns_whats_new">What\'s new</string>
     <string name="ns_whats_new_value">Every release, on GitHub</string>

@@ -14,7 +14,10 @@ object NoteTemplates {
     const val DIR = ".templates"
     private const val STARTED = "templates_started"
 
-    class Template(val name: String, val path: String)
+    class Template(val name: String, val path: String) {
+        /** The name as people read it: "Journal {{date}}" shows as "Journal (date)". */
+        val shown: String get() = name.replace(Regex("\\{\\{\\s*(\\w+)\\s*\\}\\}")) { "(" + it.groupValues[1].lowercase() + ")" }
+    }
 
     fun isTemplate(path: String) = path.startsWith("$DIR/")
 

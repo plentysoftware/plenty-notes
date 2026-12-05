@@ -29,7 +29,7 @@ object NotesTemplatesDialog {
                 if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
                 val builder = androidx.appcompat.app.AlertDialog.Builder(activity).setTitle(R.string.tpl_title)
                 if (list.isEmpty()) builder.setMessage(R.string.tpl_none)
-                else builder.setItems(list.map { it.name }.toTypedArray()) { _, i -> one(activity, list[i], changed) }
+                else builder.setItems(list.map { it.shown }.toTypedArray()) { _, i -> one(activity, list[i], changed) }
                 builder.setPositiveButton(R.string.tpl_new) { _, _ ->
                     activity.startActivity(Intent(activity, NoteEditorActivity::class.java).putExtra(NoteEditorActivity.TEMPLATE, true))
                 }
@@ -41,7 +41,7 @@ object NotesTemplatesDialog {
 
     private fun one(activity: Activity, t: NoteTemplates.Template, changed: () -> Unit) {
         val store = NoteStore(activity)
-        PlentyDialogs.choose(activity, t.name, activity.getString(R.string.tpl_one_info), listOf(
+        PlentyDialogs.choose(activity, t.shown, activity.getString(R.string.tpl_one_info), listOf(
             PlentyChoice(activity.getString(R.string.tpl_use)) {
                 activity.startActivity(Intent(activity, NoteEditorActivity::class.java).putExtra(NoteEditorActivity.USE_TEMPLATE, t.path))
             },

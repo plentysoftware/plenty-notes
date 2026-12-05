@@ -23,6 +23,22 @@ can check it against the code.
 - **Only the permissions it needs**, each explained when it's asked for.
 - **Settings files never hold secrets**: saving your settings to a file leaves out PINs, keys, tokens, passwords
   and server addresses.
+- **Locked notes**: a note (and its photos and files) can be sealed with a password of its own: AES-256-GCM with
+  a key from PBKDF2-SHA256 (600,000 rounds, a salt for each note), done on the phone. The file, backups, exports
+  you didn't unlock and the Plenty Connect server only ever hold the sealed note, so the server can't read it.
+  The key is only kept in memory while the note is open: it's forgotten 5 minutes after you leave the note, when
+  the screen goes off, and with **Close open locked notes**. A note from someone else can't make the phone work
+  without end (the rounds it asks for are capped). The note's title (its file name) isn't locked.
+- **Photos lose where they were taken**: a photo added to a note is decoded and saved again as JPEG, which drops
+  its EXIF data (GPS position, phone, time). Other files go in unchanged.
+- **Old versions** kept on the phone are in the app's private storage (never in the notes folder) and deleted
+  after 30 days. A locked note's old versions are sealed too.
+- **Files from the server are checked**: a note's photo or file downloaded from Plenty Connect must match the
+  sha256 the note names, or it's thrown away. Names from someone else's note are cleaned (no folders, nothing
+  hidden), and a .zip brought in can't write outside the notes folder or fill the phone.
+- **Opening a note's file in another app** gives that app a read-only copy for that one file, and the copies are
+  deleted when you leave the note (and when the app starts).
+- **Widgets** show only titles when App lock is on, and a locked note only ever shows its title.
 
 ## What it can't protect against
 

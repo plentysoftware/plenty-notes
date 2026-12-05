@@ -71,7 +71,7 @@ object NotesWidgets {
     }
 
     /** Titles only: App lock is on (a widget is on the home screen, where anyone can see it). */
-    fun private(c: Context) = try {
+    fun titlesOnly(c: Context) = try {
         c.baseConfig.isAppPasswordProtectionOn
     } catch (_: Exception) {
         false
@@ -145,7 +145,7 @@ class NoteWidget : AppWidgetProvider() {
                             v.setTextViewText(R.id.widget_title, (if (note.locked) "🔒 " else "") + note.title)
                             v.setTextViewText(R.id.widget_text, when {
                                 note.locked -> c.getString(R.string.wg_locked)
-                                NotesWidgets.private(c) -> c.getString(R.string.wg_private)
+                                NotesWidgets.titlesOnly(c) -> c.getString(R.string.wg_private)
                                 else -> body(store.read(note.path))
                             })
                             v.setOnClickPendingIntent(R.id.widget_root, NotesWidgets.openIntent(c, note.path))
@@ -229,7 +229,7 @@ class PinnedWidgetService : RemoteViewsService() {
             v.setTextColor(R.id.widget_row_text, NotesWidgets.text(c))
             val words = when {
                 n.locked -> c.getString(R.string.wg_locked)
-                NotesWidgets.private(c) -> ""
+                NotesWidgets.titlesOnly(c) -> ""
                 else -> n.preview
             }
             v.setTextViewText(R.id.widget_row_text, words)

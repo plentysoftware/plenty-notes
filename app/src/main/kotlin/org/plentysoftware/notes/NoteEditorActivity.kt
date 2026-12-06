@@ -800,7 +800,7 @@ class NoteEditorActivity : NotesBaseActivity() {
                     save()
                     showFiles()
                 }
-                if (problem != null) toast(problem!!)
+                problem?.let { toast(it) }
             }
         }
     }

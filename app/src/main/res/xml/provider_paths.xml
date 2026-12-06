@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- What Plenty Notes can hand another app (only ever one file at a time, with a read grant): copies made for opening
+     or sending (cache/open) and the camera's photo before it goes in a note (cache/camera). Never the notes folder. -->
 <paths>
-    <cache-path name="cache" path="." />
-    <files-path name="notes" path="Notes/" />
+    <cache-path name="open" path="open/" />
+    <cache-path name="camera" path="camera/" />
 </paths>

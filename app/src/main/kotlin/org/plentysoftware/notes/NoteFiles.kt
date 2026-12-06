@@ -23,8 +23,8 @@ object NoteFiles {
     const val DIR = ".attachments"
     /** The biggest file a note can hold. */
     const val MAX_FILE = 50L * 1024 * 1024
-    /** The biggest file sent to Plenty Connect with its note (the server takes files up to 8 MB in one go). */
-    const val MAX_SYNC = 8L * 1000 * 1000
+    /** Files up to this size go to Plenty Connect in one go; bigger ones (up to [MAX_FILE]) in pieces. */
+    const val SMALL = 8L * 1000 * 1000
     private const val MAX_SIDE = 2560
     /** Where the bin keeps the files of notes in it: ".trash/.files/<when it was deleted>". */
     private const val BIN_FILES = NoteStore.TRASH + "/.files"
@@ -66,7 +66,7 @@ object NoteFiles {
         return clean.ifEmpty { "file" }
     }
 
-    class Added(val name: String, val markdown: String, val tooBigToSync: Boolean)
+    class Added(val name: String, val markdown: String)
 
     /**
      * Adds a photo or file from [uri] (another app's, the camera's) to the note at [notePath] (its folder is where
@@ -99,7 +99,7 @@ object NoteFiles {
     fun save(store: NoteStore, notePath: String, wanted: String, bytes: ByteArray, key: NoteLock.Key?): Added {
         val name = free(store, notePath, safeName(wanted))
         store.writeBytes(pathOf(notePath, name), if (key != null) NoteLock.sealBytes(bytes, key) else bytes)
-        return Added(name, markdown(name), bytes.size > MAX_SYNC)
+        return Added(name, markdown(name))
     }
 
     /** A name not taken in that folder's files: "photo.jpg", "photo-2.jpg"... */

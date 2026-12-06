@@ -58,19 +58,7 @@
     <string name="ns_use_app_folder">Go back to the folder inside Plenty Notes</string>
     <string name="ns_folder_note">Folders inside it are your note folders. Syncthing or Nextcloud can keep a folder like this in step with a computer.</string>
     <string name="ns_folder_set">Notes folder changed</string>
-    <string name="ns_accounts">Other ways to sync</string>
-    <string name="ns_accounts_desc">Keep your notes in step with a cloud folder or another computer.</string>
     <string name="ns_sync_notes">Notes</string>
-    <string name="ns_other_ways_note">Pick a cloud folder (like Nextcloud) or a Syncthing folder as your notes folder, and that app keeps it in step.</string>
-    <string name="ns_feedback">Send feedback</string>
-    <string name="ns_feedback_value">Report a problem or suggest an idea</string>
-    <string name="ns_about">About</string>
-    <string name="ns_about_desc">Version, licence and where Plenty Notes comes from.</string>
-    <string name="ns_version">Version</string>
-    <string name="ns_licence">Licence</string>
-    <string name="ns_licence_value">GPL-3.0: free and open source</string>
-    <string name="ns_source">Source code</string>
-    <string name="ns_privacy">Plenty Notes has no ads, no tracking and no account. Your notes stay in your folder unless you set up syncing, and a locked note can only be read with its password.</string>
 
     <!-- Backups -->
     <string name="nb_backups">Backups</string>
@@ -122,6 +110,9 @@
     <string name="nt_folder_deleted">Folder deleted</string>
     <string name="nt_folder_not_empty">Move or delete the notes in it first</string>
     <string name="nt_folder_options">Folder options</string>
+    <string name="nt_note_options">Note options</string>
+    <string name="nt_send_folder">Send a copy</string>
+    <string name="nt_bin_info">Deleted notes stay here for %1$d days with their photos and files, then they\'re deleted for good. Tap one to put it back.</string>
     <string name="nt_folder_description">%1$s, %2$d notes</string>
     <string name="nt_tag_description">#%1$s, %2$d notes</string>
     <string name="nt_boxes">%1$d of %2$d ticked</string>
@@ -224,7 +215,6 @@
     <string name="nf_adding">Adding…</string>
     <string name="nf_too_big">That file is too big for a note (the biggest is %1$d MB).</string>
     <string name="nf_cant_read">Couldn\'t read that file.</string>
-    <string name="nf_too_big_to_sync">Added. Files over 8 MB stay on this phone: they aren\'t sent to Plenty Connect.</string>
     <string name="nf_no_camera">Plenty Notes needs the camera to take a photo. You can allow it in Android\'s settings.</string>
     <string name="nf_no_camera_app">There\'s no camera app to take the photo.</string>
     <string name="nf_tile">%1$s. Tap to open, hold for more</string>
@@ -283,6 +273,9 @@ If you forget it, the note can\'t be opened. Nobody can get it back for you.</st
     <string name="nh_this_phone">this phone</string>
     <string name="nh_web">the Plenty Connect page</string>
     <string name="nh_other">another phone</string>
+    <!-- who made an old version: "Sarah, on Pixel 8" -->
+    <string name="nh_by_on">%1$s, on %2$s</string>
+    <string name="nh_you_on">you, on %1$s</string>
     <string name="nh_put_back">Put this version back</string>
     <string name="nh_put_back_done">Put back. The version it replaced is kept too.</string>
     <string name="nh_locked_other">That version was locked with a different password.</string>
@@ -314,7 +307,6 @@ If you forget it, the note can\'t be opened. Nobody can get it back for you.</st
     <!-- Templates -->
     <string name="tpl_title">Templates</string>
     <string name="tpl_row_info">Start a note from a ready-made one</string>
-    <string name="tpl_settings_info">Ready-made notes to start from, shown when you start a new note (or hold +). {{date}}, {{time}} and {{weekday}} in a template are filled in.</string>
     <string name="tpl_start_from">Start from:</string>
     <string name="tpl_manage">Templates…</string>
     <string name="tpl_none">No templates yet. Make one with New template, or open a note and use Save as template.</string>
@@ -348,47 +340,33 @@ If you forget it, the note can\'t be opened. Nobody can get it back for you.</st
     <string name="tpl_recipe">**Serves:** \n**Time:** \n\n## Ingredients\n- \n\n## Method\n1. \n\n## Notes\n\n#recipe</string>
 
     <!-- Your data -->
-    <string name="nd_desc">Backups, moving your notes to another phone or app, exporting and bringing in notes, and the settings file. All in one place.</string>
-    <string name="nd_export_some">Choose what to export</string>
-    <string name="nd_export_some_info">Tick what goes in the file: notes, their photos and files, templates, the recycle bin, settings.</string>
-    <string name="nd_in_out">Export and bring in</string>
-    <string name="nd_export_notes">Export notes</string>
-    <string name="nd_export_notes_info">A .zip laid out like your notes folder, that any computer can open. You pick what goes in, and can lock it with a password.</string>
+    <string name="nd_from_other_apps">Notes from other apps</string>
     <string name="nd_bring_in">Bring in notes</string>
     <string name="nd_bring_in_info">.md and .txt files, or a .zip from Export notes or a backup. They\'re added next to your notes; nothing of yours is changed.</string>
-    <string name="nd_pick_body">What goes in the file:</string>
     <string name="nd_part_notes">Notes and folders</string>
-    <string name="nd_part_notes_info">Every note, as a .md file, in its folder</string>
     <string name="nd_part_files">Photos and files in notes</string>
     <string name="nd_part_files_info">Next to each note, so the note still shows them</string>
     <string name="nd_part_templates">Templates</string>
-    <string name="nd_part_templates_info">Your templates for new notes</string>
     <string name="nd_part_bin">Recycle bin</string>
-    <string name="nd_part_bin_info">Notes deleted in the last 30 days</string>
-    <string name="nd_part_settings">Settings</string>
-    <string name="nd_part_settings_info">How Plenty Notes looks and is set up (never passwords)</string>
-    <string name="nd_export_go">Export</string>
-    <string name="nd_pick_something">Tick at least one thing</string>
     <string name="nd_settings_imported">Settings brought in</string>
+    <plurals name="nd_notes_count">
+        <item quantity="one">%1$d note</item>
+        <item quantity="other">%1$d notes</item>
+    </plurals>
+    <plurals name="nd_folders_count">
+        <item quantity="one">%1$d folder</item>
+        <item quantity="other">%1$d folders</item>
+    </plurals>
+    <plurals name="nd_templates_count">
+        <item quantity="one">%1$d template</item>
+        <item quantity="other">%1$d templates</item>
+    </plurals>
+    <string name="ns_credit_markwon">Markwon (Apache-2.0), which shows notes formatted</string>
+    <string name="ns_credit_commonmark">commonmark-java (BSD-2-Clause), which reads Markdown</string>
 
     <!-- Send feedback, About, Privacy -->
-    <string name="fb_body">Something wrong, or an idea? Tell us whichever way suits you.</string>
-    <string name="fb_email">Email Plenty Software support</string>
-    <string name="fb_github">Open an issue on GitHub</string>
-    <string name="fb_github_info">For people with a GitHub account: everyone can see it and follow along.</string>
-    <string name="fb_no_email">No email app found. The address is copied: %1$s</string>
-    <string name="ns_advanced_desc">For tinkerers: old versions kept on this phone, what\'s stored, and starting over.</string>
-    <string name="ns_testing">(testing)</string>
-    <string name="ns_whats_new">What\'s new</string>
-    <string name="ns_whats_new_value">Every release, on GitHub</string>
-    <string name="ns_made_by">Made by</string>
-    <string name="ns_support">Support</string>
-    <string name="ns_security">Security</string>
-    <string name="ns_security_value">How to report a problem</string>
-    <string name="ns_credits">Thanks to</string>
-    <string name="ns_credits_note">Fossify Commons (GPL-3.0), the base every Plenty app is built on. Markwon (Apache-2.0) and commonmark-java (BSD-2-Clause), which show notes formatted. Ideas from Joplin and FUTO Notes (no code from either).</string>
     <string name="ns_privacy_files">Photos and files in notes</string>
-    <string name="ns_privacy_files_note">Photos are made smaller as they come in and saved again, which leaves out where they were taken and with what phone. Files go in as they are. They\'re kept next to the note in your notes folder, and go to Plenty Connect only with notes that sync there (files over 8 MB never do).</string>
+    <string name="ns_privacy_files_note">Photos are made smaller as they come in and saved again, which leaves out where they were taken and with what phone. Files go in as they are. They\'re kept next to the note in your notes folder, and go to Plenty Connect, or to your other phone, only with notes that sync there (up to 50 MB each). A locked note\'s photos and files are locked too, everywhere.</string>
 
     <!-- Widgets and Quick Settings -->
     <string name="wg_new_name">New note</string>
@@ -400,6 +378,9 @@ If you forget it, the note can\'t be opened. Nobody can get it back for you.</st
     <string name="wg_pinned_description">Your pinned notes, and + for a new one</string>
     <string name="wg_no_pinned">No pinned notes. Hold a note in Plenty Notes to pin it.</string>
     <string name="wg_pick_title">Pick a note for the widget</string>
+    <string name="wg_settings_label">Widgets</string>
+    <string name="wg_add">Add</string>
+    <string name="wg_settings_note">Or hold an empty spot on your home screen, tap Widgets and find Plenty Notes. With App lock on, widgets show titles only.</string>
     <string name="wg_pick">Tap to pick a note</string>
     <string name="wg_gone">This note isn\'t there any more. Tap to pick another.</string>
     <string name="wg_locked">Locked. Open it in Plenty Notes.</string>

@@ -13,6 +13,11 @@ class NotesApp : org.fossify.commons.FossifyApp() {
         org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> NotesSync.maybeSync(c, force, done) }
         org.plentysoftware.connect.Connect.onLeft = { c -> NotesSync.forget(c) }
         org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf(NotesSync.NOTES to getString(R.string.ns_sync_notes))
+        // Settings > Plenty Connect > Other ways to sync: your other phone, or a folder (notes, folders, templates,
+        // with their photos and files; locked notes stay sealed)
+        org.plentysoftware.sync.PlentySync.register(this, NotesPhoneSync)
+        // Settings > Make it yours: the widgets
+        org.plentysoftware.settings.SharedPages.makeItYoursExtras = { c -> NotesWidgets.settings(c) }
         // long-press the app's icon: New note, Search notes
         try {
             androidx.core.content.pm.ShortcutManagerCompat.setDynamicShortcuts(this, listOf(

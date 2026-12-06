@@ -35,8 +35,6 @@ import io.noties.markwon.ext.tasklist.TaskListPlugin
 import io.noties.markwon.image.ImageItem
 import io.noties.markwon.image.ImagesPlugin
 import io.noties.markwon.image.SchemeHandler
-import org.fossify.commons.dialogs.ConfirmationDialog
-import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.beVisibleIf
@@ -50,16 +48,17 @@ import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.helpers.ensureBackgroundThread
-import org.fossify.commons.models.RadioItem
 import org.plentysoftware.notes.databinding.ActivityNoteEditorBinding
 import org.plentysoftware.share.SendOnce
 import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyAlertBuilder
 import org.plentysoftware.ui.PlentyChoice
+import org.plentysoftware.ui.PlentyListItem
 import org.plentysoftware.ui.PlentyDialogs
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.ask
 import org.plentysoftware.ui.choose
-import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.list
 import java.io.File
 
 /**
@@ -264,9 +263,9 @@ class NoteEditorActivity : NotesBaseActivity() {
         val size = getTextSize()
         binding.root.setBackgroundColor(getProperBackgroundColor())
         listOf(binding.editorTitle, binding.editorText, binding.editorPreview, binding.editorFolder).forEach { it.setTextColor(text) }
-        // hints readable on any background (65%: at least 4.5:1 on the family's light and dark pages)
-        binding.editorTitle.setHintTextColor((text and 0x00FFFFFF) or 0xA6000000.toInt())
-        binding.editorText.setHintTextColor((text and 0x00FFFFFF) or 0xA6000000.toInt())
+        // hints at 4.5:1 on the page (WCAG 2.2 AA), the family's way
+        PlentyUi.readableHint(binding.editorTitle, getProperBackgroundColor())
+        PlentyUi.readableHint(binding.editorText, getProperBackgroundColor())
         binding.editorText.setTextSize(TypedValue.COMPLEX_UNIT_PX, size)
         binding.editorPreview.setTextSize(TypedValue.COMPLEX_UNIT_PX, size)
         binding.editorTools.setBackgroundColor(getBottomNavigationBackgroundColor())
@@ -482,7 +481,7 @@ class NoteEditorActivity : NotesBaseActivity() {
                     store.renamed(current, target)
                 }
                 if (k != null) NoteLock.remember(target, k)
-                org.plentysoftware.connect.ConnectSync.soon(this)
+                NotesSync.soon(this)
                 path = target
                 savedText = text
                 savedTitle = title
@@ -595,7 +594,10 @@ class NoteEditorActivity : NotesBaseActivity() {
             contentDescription = this.hint
             setText(start)
             inputType = android.text.InputType.TYPE_CLASS_NUMBER
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_NEXT
+            isSingleLine = true
             setTextColor(getProperTextColor())
+            PlentyUi.readableHint(this)
             minHeight = dp(52)
         }
         val cols = numberField(R.string.ne_table_columns, "3")
@@ -608,14 +610,15 @@ class NoteEditorActivity : NotesBaseActivity() {
             addView(PlentyUi.text(context, getString(R.string.ne_table_rows), 0.85f))
             addView(rows)
         }
-        androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.notes_tool_table).setView(box)
+        rows.imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+        PlentyAlertBuilder(this).setTitle(R.string.notes_tool_table).setView(android.widget.ScrollView(this).apply { addView(box) })
             .setPositiveButton(R.string.ne_table_add) { _, _ ->
                 val c = cols.text.toString().toIntOrNull()?.coerceIn(1, 8) ?: 3
                 val r = rows.text.toString().toIntOrNull()?.coerceIn(1, 30) ?: 3
                 insertBlock(table(c, r, getString(R.string.ne_table_heading)))
             }
             .setNegativeButton(org.fossify.commons.R.string.cancel, null)
-            .showPlenty(this)
+            .show()
     }
 
     // ------------------------------------------------------------------ preview
@@ -720,7 +723,7 @@ class NoteEditorActivity : NotesBaseActivity() {
                         if (added.name != f) out = out.replace("${NoteFiles.DIR}/$f", "${NoteFiles.DIR}/${added.name}")
                     }
                     store.write(target, out)
-                    org.plentysoftware.connect.ConnectSync.soon(this)
+                    NotesSync.soon(this)
                     null
                 } catch (e: Exception) {
                     e.message ?: getString(R.string.notes_cant_save)
@@ -797,10 +800,7 @@ class NoteEditorActivity : NotesBaseActivity() {
                     save()
                     showFiles()
                 }
-                when {
-                    problem != null -> toast(problem!!)
-                    added.any { it.tooBigToSync } && org.plentysoftware.connect.Connect.client(this).isJoined -> toast(R.string.nf_too_big_to_sync)
-                }
+                if (problem != null) toast(problem!!)
             }
         }
     }
@@ -939,8 +939,8 @@ class NoteEditorActivity : NotesBaseActivity() {
     }
 
     private fun removeFile(name: String) {
-        ConfirmationDialog(this, getString(R.string.nf_remove_confirm, name), 0, R.string.nf_remove, org.fossify.commons.R.string.cancel) {
-            val text = binding.editorText.text ?: return@ConfirmationDialog
+        PlentyDialogs.show(this, getString(R.string.nf_remove), getString(R.string.nf_remove_confirm, name), getString(R.string.nf_remove), {
+            val text = binding.editorText.text ?: return@show
             // the line (or link) that shows it goes; the file goes too
             val cleaned = text.toString().lines().filterNot { line -> NoteFiles.linked(line) == listOf(name) && line.trim().let { it.startsWith("![") || it.startsWith("[") } && line.trim().endsWith(")") }
                 .joinToString("\n").replace(Regex("!?\\[[^\\]]*]\\(\\.attachments/${Regex.escape(name)}\\)"), "")
@@ -949,7 +949,7 @@ class NoteEditorActivity : NotesBaseActivity() {
             saver.execute { NoteFiles.remove(store, target, name) }
             save()
             showFiles()
-        }
+        }, getString(org.fossify.commons.R.string.cancel))
     }
 
     // ------------------------------------------------------------------ locked notes
@@ -985,8 +985,9 @@ class NoteEditorActivity : NotesBaseActivity() {
             isSingleLine = true
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
             imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
             setTextColor(getProperTextColor())
-            setHintTextColor((getProperTextColor() and 0x00FFFFFF) or 0xA6000000.toInt())
+            PlentyUi.readableHint(this, getProperBackgroundColor())
             minHeight = dp(52)
         }
         box.addView(field, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
@@ -1047,11 +1048,13 @@ class NoteEditorActivity : NotesBaseActivity() {
             contentDescription = this.hint
             isSingleLine = true
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
             setTextColor(getProperTextColor())
+            PlentyUi.readableHint(this)
             minHeight = dp(52)
         }
-        val pass = field(R.string.nl_password)
-        val again = field(R.string.nl_password_again)
+        val pass = field(R.string.nl_password).apply { imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_NEXT }
+        val again = field(R.string.nl_password_again).apply { imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE }
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(24), dp(4), dp(24), 0)
@@ -1059,10 +1062,10 @@ class NoteEditorActivity : NotesBaseActivity() {
             addView(pass)
             addView(again)
         }
-        val dialog = androidx.appcompat.app.AlertDialog.Builder(this).setTitle(title).setView(box)
+        val dialog = PlentyAlertBuilder(this).setTitle(title).setView(android.widget.ScrollView(this).apply { addView(box) })
             .setPositiveButton(R.string.nl_lock_button, null)
             .setNegativeButton(org.fossify.commons.R.string.cancel) { _, _ -> pass.text?.clear(); again.text?.clear() }
-            .showPlenty(this)
+            .show()
         dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
             val p = pass.text.toString()
             when {
@@ -1177,7 +1180,8 @@ class NoteEditorActivity : NotesBaseActivity() {
                 contentDescription = hint
                 isSingleLine = true
                 setTextColor(on)
-                setHintTextColor((on and 0x00FFFFFF) or 0xA6000000.toInt())
+                PlentyUi.readableHint(this)
+                inputType = android.text.InputType.TYPE_CLASS_TEXT
                 imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
                 addTextChangedListener(object : TextWatcher {
                     override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -1278,7 +1282,6 @@ class NoteEditorActivity : NotesBaseActivity() {
             val files = NoteFiles.linked(text)
             val size = p?.let { store.size(it) } ?: text.toByteArray().size.toLong()
             val (ticked, boxes) = NoteStore.boxes(text)
-            val fmt = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT)
             val rows = listOfNotNull(
                 getString(R.string.nd_words) to "%,d".format(words),
                 getString(R.string.nd_characters) to "%,d".format(chars),
@@ -1288,8 +1291,8 @@ class NoteEditorActivity : NotesBaseActivity() {
                 if (boxes > 0) getString(R.string.nd_boxes) to getString(R.string.nt_boxes, ticked, boxes) else null,
                 if (files.isNotEmpty()) getString(R.string.nd_files) to files.size.toString() else null,
                 getString(R.string.nd_size) to android.text.format.Formatter.formatShortFileSize(this, size),
-                if (note != null) getString(R.string.nd_made) to fmt.format(java.util.Date(note.created)) else null,
-                if (note != null) getString(R.string.nd_changed) to fmt.format(java.util.Date(note.modified)) else null,
+                if (note != null) getString(R.string.nd_made) to NotesFormat.dateTime(this, note.created) else null,
+                if (note != null) getString(R.string.nd_changed) to NotesFormat.dateTime(this, note.modified) else null,
                 if (!isTemplate) getString(R.string.nd_folder) to folder.ifEmpty { getString(R.string.notes_no_folder) } else null,
                 if (p != null && !isTemplate) getString(R.string.nd_kept) to kept(p) else null,
                 if (key != null || waitingForPassword) getString(R.string.nd_lock) to getString(R.string.nd_locked) else null,
@@ -1313,10 +1316,10 @@ class NoteEditorActivity : NotesBaseActivity() {
                         isFocusable = true
                     })
                 }
-                androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.ne_details)
+                PlentyAlertBuilder(this).setTitle(R.string.ne_details)
                     .setView(android.widget.ScrollView(this).apply { addView(list) })
                     .setPositiveButton(org.fossify.commons.R.string.ok, null)
-                    .showPlenty(this)
+                    .show()
             }
         }
     }
@@ -1352,20 +1355,12 @@ class NoteEditorActivity : NotesBaseActivity() {
                     PlentyDialogs.show(this, getString(R.string.nh_title), listOfNotNull(getString(R.string.nh_none), problem?.let { getString(R.string.nh_server_problem, it) }).joinToString("\n\n"), getString(org.fossify.commons.R.string.ok), {})
                     return@runOnUiThread
                 }
-                val fmt = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT)
-                val names = all.map { v ->
-                    val who = when {
-                        !v.fromServer -> getString(R.string.nh_this_phone)
-                        v.by == null -> getString(R.string.nh_this_phone)
-                        v.by == "web" -> getString(R.string.nh_web)
-                        else -> getString(R.string.nh_other)
-                    }
-                    fmt.format(java.util.Date(v.at)) + "  ·  " + who
-                }.toTypedArray()
-                androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.nh_title)
-                    .setItems(names) { _, i -> showVersion(all[i], names[i]) }
-                    .setNegativeButton(org.fossify.commons.R.string.cancel, null)
-                    .showPlenty(this)
+                // when, and who made it ("Sarah, on Pixel 8" from Plenty Connect 0.20.0)
+                PlentyDialogs.list(this, getString(R.string.nh_title), null, all.map { v ->
+                    val at = NotesFormat.dateTime(this, v.at)
+                    val who = NoteHistory.who(this, v)
+                    PlentyListItem(at, who) { showVersion(v, "$at  ·  $who") }
+                })
             }
         }
     }
@@ -1385,7 +1380,7 @@ class NoteEditorActivity : NotesBaseActivity() {
             setTextIsSelectable(true)
         }
         markwon.setMarkdown(view, text.replace(Regex("\\]\\(\\.attachments/([^)\\s]+)\\)")) { m -> "](${SCHEME}${Uri.encode(m.groupValues[1])})" })
-        val b = androidx.appcompat.app.AlertDialog.Builder(this).setTitle(label)
+        val b = PlentyAlertBuilder(this).setTitle(label)
             .setView(android.widget.ScrollView(this).apply { addView(view) })
             .setNegativeButton(org.fossify.commons.R.string.cancel, null)
         if (!readOnly) b.setPositiveButton(R.string.nh_put_back) { _, _ ->
@@ -1393,7 +1388,7 @@ class NoteEditorActivity : NotesBaseActivity() {
             save()
             toast(R.string.nh_put_back_done)
         }
-        b.showPlenty(this)
+        b.show()
     }
 
     // ------------------------------------------------------------------ export and print
@@ -1542,21 +1537,24 @@ class NoteEditorActivity : NotesBaseActivity() {
         ensureBackgroundThread {
             val folders = listOf("") + store.folders().filter { NotesSync.canAddTo(this, it) }
             runOnUiThread {
-                val items = ArrayList(folders.mapIndexed { i, f -> RadioItem(i, f.ifEmpty { getString(R.string.notes_no_folder) }) })
-                RadioGroupDialog(this, items, folders.indexOf(folder), R.string.notes_move) { picked ->
-                    val newFolder = folders[picked as Int]
-                    if (newFolder == folder) return@RadioGroupDialog
-                    folder = newFolder
-                    showFolder()
-                    saver.execute {
-                        val current = path ?: return@execute
-                        val target = store.move(current, (if (newFolder.isEmpty()) "" else "$newFolder/") + current.substringAfterLast('/'))
-                        path = target
-                        savedRaw = store.read(target)
-                        runOnUiThread { if (!isDestroyed) showFiles() }
-                    }
-                }
+                PlentyDialogs.choose(this, getString(R.string.notes_move), null, folders.map { f ->
+                    PlentyChoice(f.ifEmpty { getString(R.string.notes_no_folder) }) { moveTo(f) }
+                }, picked = folders.indexOf(folder))
             }
+        }
+    }
+
+    private fun moveTo(newFolder: String) {
+        if (newFolder == folder) return
+        folder = newFolder
+        showFolder()
+        saver.execute {
+            val current = path ?: return@execute
+            val target = store.move(current, (if (newFolder.isEmpty()) "" else "$newFolder/") + current.substringAfterLast('/'))
+            path = target
+            savedRaw = store.read(target)
+            NotesSync.soon(this)
+            runOnUiThread { if (!isDestroyed) showFiles() }
         }
     }
 
@@ -1589,7 +1587,7 @@ class NoteEditorActivity : NotesBaseActivity() {
             return
         }
         val words = if (isTemplate) getString(R.string.tpl_delete_confirm, currentTitle()) else getString(R.string.notes_delete_confirm, currentTitle())
-        ConfirmationDialog(this, words, 0, R.string.notes_delete, org.fossify.commons.R.string.cancel) {
+        PlentyDialogs.show(this, getString(if (isTemplate) R.string.tpl_delete else R.string.notes_delete), words, getString(R.string.notes_delete), {
             handler.removeCallbacks(autosave)
             gone = true
             val template = isTemplate
@@ -1602,12 +1600,12 @@ class NoteEditorActivity : NotesBaseActivity() {
                         NoteFiles.linked(store.read(current)).forEach { NoteFiles.remove(store, current, it) }
                         store.delete(current)
                     } else store.trash(current)
-                    org.plentysoftware.connect.ConnectSync.soon(this)
+                    NotesSync.soon(this)
                     NotesWidgets.refresh(this)
                 }
                 runOnUiThread { finish() }
             }
-        }
+        }, getString(org.fossify.commons.R.string.cancel))
     }
 
     companion object {

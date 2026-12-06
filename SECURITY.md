@@ -15,6 +15,12 @@ can check it against the code.
   hardware keystore (it can't be copied out), and the content is encrypted (P-256 key agreement, HKDF-SHA256,
   AES-256-GCM) to the server's key, which the phone checks against the fingerprint in the QR code. To another
   phone: encrypted with a one-time key that's only in the QR code, and only to a phone on the same Wi-Fi.
+- **Sync with your other phone** (Other ways to sync): the two phones pair once by QR code and both confirm a
+  six-digit code; every round after that is mutually authenticated and encrypted with fresh keys (ECDH P-256,
+  HKDF, AES-256-GCM), only on your own Wi-Fi, and only while a round runs. Each photo or file is checked against
+  its SHA-256 before it's kept. Notes shared with you, Household and notes kept on this phone only never go; a
+  locked note goes sealed, its photos and files too. Sync through a folder locks its files with a password
+  (PBKDF2-SHA256, 600,000 rounds, AES-256-GCM).
 - **No plain http on the internet.** http:// is only used for addresses on your own network (192.168..., 10...,
   .local, Tailscale); anything going out to the internet must be https.
 - **App lock**: fingerprint, PIN or pattern (Settings, Privacy and security). PINs and patterns are stored as a
@@ -25,7 +31,8 @@ can check it against the code.
   and server addresses.
 - **Locked notes**: a note (and its photos and files) can be sealed with a password of its own: AES-256-GCM with
   a key from PBKDF2-SHA256 (600,000 rounds, a salt for each note), done on the phone. The file, backups, exports
-  you didn't unlock and the Plenty Connect server only ever hold the sealed note, so the server can't read it.
+  you didn't unlock, your other phone and the Plenty Connect server only ever hold the sealed note, so the server
+  can't read it (and its web page never shows or changes a locked note).
   The key is only kept in memory while the note is open: it's forgotten 5 minutes after you leave the note, when
   the screen goes off, and with **Close open locked notes**. A note from someone else can't make the phone work
   without end (the rounds it asks for are capped). The note's title (its file name) isn't locked.
@@ -36,8 +43,14 @@ can check it against the code.
 - **Files from the server are checked**: a note's photo or file downloaded from Plenty Connect must match the
   sha256 the note names, or it's thrown away. Names from someone else's note are cleaned (no folders, nothing
   hidden), and a .zip brought in can't write outside the notes folder or fill the phone.
+- **Backups are locked** with your backup password when you set one: the copy in your backup folder and the one on
+  Plenty Connect alike.
 - **Opening a note's file in another app** gives that app a read-only copy for that one file, and the copies are
-  deleted when you leave the note (and when the app starts).
+  deleted when you leave the note (and when the app starts). Only those copies (and a photo the camera is taking)
+  can ever be handed to another app: never the notes folder.
+- **Other apps can only ask for the main screen**: Android's "App settings" button opens Settings at its first
+  page, a .md file from a file app is only read (never a file: address, never one of Plenty Notes' own files),
+  and a widget's link only ever opens one of your notes by its place in the notes folder.
 - **Widgets** show only titles when App lock is on, and a locked note only ever shows its title.
 
 ## What it can't protect against

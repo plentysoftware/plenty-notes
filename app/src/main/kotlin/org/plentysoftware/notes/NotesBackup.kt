@@ -7,7 +7,6 @@ import android.provider.DocumentsContract
 import androidx.documentfile.provider.DocumentFile
 import org.plentysoftware.connect.Connect
 import org.fossify.commons.helpers.ensureBackgroundThread
-import java.io.ByteArrayOutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -49,9 +48,6 @@ object NotesBackup {
     /** What a backup holds: notes, their photos and files, and templates. */
     val PARTS = setOf(NotesData.Part.NOTES, NotesData.Part.FILES, NotesData.Part.TEMPLATES)
 
-    /** Every note (with its folders, photos and files) and the templates, in one .zip. */
-    fun zip(context: Context): ByteArray = NotesData.zip(context, PARTS)
-
     /** The biggest backup sent to Plenty Connect (bigger ones go to the folder only). */
     private const val SERVER_MAX = 48L * 1024 * 1024
 
@@ -68,10 +64,13 @@ object NotesBackup {
                 val name = "plenty-notes-" + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(Date()) + ".zip"
                 var saved = false
                 val small = tmp.length() <= SERVER_MAX
-                folder(app)?.let { tree ->
+                val folder = folder(app)
+                val server = toServer(app) && Connect.client(app).isJoined && small
+                // locked with the backup password, if one is set (Backups, Password for backups): in the folder and on
+                // the server alike
+                val (locked, lockedName) = if (folder != null || server) org.plentysoftware.share.PlentyBackupLock.apply(app, tmp.readBytes(), name) else (ByteArray(0) to name)
+                folder?.let { tree ->
                     val dir = DocumentFile.fromTreeUri(app, tree) ?: throw IllegalStateException(app.getString(R.string.nb_folder_gone))
-                    // locked with the backup password, if one is set (Backups, Password for backups)
-                    val (locked, lockedName) = org.plentysoftware.share.PlentyBackupLock.apply(app, tmp.readBytes(), name)
                     val file = dir.createFile(if (lockedName != name) "application/octet-stream" else "application/zip", lockedName) ?: throw IllegalStateException(app.getString(R.string.nb_folder_gone))
                     app.contentResolver.openOutputStream(file.uri)!!.use { it.write(locked) }
                     dir.listFiles().filter { it.name?.startsWith("plenty-notes-") == true }.sortedByDescending { it.name }.drop(KEEP).forEach {
@@ -82,11 +81,11 @@ object NotesBackup {
                     }
                     saved = true
                 }
-                if (toServer(app) && Connect.client(app).isJoined) {
-                    if (small) {
-                        Connect.client(app).upload("/api/v1/backups?app=notes&name=" + Uri.encode(name), tmp.readBytes(), "application/zip")
-                        saved = true
-                    } else if (!saved) throw IllegalStateException(app.getString(R.string.nb_too_big_for_server))
+                if (server) {
+                    Connect.client(app).upload("/api/v1/backups?app=notes&name=" + Uri.encode(lockedName), locked, if (lockedName != name) "application/octet-stream" else "application/zip")
+                    saved = true
+                } else if (toServer(app) && Connect.client(app).isJoined && !small && !saved) {
+                    throw IllegalStateException(app.getString(R.string.nb_too_big_for_server))
                 }
                 if (!saved) app.getString(R.string.nb_nowhere) else null
             } catch (e: Exception) {

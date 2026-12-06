@@ -23,23 +23,31 @@ object NoteHistory {
     private const val KEEP = 50
     private const val DAYS = 30L
 
-    /** One old version: when it was saved, its text, and who changed it (null: this phone). */
-    class Version(val at: Long, val text: String, val by: String?, val fromServer: Boolean)
+    /**
+     * One old version: when it was saved, its text, and who changed it (null: this phone). From Plenty Connect 0.20.0
+     * the server also says who that was and on which phone ([byName], [deviceName]: "Sarah", "Pixel 8"); older servers
+     * leave them out.
+     */
+    class Version(
+        val at: Long, val text: String, val by: String?, val fromServer: Boolean,
+        val byName: String? = null, val deviceName: String? = null,
+    )
 
     private fun dir(context: Context, path: String) = File(File(context.filesDir, DIR), NotesSync.idOf(path))
 
     /**
      * Before a note is saved with new text: what it said until now is kept, if the last copy is more than 10 minutes
-     * old (so a long writing session keeps a few, not hundreds). Call from a background thread.
+     * old (so a long writing session keeps a few, not hundreds). [always]: kept whatever the time (a change from your
+     * other phone replacing what this one had). Call from a background thread.
      */
-    fun keep(context: Context, path: String, before: String, now: Long = System.currentTimeMillis()) {
+    fun keep(context: Context, path: String, before: String, now: Long = System.currentTimeMillis(), always: Boolean = false) {
         if (before.isBlank()) return
         try {
             val d = dir(context, path)
             val old = d.listFiles()?.filter { it.name.endsWith(".md") }?.sortedByDescending { it.name } ?: emptyList()
             val last = old.firstOrNull()
             val lastAt = last?.name?.removeSuffix(".md")?.toLongOrNull() ?: 0L
-            if (now - lastAt < EVERY) return
+            if (!always && now - lastAt < EVERY) return
             if (last != null && last.readText() == before) return
             d.mkdirs()
             File(d, "$now.md").writeText(before)
@@ -71,7 +79,13 @@ object NoteHistory {
         val client = Connect.client(context)
         if (!client.isJoined) return emptyList()
         val id = NotesSync.serverId(context, path) ?: return emptyList()
-        val answer = client.call("GET", "/api/v1/history/${NotesSync.NOTES}/$id").jsonObject
+        val answer = try {
+            client.call("GET", "/api/v1/history/${NotesSync.NOTES}/$id").jsonObject
+        } catch (e: org.plentysoftware.connect.ConnectClient.ConnectException) {
+            // not on the server (yet): nothing kept there
+            if (e.status == 404) return emptyList()
+            throw e
+        }
         val me = client.deviceId
         return answer["versions"]?.jsonArray?.mapNotNull { e ->
             val v = e as? JsonObject ?: return@mapNotNull null
@@ -79,8 +93,24 @@ object NoteHistory {
             val text = data["text"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
             val saved = v["saved"]?.jsonPrimitive?.longOrNull ?: return@mapNotNull null
             val by = v["by"]?.jsonPrimitive?.contentOrNull
-            Version(if (saved < 100_000_000_000L) saved * 1000 else saved, text, if (by == me) null else by, true)
+            val byName = (v["byName"] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull?.trim()?.take(60)?.ifEmpty { null }
+            val deviceName = (v["deviceName"] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull?.trim()?.take(60)?.ifEmpty { null }
+            Version(if (saved < 100_000_000_000L) saved * 1000 else saved, text, if (by == me) null else by, true, byName, deviceName)
         }.orEmpty()
+    }
+
+    /**
+     * Who made a version, in words: "this phone", "Sarah, on Pixel 8", "you, on Work phone", "the Plenty Connect page",
+     * or (a server older than 0.20.0) "another phone".
+     */
+    fun who(context: Context, v: Version): String = when {
+        !v.fromServer || v.by == null -> context.getString(R.string.nh_this_phone)
+        v.by == "web" -> context.getString(R.string.nh_web)
+        // you, on your other phone
+        v.byName != null && v.deviceName != null && v.byName == Connect.client(context).personName -> context.getString(R.string.nh_you_on, v.deviceName)
+        v.byName != null && v.deviceName != null -> context.getString(R.string.nh_by_on, v.byName, v.deviceName)
+        v.byName != null -> v.byName
+        else -> context.getString(R.string.nh_other)
     }
 
     /** Both together, newest first, the same text only once. */
@@ -106,5 +136,18 @@ object NoteHistory {
 
     fun clear(context: Context) {
         File(context.filesDir, DIR).deleteRecursively()
+    }
+}
+
+/** Dates and times the way Settings > Format says (each starts from the region, and can be changed there). */
+object NotesFormat {
+    fun dateTime(context: Context, ms: Long): String {
+        val region = org.plentysoftware.theme.PlentyRegion
+        val pattern = region.dateFormat(context) + ", " + if (region.use24Hour(context)) "HH:mm" else "h:mm a"
+        return try {
+            java.text.SimpleDateFormat(pattern, java.util.Locale.getDefault()).format(java.util.Date(ms))
+        } catch (_: Exception) {
+            java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT).format(java.util.Date(ms))
+        }
     }
 }

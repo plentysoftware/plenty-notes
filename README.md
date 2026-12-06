@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/plentysoftware/plenty-notes/releases"><img alt="Testing version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-notes?include_prereleases&label=testing&color=ffcd00"></a>
+  <a href="https://github.com/plentysoftware/plenty-notes/releases"><img alt="Beta version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-notes?include_prereleases&label=beta&color=ffcd00"></a>
   <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-0B6E4F">
   <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A">
   <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">
@@ -43,7 +43,7 @@
 
 Every note in Plenty Notes is a plain Markdown (.md) file in a folder you choose, so any app or computer can open it, today and in twenty years.
 
-> **Testing.** Plenty Notes is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
+> **Beta.** Plenty Notes is in beta (versions 0.x; the badge above shows the newest). It works, but expect the odd rough edge, and back up anything important. Releases marked "(beta)" may not have been tried on a phone yet.
 
 ## What it does
 
@@ -62,11 +62,12 @@ Every note in Plenty Notes is a plain Markdown (.md) file in a folder you choose
 - **Widgets**: New note, one note you pick, and your pinned notes. A **New note** tile for Quick Settings, and shortcuts on the app's icon.
 - **Recycle bin**: Deleted notes (with their photos) wait 30 days, and go back to the folder they were in.
 - **Shared notes**: Share a folder or a single note with the household or just some people (each can change it or only read it) through Plenty Connect, or keep it on this phone only.
-- **Plenty Connect**: sync and back up with your household's own server, over an encrypted link, photos and files included. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
-- **Your data**: backups (notes, photos and templates), Export notes with tick boxes for exactly what goes in, Bring in notes, Move your data and the settings file, all in one place.
+- **Plenty Connect**: sync and back up with your household's own server, over an encrypted link, photos and files included (up to 50 MB each). Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something. Old versions say who changed the note and on which phone.
+- **Sync with your other phone**, no server needed: pair two phones once with a QR code, and your notes, folders and templates (photos and files too) stay the same on both, encrypted, over your Wi-Fi. Or sync through a folder, locked with a password. Locked notes stay locked all the way.
+- **Your data**: Choose what to export (notes, photos and files, templates, the recycle bin, settings), Choose what to import, Move to a new phone, and Bring in notes from .md and .txt files. **Backups** (notes, photos and templates, to a folder and your server, locked with your backup password if you set one) have their own row.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern), Hide from screenshots, and locked notes.
-- **For tinkerers**: save your settings as a readable JSON file, bring them into another phone, and see exactly what the app stores.
+- **For tinkerers**: see exactly what the app stores (**Settings › Your data › What's stored**), and save your settings as a readable file.
 
 ## Install
 
@@ -100,7 +101,7 @@ Every note is a plain Markdown (.md) file in a folder you choose (in **Settings*
 <details>
 <summary><b>Can I sync notes with Nextcloud, Syncthing or my computer?</b></summary>
 
-Yes: pick a folder that Nextcloud, Syncthing, Dropbox or OneDrive keeps in step, and Plenty Notes uses it directly. Or join Plenty Connect to keep notes in step between your phones and share them with the household.
+Yes: pick a folder that Nextcloud, Syncthing, Dropbox or OneDrive keeps in step (**Settings › Notes folder**), and Plenty Notes uses it directly. To keep two of your own phones the same without a server, use **Settings › Plenty Connect › Other ways to sync › Sync with your other phone** (scan a code once; it syncs over your Wi-Fi, encrypted). Or join Plenty Connect to keep notes on your household's server and share them.
 
 </details>
 
@@ -135,7 +136,7 @@ Yes: open the note, then its menu, **Old versions**. Your phone keeps a copy as 
 <details>
 <summary><b>Are my notes backed up?</b></summary>
 
-Turn on daily backups (**Settings › Your data**): every note, its photos and files, and your templates in one .zip in a folder you pick (the newest 10 kept), and with Plenty Connect on your server too (the last 10 from each phone).
+Turn on daily backups (**Settings › Backups**): every note, its photos and files, and your templates in one .zip in a folder you pick (the newest 10 kept), and with Plenty Connect on your server too (the last 10 from each phone).
 
 </details>
 
@@ -149,7 +150,7 @@ Yes: open the note, then its menu, **Lock with a password**. The note (and its p
 <details>
 <summary><b>How do I add a photo or a file to a note?</b></summary>
 
-Tap 📎 at the start of the formatting row: take a photo, choose photos, or choose any file. It goes in where the cursor is, and shows in the formatted view. The note's photos and files are along the top of the note: tap one to open it, hold it to send it, save a copy or take it out. They're kept next to the note in a `.attachments` folder, so other Markdown apps show them too. Files over 8 MB stay on your phone and aren't sent to Plenty Connect.
+Tap 📎 at the start of the formatting row: take a photo, choose photos, or choose any file. It goes in where the cursor is, and shows in the formatted view. The note's photos and files are along the top of the note: tap one to open it, hold it to send it, save a copy or take it out. They're kept next to the note in a `.attachments` folder, so other Markdown apps show them too. Files up to 50 MB go to Plenty Connect and your other phone with the note (big ones in pieces; a server older than 0.12 takes 8 MB at most).
 
 </details>
 
@@ -216,9 +217,9 @@ If you installed from the [Plenty F-Droid repo](https://apps.plentysoftware.org/
 </details>
 
 <details>
-<summary><b>Why is it called "testing"?</b></summary>
+<summary><b>Why is it called "beta"?</b></summary>
 
-Versions starting with 0 (like 0.9.0) are testing releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
+Versions starting with 0 (like 0.20.0) are beta releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
 
 </details>
 
@@ -248,7 +249,7 @@ On your phone. It only leaves when you send it: to your own Plenty Connect serve
 <details>
 <summary><b>How do I back up?</b></summary>
 
-Open **Settings › Backups and moving**. **Export everything** saves one file with all your data, settings and look, locked with a password if you like: keep it somewhere safe, like a USB stick or a cloud folder. Some apps (Notes, To Do and others) also make automatic backups to a folder you pick. With Plenty Connect, your things are on your server too, and the server backs itself up every night.
+Open **Settings › Your data › Choose what to export**: one file with your data, settings and look (tick what goes in), locked with a password if you like: keep it somewhere safe, like a USB stick or a cloud folder. Some apps (Notes, To Do and others) also make automatic backups to a folder you pick (**Settings › Backups**). With Plenty Connect, your things are on your server too, and the server backs itself up every night.
 
 </details>
 
@@ -257,7 +258,7 @@ Open **Settings › Backups and moving**. **Export everything** saves one file w
 
 **With Plenty Connect:** install the apps on the new phone and join (scan the QR code in the Plenty Connect app and tap **Join all my apps**, or answer **Use Plenty Connect?** when an app starts for the first time). Everything of yours comes straight down.
 
-**Without a server:** on the old phone, open **Settings › Backups and moving › Move your data › Send to a phone nearby**. On the new phone, open the same app, then **Move your data › Scan another phone's code**. Both phones need the same Wi-Fi (or one phone's hotspot). It's encrypted and goes straight from phone to phone. Or save a file on the old phone and bring it in on the new one.
+**Without a server:** on the old phone, open **Settings › Your data › Move to a new phone**, and follow the steps on both phones. Both phones need the same Wi-Fi (or one phone's hotspot). It's encrypted and goes straight from phone to phone. Or save a file on the old phone and bring it in on the new one.
 
 </details>
 
@@ -338,14 +339,14 @@ Open **Settings › Privacy and security › App lock** and choose fingerprint o
 <details>
 <summary><b>Every app's settings are in the same order</b></summary>
 
-On purpose: **Search settings**, then the app's own settings, **Make it yours** (colours, dark mode, text size), **Notifications**, **Plenty Connect**, **Backups and moving**, **Privacy and security**, and **Help and About**.
+On purpose: **Plenty Connect** (and Other ways to sync), **Your data**, **Backups** and **Recycle bin**, then the app's own settings, **Notifications**, **Permissions**, **Make it yours** (colours, dark mode, widgets), **Accessibility**, **Language and region**, **Format**, **Privacy and security**, and **Help**, **Send feedback** and **About**. Search settings is at the top of every page.
 
 </details>
 
 <details>
 <summary><b>Can I copy my look and settings to another app or phone?</b></summary>
 
-Yes: **Settings › Backups and moving › Save my settings to a file**, then bring the file in on the other phone. It holds settings only (colours, layout, accessibility), never your data or anything secret. **Reset settings** puts every setting back without touching your data or app lock.
+Yes: **Settings › Your data › Choose what to export**, tick only **Settings**, then bring the file in on the other phone (**Choose what to import**). It holds settings only (colours, layout, accessibility), never your data or anything secret. **Reset settings** puts every setting back without touching your data or app lock.
 
 </details>
 
@@ -361,14 +362,14 @@ Some phones close apps in the background to save battery. In the app's settings,
 <details>
 <summary><b>The app closed unexpectedly</b></summary>
 
-Sorry about that. The next time you open it, it says so and offers **Copy details**. Those details stay on your phone: nothing is sent anywhere. Paste them into a GitHub issue (or **Settings › Help and About › Send feedback**) and we'll fix it.
+Sorry about that. The next time you open it, it says so and offers **Copy details**. Those details stay on your phone: nothing is sent anywhere. Paste them into an email or a GitHub issue (**Settings › Send feedback**) and we'll fix it.
 
 </details>
 
 <details>
 <summary><b>How do I report a problem or suggest something?</b></summary>
 
-Open an issue on the app's GitHub page (**Issues › New issue**): say what you did, what you expected and what happened, with your app and Android versions. Or email [support@plentysoftware.org](mailto:support@plentysoftware.org). Security problems: please follow the app's **SECURITY.md** instead of a public issue.
+**Settings › Send feedback**: email Plenty Software (no account needed; tick the box to add the app and Android versions and the phone's model), or report it on GitHub (needs a GitHub account; everyone can see it). Or email [support@plentysoftware.org](mailto:support@plentysoftware.org) yourself. Security problems: please follow the app's **SECURITY.md** instead of a public issue.
 
 </details>
 
@@ -402,7 +403,7 @@ And the libraries in every Plenty app (Android Jetpack, Material Components, Gli
 
 ## Privacy
 
-No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own Plenty Connect server if you join one. A locked note can't be read by anyone without its password, the server included, and photos added to notes lose where they were taken.
+No ads, no account, no analytics, no tracking. Your data stays on your phone, on your own Plenty Connect server if you join one, and on your other phone if you pair one (straight over your Wi-Fi, encrypted; nothing goes through the internet). Plenty Notes never fetches pictures from the internet that a note links to. A locked note can't be read by anyone without its password, the server included, and photos added to notes lose where they were taken.
 
 ## Part of Plenty Apps
 

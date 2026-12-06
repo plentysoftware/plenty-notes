@@ -36,20 +36,20 @@
                 <data android:mimeType="image/*" />
                 <data android:mimeType="application/pdf" />
             </intent-filter>
-            <!-- a .md or .txt file opened from a file app: read it, or add it to your notes -->
+            <!-- a .md or .txt file opened from a file app: read it, or add it to your notes (content: addresses only;
+                 file: ones are never read, so a file of Plenty Notes' own can't be passed back to it) -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="content" />
-                <data android:scheme="file" />
                 <data android:mimeType="text/markdown" />
                 <data android:mimeType="text/x-markdown" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
 
-        <!-- New note, from a widget, a shortcut or Quick Settings -->
+        <!-- Picks the note for the "A note" widget (the home screen opens it, so it's exported; it only ever
+             changes that widget) -->
         <activity
             android:name=".NoteWidgetConfigureActivity"
             android:exported="true"
@@ -123,14 +123,22 @@
 
         <activity
             android:name=".NotesSettingsActivity"
+            android:exported="false"
+            android:label="@string/notes_settings"
+            android:parentActivityName=".NotesActivity" />
+
+        <!-- Android's "App settings" button (in the app's info page) opens Settings through this, at the main page:
+             only the app itself can open a page inside Settings -->
+        <activity-alias
+            android:name=".SettingsEntry"
             android:exported="true"
             android:label="@string/notes_settings"
-            android:parentActivityName=".NotesActivity">
+            android:targetActivity=".NotesSettingsActivity">
             <intent-filter>
                 <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <provider
             android:name="androidx.core.content.FileProvider"

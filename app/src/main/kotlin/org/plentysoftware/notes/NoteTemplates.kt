@@ -58,7 +58,7 @@ object NoteTemplates {
         if (!text.contains("{{")) return text
         val region = org.plentysoftware.theme.PlentyRegion
         val date = try {
-            java.text.SimpleDateFormat(region.dateChoice(context).ifEmpty { region.deviceDateFormat(context) }, java.util.Locale.getDefault()).format(now)
+            java.text.SimpleDateFormat(region.dateFormat(context), java.util.Locale.getDefault()).format(now)
         } catch (_: Exception) {
             DateFormat.getDateInstance(DateFormat.MEDIUM).format(now)
         }

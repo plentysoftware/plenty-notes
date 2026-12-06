@@ -11,6 +11,7 @@ import org.plentysoftware.share.Sharing
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
@@ -117,6 +118,15 @@ object NotesSync {
             Connect.setLastProblem(app, problem)
             done?.invoke(problem)
         }
+    }
+
+    /**
+     * Something changed here: Plenty Connect soon, and your other phone (Other ways to sync) if one is paired.
+     * Cheap when neither is set up.
+     */
+    fun soon(context: Context) {
+        org.plentysoftware.connect.ConnectSync.soon(context)
+        org.plentysoftware.sync.PlentySync.soon(context)
     }
 
     // the server's ids can't hold every character a file name can, so name each note (and folder) by its path's hash
@@ -245,6 +255,8 @@ object NotesSync {
         // folders first, so the notes in them find them
         for (f in NoteShares.sharedFolders(context)) {
             if (f !in folders || isTheirs(shared, f) || NoteShares.isLocal(context, f)) continue
+            // your other phone sends this one (the two phones keep it in step): not sent twice
+            if (!NotesHome.sendsHere(context, NotesHome.folderKey(f))) continue
             val id = folderIdOf(f)
             records[id] = buildJsonObject {
                 put("kind", "folder")
@@ -256,6 +268,7 @@ object NotesSync {
         }
         for (note in store.all()) {
             if (isTheirs(shared, note.path) || NoteShares.isLocal(context, note.path)) continue
+            if (!NotesHome.sendsHere(context, NotesHome.keyFor(context, note.path))) continue
             val id = idOf(note.path)
             val inFolder = NoteShares.sharedFolderOf(context, note.path)?.takeIf { folderIdOf(it) in records }
             val text = store.read(note.path)
@@ -268,13 +281,14 @@ object NotesSync {
                 put("pinned", note.path in pinned)
                 put("modified", note.modified)
                 if (note.locked) put("locked", true)
-                if (files.isNotEmpty()) put("files", files)
+                putFiles(context, this, id, files)
                 if (inFolder != null) put("folder", prefix + folderIdOf(inFolder))
             }
             shares[id] = if (inFolder != null) NoteShares.shareOf(context, NoteShares.folderKey(inFolder)) else NoteShares.shareOf(context, note.path)
         }
         // templates: yours only, so a new phone gets them back
         for (t in NoteTemplates.list(store)) {
+            if (!NotesHome.sendsHere(context, NotesHome.templateKey(t.path))) continue
             val id = templateIdOf(t.path)
             val text = store.read(t.path)
             val files = filesFor(context, store, t.path, text)
@@ -283,7 +297,7 @@ object NotesSync {
                 put("name", t.name)
                 put("path", t.path)
                 put("text", text)
-                if (files.isNotEmpty()) put("files", files)
+                putFiles(context, this, id, files)
             }
             shares[id] = Sharing.PRIVATE
             notNotes.add(id)
@@ -296,14 +310,35 @@ object NotesSync {
     internal fun templateIdOf(path: String) = "t" + idOf(path).take(31)
 
     /**
+     * A record's "files": the list, or (once it has had some) null when the last one was taken out. The server
+     * (0.20.0) keeps the files it has when a record leaves "files" out, so an older phone can't wipe them: null is
+     * how a phone says "none now". Records that never had files leave it out, as before.
+     */
+    private fun putFiles(context: Context, b: kotlinx.serialization.json.JsonObjectBuilder, id: String, files: JsonArray) {
+        val prefs = filePrefs(context)
+        val had = prefs.getStringSet(HAD_FILES, emptySet())!!
+        if (files.isNotEmpty()) {
+            b.put("files", files)
+            if (id !in had) prefs.edit().putStringSet(HAD_FILES, had + id).apply()
+        } else if (id in had) {
+            b.put("files", JsonNull)
+        }
+    }
+
+    private const val HAD_FILES = "had_files"
+
+    /**
      * The server's name for a note's record, for its old versions: someone else's (shared with you) or your own
      * (once it's been sent). Null when the server hasn't got it.
      */
     fun serverId(context: Context, path: String): String? {
         cached(context).values.firstOrNull { it.kind == "note" && it.path == path }?.let { return it.id }
         if (isTheirs(context, path)) return null
-        val prefix = Connect.client(context).prefix ?: return null
-        val id = prefix + idOf(path)
+        val mine = Connect.client(context).prefix ?: return null
+        // sent by your other phone (the two keep it in step): its record
+        val home = NotesHome.prefixOn(context, NotesHome.keyFor(context, path))
+        if (home != null && home != mine) return home + idOf(path)
+        val id = mine + idOf(path)
         return id.takeIf { it in ConnectPush.sentIds(context, NOTES) }
     }
 
@@ -313,8 +348,8 @@ object NotesSync {
 
     /**
      * A note's photos and files, sent to the server once each (it keeps them by their sha256), as the note's "files":
-     * [{ name, hash, size, type }]. Files over 8 MB stay on this phone. One that can't be sent now is tried again
-     * next time.
+     * [{ name, hash, size, type }]. Big ones go in pieces (a server older than 0.12 takes 8 MB at most: bigger ones
+     * stay on this phone). One that can't be sent now is tried again next time.
      */
     private fun filesFor(context: Context, store: NoteStore, notePath: String, text: String): JsonArray {
         val names = NoteFiles.linked(text)
@@ -325,24 +360,31 @@ object NotesSync {
         for (name in names) {
             val p = NoteFiles.pathOf(notePath, name)
             val size = store.size(p)
-            if (size <= 0 || size > NoteFiles.MAX_SYNC) continue
-            // a file read once is known by its size and time: not read again every sync
-            val seen = "$size:${store.modified(p)}"
-            var sha = prefs.getString("m_$p", null)?.takeIf { it.startsWith("$seen:") }?.substringAfterLast(':')
-            var bytes: ByteArray? = null
-            if (sha == null) {
-                bytes = store.readBytes(p) ?: continue
-                sha = ConnectProtocol.b64u(ConnectProtocol.sha256(bytes))
-                prefs.edit().putString("m_$p", "$seen:$sha").apply()
-            }
+            if (size <= 0 || size > NoteFiles.MAX_FILE) continue
+            val sha = hashOf(context, store, p) ?: continue
             val key = "sent_$sha"
             if (!prefs.getBoolean(key, false)) {
+                if (size > NoteFiles.SMALL && System.currentTimeMillis() - prefs.getLong(OLD_SERVER, 0) < DAY) continue
                 try {
-                    val up = bytes ?: store.readBytes(p) ?: continue
-                    val answer = client.upload("/api/v1/files", up, NoteFiles.mime(name)).jsonObject
-                    val got = answer["hash"]?.jsonPrimitive?.contentOrNull
+                    val got = if (size <= NoteFiles.SMALL) {
+                        val up = store.readBytes(p) ?: continue
+                        client.upload("/api/v1/files", up, NoteFiles.mime(name)).jsonObject["hash"]?.jsonPrimitive?.contentOrNull
+                    } else {
+                        // a copy to send from (the notes folder may be a cloud folder), sent in pieces
+                        val tmp = File(context.cacheDir, "upload-${System.nanoTime()}")
+                        try {
+                            store.open(p)?.use { input -> tmp.outputStream().use { input.copyTo(it, 256 * 1024) } } ?: continue
+                            client.uploadFile(tmp, NoteFiles.mime(name))
+                        } finally {
+                            tmp.delete()
+                        }
+                    }
                     if (got != sha) continue
                     prefs.edit().putBoolean(key, true).apply()
+                } catch (e: org.plentysoftware.connect.ConnectClient.ConnectException) {
+                    // an older server: big files wait (a day before asking again)
+                    if (e.code == "old-server") prefs.edit().putLong(OLD_SERVER, System.currentTimeMillis()).apply()
+                    continue
                 } catch (_: Exception) {
                     continue
                 }
@@ -357,6 +399,23 @@ object NotesSync {
         return JsonArray(out)
     }
 
+    private const val OLD_SERVER = "old_server"
+    private const val DAY = 24 * 60 * 60 * 1000L
+
+    /** A file's hash (SHA-256, base64url), read once: known after that by its size and when it last changed. */
+    internal fun hashOf(context: Context, store: NoteStore, path: String): String? {
+        val prefs = filePrefs(context)
+        val seen = "${store.size(path)}:${store.modified(path)}"
+        prefs.getString("m_$path", null)?.takeIf { it.startsWith("$seen:") }?.substringAfterLast(':')?.let { return it }
+        val sha = try {
+            store.open(path)?.use { org.plentysoftware.sync.FileRef.hashOf(it) }
+        } catch (_: Exception) {
+            null
+        } ?: return null
+        prefs.edit().putString("m_$path", "$seen:$sha").apply()
+        return sha
+    }
+
     /** A note's files from the server, put next to it here (ones already here are left as they are). */
     private fun fetchFiles(context: Context, store: NoteStore, notePath: String, data: JsonObject) {
         val files = (data["files"] as? JsonArray) ?: return
@@ -365,15 +424,21 @@ object NotesSync {
             val f = e as? JsonObject ?: continue
             val name = f["name"]?.jsonPrimitive?.contentOrNull?.let { NoteFiles.safeName(it) } ?: continue
             val hash = f["hash"]?.jsonPrimitive?.contentOrNull?.takeIf { Regex("[A-Za-z0-9_-]{43}").matches(it) } ?: continue
+            val size = f["size"]?.jsonPrimitive?.longOrNull ?: -1
+            if (size > NoteFiles.MAX_FILE) continue
             val p = NoteFiles.pathOf(notePath, name)
             if (store.exists(p)) continue
+            val tmp = File(context.cacheDir, "download-${System.nanoTime()}")
             try {
-                val bytes = client.download("/api/v1/files/$hash")
-                // only what was promised: the server's file must be the one named
-                if (ConnectProtocol.b64u(ConnectProtocol.sha256(bytes)) != hash) continue
-                store.writeBytes(p, bytes)
+                // checked against its hash on the way: only what was promised
+                client.downloadFile(hash, tmp)
+                if (tmp.length() > NoteFiles.MAX_FILE) continue
+                tmp.inputStream().use { store.writeStream(p, it) }
                 filePrefs(context).edit().putBoolean("sent_$hash", true).apply()
             } catch (_: Exception) {
+            } finally {
+                tmp.delete()
+                File(tmp.path + ".part").delete()
             }
         }
     }
@@ -645,13 +710,14 @@ object NotesSync {
         save(context, shared)
     }
 
-    private fun noteFields(b: kotlinx.serialization.json.JsonObjectBuilder, path: String, text: String, files: JsonArray) = with(b) {
+    private fun noteFields(b: kotlinx.serialization.json.JsonObjectBuilder, path: String, text: String, files: JsonArray, hadFiles: Boolean = false) = with(b) {
         put("title", path.substringAfterLast('/').removeSuffix(".md").removeSuffix(".txt"))
         put("path", path)
         put("text", text)
         put("tags", buildJsonArray { NoteStore.tags(text).forEach { add(JsonPrimitive(it)) } })
         if (NoteLock.isLocked(text)) put("locked", true)
-        if (files.isNotEmpty()) put("files", files)
+        // the last file taken out: null says so (left out, the server keeps the files it had)
+        if (files.isNotEmpty()) put("files", files) else if (hadFiles) put("files", JsonNull)
     }
 
     /** A note to send: the server's copy (so it stays in their folder, laid out their way) with the new title, text and files. */
@@ -659,7 +725,8 @@ object NotesSync {
         val title = path.substringAfterLast('/').removeSuffix(".md").removeSuffix(".txt")
         theirs?.forEach { (k, v) -> if (k !in setOf("title", "path", "text", "tags", "files", "locked")) put(k, v) }
         val theirPath = theirs?.get("path")?.jsonPrimitive?.contentOrNull
-        noteFields(this, if (theirPath != null) theirPath.substringBeforeLast('/', "").let { if (it.isEmpty()) "$title.md" else "$it/$title.md" } else path, text, files)
+        val hadFiles = (theirs?.get("files") as? JsonArray)?.isNotEmpty() == true
+        noteFields(this, if (theirPath != null) theirPath.substringBeforeLast('/', "").let { if (it.isEmpty()) "$title.md" else "$it/$title.md" } else path, text, files, hadFiles)
         if (theirs == null) put("household", true)
     }
 
@@ -727,5 +794,7 @@ object NotesSync {
         cache = null
         ConnectPull(context, Connect.client(context), PULL).reset()
         NoteShares.forgetShares(context)
+        // your other phone sends what this one did
+        NotesHome.forgetMine(context)
     }
 }

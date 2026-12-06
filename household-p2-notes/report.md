@@ -36,13 +36,13 @@ light: main screen
 ![light: tab Notes, tab 1 of 3](shots/007-light-tab-notes-tab-1-of-3.png)  
 light: tab Notes, tab 1 of 3
 
-![light: tab Notes, tab 1 of 3: Holiday ideas. Noosa · Stradbroke. From Sam. just now](shots/008-light-tab-notes-tab-1-of-3-holiday-ideas-noosa-stradbroke-fr.png)  
-light: tab Notes, tab 1 of 3: Holiday ideas. Noosa · Stradbroke. From Sam. just now
+![light: tab Notes, tab 1 of 3: Wi-Fi and alarm codes. Wi-Fi · Testers-Home / correct-horse. Household. just now](shots/008-light-tab-notes-tab-1-of-3-wi-fi-and-alarm-codes-wi-fi-teste.png)  
+light: tab Notes, tab 1 of 3: Wi-Fi and alarm codes. Wi-Fi · Testers-Home / correct-horse. Household. just now
 
-- light: tab Notes, tab 1 of 3: opened Holiday ideas. Noosa · Stradbroke. From Sam. just now
+- light: tab Notes, tab 1 of 3: opened Wi-Fi and alarm codes. Wi-Fi · Testers-Home / correct-horse. Household. just now
 
-![light: tab Notes, tab 1 of 3: Holiday ideas. Noosa · Stradbroke. From Sam. just now > Show formatted (changed)](shots/009-light-tab-notes-tab-1-of-3-holiday-ideas-noosa-stradbroke-fr.png)  
-light: tab Notes, tab 1 of 3: Holiday ideas. Noosa · Stradbroke. From Sam. just now > Show formatted (changed)
+![light: tab Notes, tab 1 of 3: Wi-Fi and alarm codes. Wi-Fi · Testers-Home / correct-horse. Household. just now > Show formatted (changed)](shots/009-light-tab-notes-tab-1-of-3-wi-fi-and-alarm-codes-wi-fi-teste.png)  
+light: tab Notes, tab 1 of 3: Wi-Fi and alarm codes. Wi-Fi · Testers-Home / correct-horse. Household. just now > Show formatted (changed)
 
 ![light: tab Folders, tab 2 of 3](shots/010-light-tab-folders-tab-2-of-3.png)  
 light: tab Folders, tab 2 of 3
@@ -176,7 +176,7 @@ Settings > Plenty Connect > Tags, tab 3 of 3
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:O2uOVvsN4Ai-MSQTHrWNk3LGfenoRggU35bPY_I3Xyl54FMcGQ", "dev_JztAEuZw.", "removed", null], ["s1:us3p4FyFX8xFJknA25pr5zumD5_uzlSKITtrv9nRaivmXY_ogdY", "dev_k9ZffPMw.", "on", null], ["s1:lNwTL1TWhUu3JUVM6GnmnqNznyBmROusXOSDY94OEuzdvrO1mldbEByIj9zAyJwBb7d_blD0", "dev_cdMMU0fn.", "on", null]], "records": {"notes": {"dev_cdMMU0fn.": 1, "dev_k9ZffPMw.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:2Jai38D1CeO2CBy50_okPFwpv6AQBR0-H0qq5ctC4WuV5cknPQ", "dev_m3tw7iWP.", "removed", null], ["s1:RF71fAHROLnya8TSWX6ioviLbRlfrz-D0AqWsGAf1gG6JPiMhhs", "dev_OlihhIoB.", "on", null], ["s1:Z7Vr0WovlJg6Qf-yaNpfFo6L_hd5bCmcI7Ew2z5ooWWCAHlWlVgtHLejc6wRnE6fKybWNEGZ", "dev_5o69uF0E.", "on", null]], "records": {"notes": {"dev_5o69uF0E.": 1, "dev_OlihhIoB.": 1}}}
 
 ![reinstalled: first open 1](shots/036-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -193,7 +193,7 @@ reinstalled: after Use Plenty Connect
 ![reinstalled: first open 4](shots/040-reinstalled-first-open-4.png)  
 reinstalled: first open 4
 
-- uninstalled and installed again: {"devices": [["s1:O2uOVvsN4Ai-MSQTHrWNk3LGfenoRggU35bPY_I3Xyl54FMcGQ", "dev_JztAEuZw.", "removed", null], ["s1:us3p4FyFX8xFJknA25pr5zumD5_uzlSKITtrv9nRaivmXY_ogdY", "dev_k9ZffPMw.", "on", null], ["s1:lNwTL1TWhUu3JUVM6GnmnqNznyBmROusXOSDY94OEuzdvrO1mldbEByIj9zAyJwBb7d_blD0", "dev_cdMMU0fn.", "removed", "dev_7m8wWz6ZbcbS"], ["s1:lNwTL1TWhUu3JUVM6GnmnqNznyBmROusXOSDY94OEuzdvrO1mldbEByIj9zAyJwBb7d_blD0", "dev_7m8wWz6Z.", "on", null]], "records": {"notes": {"dev_7m8wWz6Z.": 1, "dev_k9ZffPMw.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:2Jai38D1CeO2CBy50_okPFwpv6AQBR0-H0qq5ctC4WuV5cknPQ", "dev_m3tw7iWP.", "removed", null], ["s1:RF71fAHROLnya8TSWX6ioviLbRlfrz-D0AqWsGAf1gG6JPiMhhs", "dev_OlihhIoB.", "on", null], ["s1:Z7Vr0WovlJg6Qf-yaNpfFo6L_hd5bCmcI7Ew2z5ooWWCAHlWlVgtHLejc6wRnE6fKybWNEGZ", "dev_5o69uF0E.", "removed", "dev_4PguO3B03kDU"], ["s1:Z7Vr0WovlJg6Qf-yaNpfFo6L_hd5bCmcI7Ew2z5ooWWCAHlWlVgtHLejc6wRnE6fKybWNEGZ", "dev_4PguO3B0.", "on", null]], "records": {"notes": {"dev_4PguO3B0.": 1, "dev_OlihhIoB.": 1}}}
 
 ![reinstalled: main screen](shots/041-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -204,7 +204,7 @@ Plenty Connect page
 ![left Plenty Connect](shots/043-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["s1:O2uOVvsN4Ai-MSQTHrWNk3LGfenoRggU35bPY_I3Xyl54FMcGQ", "dev_JztAEuZw.", "removed", null], ["s1:us3p4FyFX8xFJknA25pr5zumD5_uzlSKITtrv9nRaivmXY_ogdY", "dev_k9ZffPMw.", "on", null], ["s1:lNwTL1TWhUu3JUVM6GnmnqNznyBmROusXOSDY94OEuzdvrO1mldbEByIj9zAyJwBb7d_blD0", "dev_cdMMU0fn.", "removed", "dev_7m8wWz6ZbcbS"], ["s1:lNwTL1TWhUu3JUVM6GnmnqNznyBmROusXOSDY94OEuzdvrO1mldbEByIj9zAyJwBb7d_blD0", "dev_7m8wWz6Z.", "on", null]], "records": {"notes": {"dev_7m8wWz6Z.": 1, "dev_k9ZffPMw.": 1}}}
+- left and joined again: {"devices": [["s1:2Jai38D1CeO2CBy50_okPFwpv6AQBR0-H0qq5ctC4WuV5cknPQ", "dev_m3tw7iWP.", "removed", null], ["s1:RF71fAHROLnya8TSWX6ioviLbRlfrz-D0AqWsGAf1gG6JPiMhhs", "dev_OlihhIoB.", "on", null], ["s1:Z7Vr0WovlJg6Qf-yaNpfFo6L_hd5bCmcI7Ew2z5ooWWCAHlWlVgtHLejc6wRnE6fKybWNEGZ", "dev_5o69uF0E.", "removed", "dev_4PguO3B03kDU"], ["s1:Z7Vr0WovlJg6Qf-yaNpfFo6L_hd5bCmcI7Ew2z5ooWWCAHlWlVgtHLejc6wRnE6fKybWNEGZ", "dev_4PguO3B0.", "on", null]], "records": {"notes": {"dev_4PguO3B0.": 1, "dev_OlihhIoB.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -222,5 +222,5 @@ left Plenty Connect
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.0 on port 8787, data in /tmp/household-imz7Aa
+Plenty Connect 0.20.0 on port 8787, data in /tmp/household-knE8Tg
 ```

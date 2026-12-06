@@ -102,10 +102,8 @@ class NotesSettingsActivity : NotesBaseActivity() {
             openBin = { a -> NotesBin.show(a) },
             about = SharedPages.AboutInfo(
                 sourceUrl = REPO,
-                credits = listOf(
-                    s(R.string.ns_credit_markwon) to "https://github.com/noties/Markwon",
-                    s(R.string.ns_credit_commonmark) to "https://github.com/commonmark/commonmark-java",
-                ),
+                // named, not linked (their pages are in the README's credits)
+                credits = listOf(s(R.string.ns_credit_markwon) to null, s(R.string.ns_credit_commonmark) to null),
             ),
         )
     }
@@ -115,7 +113,7 @@ class NotesSettingsActivity : NotesBaseActivity() {
         FOLDER, s(R.string.ns_folder), org.fossify.commons.R.drawable.plenty_ic_data, s(R.string.ns_folder_desc), listOf(
             SettingsSection(
                 null, listOf(
-                    SettingsRow.Action(s(R.string.ns_folder_now), value = { store.folderName() ?: s(R.string.ns_in_app) }) {},
+                    SettingsRow.Note(getString(R.string.ns_folder_now_is, store.folderName() ?: s(R.string.ns_in_app))),
                     SettingsRow.Action(s(R.string.ns_pick_folder), s(R.string.ns_pick_folder_info)) {
                         try {
                             pickNotesFolder.launch(null)
@@ -183,10 +181,11 @@ class NotesSettingsActivity : NotesBaseActivity() {
             ),
             SettingsSection(
                 s(R.string.nh_title), listOf(
-                    SettingsRow.Action(s(R.string.nh_on_phone), s(R.string.nh_on_phone_info), value = {
+                    SettingsRow.Note(s(R.string.nh_on_phone_info)),
+                    // what they take up, on the row that deletes them
+                    SettingsRow.Action(s(R.string.nh_clear), s(R.string.nh_clear_info), value = {
                         android.text.format.Formatter.formatShortFileSize(this, NoteHistory.size(this))
-                    }) {},
-                    SettingsRow.Action(s(R.string.nh_clear), s(R.string.nh_clear_info), danger = true) { a ->
+                    }, danger = true) { a ->
                         PlentyDialogs.show(a, s(R.string.nh_clear), s(R.string.nh_clear_confirm), s(R.string.nh_clear), {
                             ensureBackgroundThread {
                                 NoteHistory.clear(this)
@@ -254,9 +253,9 @@ class NotesSettingsActivity : NotesBaseActivity() {
     private fun privacy(): SettingsPage = SharedPages.privacy(this, { screen.draw() }, more = listOf(
         SettingsSection(s(R.string.nl_section), listOf(
             SettingsRow.Note(s(R.string.nl_section_note)),
-            SettingsRow.Action(s(R.string.nl_close_all), s(R.string.nl_close_all_info)) {
+            SettingsRow.Action(s(R.string.nl_close_all), s(R.string.nl_close_all_info)) { a ->
                 NoteLock.forgetAll()
-                toast(R.string.nl_closed_all)
+                PlentyDialogs.show(a, s(R.string.nl_close_all), s(R.string.nl_closed_all), s(org.fossify.commons.R.string.plenty_got_it), {})
             },
         )),
         SettingsSection(s(R.string.ns_privacy_files), listOf(SettingsRow.Note(s(R.string.ns_privacy_files_note)))),

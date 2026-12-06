@@ -20,6 +20,6 @@ Plenty Notes moves to 0.20.0 with every Plenty app, and from now on these releas
 - Taking the last photo or file out of a note now takes it off the Plenty Connect copy too.
 - Hints in the note, find and password boxes are easier to read, and the keyboard moves on to the next box.
 - The last note in the list is never hidden under the bottom bar or the + button.
-- A note from someone else's widget link can't open anything outside your notes folder.
+- A link from another app can only open one of your notes, never anything outside your notes folder.
 - Only Plenty Notes itself can open a page inside its settings (Android's App settings button opens the first page).
 - Another app can only be given the one file you send or open, never anything else from the app.

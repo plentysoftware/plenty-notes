@@ -52,7 +52,7 @@
     <string name="ns_folder">Notes folder</string>
     <string name="ns_folder_desc">Your notes are plain .md files in a folder, so any app or computer can open them.</string>
     <string name="ns_in_app">Inside Plenty Notes</string>
-    <string name="ns_folder_now">Notes are kept in</string>
+    <string name="ns_folder_now_is">Notes are kept in: %1$s</string>
     <string name="ns_pick_folder">Pick a folder</string>
     <string name="ns_pick_folder_info">Any folder on this phone, or a cloud folder (Nextcloud, Dropbox, OneDrive and others appear when their app is installed). Notes already in it show up straight away. Notes made before stay where they were.</string>
     <string name="ns_use_app_folder">Go back to the folder inside Plenty Notes</string>
@@ -64,7 +64,7 @@
     <string name="nb_backups">Backups</string>
     <string name="nb_desc">Every note in one .zip, in a folder you pick and on your server.</string>
     <string name="nb_now">Back up now</string>
-    <string name="nb_never">No backups yet</string>
+    <string name="nb_never">Never</string>
     <string name="nb_last">Last backup: %1$s</string>
     <string name="nb_backing_up">Backing up…</string>
     <string name="nb_done">Backed up</string>
@@ -263,7 +263,7 @@ If you forget it, the note can\'t be opened. Nobody can get it back for you.</st
     <string name="nl_section_note">Any note of yours can have a password of its own (a note\'s menu, Lock with a password). It\'s sealed with AES-256 on this phone, so the file, a backup and Plenty Connect only ever hold the sealed note. An unlocked note closes again 5 minutes after you leave it, and when the phone is locked.</string>
     <string name="nl_close_all">Close open locked notes</string>
     <string name="nl_close_all_info">Locked notes you\'ve opened need their password again.</string>
-    <string name="nl_closed_all">Locked notes closed</string>
+    <string name="nl_closed_all">Every locked note is closed now: each asks for its password again.</string>
 
     <!-- Old versions -->
     <string name="nh_title">Old versions</string>
@@ -342,7 +342,7 @@ If you forget it, the note can\'t be opened. Nobody can get it back for you.</st
     <!-- Your data -->
     <string name="nd_from_other_apps">Notes from other apps</string>
     <string name="nd_bring_in">Bring in notes</string>
-    <string name="nd_bring_in_info">.md and .txt files, or a .zip from Export notes or a backup. They\'re added next to your notes; nothing of yours is changed.</string>
+    <string name="nd_bring_in_info">.md and .txt files, or a .zip of notes (from Choose what to export, a backup, or another notes app). They\'re added next to your notes; nothing of yours is changed.</string>
     <string name="nd_part_notes">Notes and folders</string>
     <string name="nd_part_files">Photos and files in notes</string>
     <string name="nd_part_files_info">Next to each note, so the note still shows them</string>

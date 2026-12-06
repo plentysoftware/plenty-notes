@@ -15,7 +15,9 @@ import org.plentysoftware.connect.Connect
 import org.plentysoftware.share.ShareSheet
 import org.plentysoftware.share.Sharing
 import org.plentysoftware.sync.FileRef
+import org.plentysoftware.sync.PlentySync
 import org.plentysoftware.sync.PlentySyncSource
+import org.plentysoftware.sync.SyncWire
 import java.io.File
 
 /**
@@ -45,6 +47,8 @@ object NotesPhoneSync : PlentySyncSource {
         val found = HashMap<String, String>()
         val expected = NotesPairFiles.load(context)
         val homes = HashSet<String>()
+        // notes too big to go to the other phone (the sync sends them in pages and leaves out any that can't fit one)
+        val big = ArrayList<String>()
         // folders first (the engine sorts containers first too)
         for (f in store.folders()) {
             if (NotesSync.isTheirs(context, f)) continue
@@ -85,6 +89,7 @@ object NotesPhoneSync : PlentySyncSource {
                 home?.let { put("home", it) }
                 if (files.isNotEmpty()) put("files", files)
             }
+            if (tooBigToSend(out[NOTE + n.path]!!, text.length)) big.add(n.title)
         }
         for (t in NoteTemplates.list(store)) {
             val text = store.read(t.path)
@@ -99,12 +104,49 @@ object NotesPhoneSync : PlentySyncSource {
                 home?.let { put("home", it) }
                 if (files.isNotEmpty()) put("files", files)
             }
+            if (tooBigToSend(out[TEMPLATE + t.path]!!, text.length)) big.add(t.name)
         }
         here = found
+        saveTooBig(context, big)
         // files that came, or that no note links any more, aren't waited for
         NotesPairFiles.tidy(context, store, out.keys.filter { !it.startsWith(FOLDER) }.map { it.substringAfter('/') }.toSet())
         NotesHome.keepOnly(context, homes)
         return out
+    }
+
+    /**
+     * Whether a record can't go to the other phone: bigger, as it's sent, than one page of the phone-to-phone sync
+     * ([SyncWire.PAGE_BYTES], with room for its id and time). Only a very long note ([textLength] characters) can be,
+     * so shorter ones aren't measured. A folder sync (one file of up to 64 MB) still takes it.
+     */
+    internal fun tooBigToSend(record: JsonObject, textLength: Int): Boolean {
+        // in JSON a character is at most 6 bytes ("\u0001"): shorter notes always fit
+        if (textLength.toLong() * 6 + SLACK < SyncWire.PAGE_BYTES) return false
+        return record.toString().toByteArray().size.toLong() + SLACK > SyncWire.PAGE_BYTES
+    }
+
+    /** Room for what goes round a record in a page (its sync id, time and collection). */
+    private const val SLACK = 1024L
+
+    private const val BIG_PREFS = "plenty_notes_sync"
+    private const val BIG = "phone_too_big"
+
+    private fun saveTooBig(context: Context, names: List<String>) {
+        val now = names.sorted().joinToString("\n")
+        val prefs = context.getSharedPreferences(BIG_PREFS, Context.MODE_PRIVATE)
+        if (prefs.getString(BIG, "") != now) prefs.edit().putString(BIG, now).apply()
+    }
+
+    /**
+     * Plain words about notes too big to go to your other phone (they stay on this phone, the rest syncs), or null when
+     * there are none or no phone is paired. Shown on Sync with your other phone.
+     */
+    fun tooBigWords(context: Context): String? {
+        val names = context.getSharedPreferences(BIG_PREFS, Context.MODE_PRIVATE).getString(BIG, "").orEmpty()
+            .split('\n').filter { it.isNotBlank() }
+        if (names.isEmpty() || PlentySync.phones(context).isEmpty()) return null
+        return if (names.size == 1) context.getString(R.string.ns_too_big_for_phone_one, names[0])
+        else context.getString(R.string.ns_too_big_for_phone_more, names[0], names.size - 1)
     }
 
     /**

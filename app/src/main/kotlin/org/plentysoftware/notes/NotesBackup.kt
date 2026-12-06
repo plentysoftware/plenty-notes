@@ -26,17 +26,22 @@ object NotesBackup {
     private fun prefs(c: Context) = c.getSharedPreferences("plenty_notes_backup", Context.MODE_PRIVATE)
 
     // this phone's own (never in settings files): the folder picked, and how the last backup went. Before 0.20.0 they
-    // were "folder", "last" and "problem": moved once.
+    // were "folder", "last" and "problem": moved once. "Back up to Plenty Connect" was "server" before 0.20.1, a name
+    // the shared rules take for a secret (so it never went in settings files or Move): moved once too.
     private fun moved(c: Context) {
         val p = prefs(c)
-        if (!p.contains("folder") && !p.contains("last") && !p.contains("problem")) return
+        if (!p.contains("folder") && !p.contains("last") && !p.contains("problem") && !p.contains(OLD_TO_CONNECT)) return
         p.edit().apply {
             p.getString("folder", null)?.let { putString(FOLDER, it) }
             if (p.contains("last")) putLong(LAST, p.getLong("last", 0))
             p.getString("problem", null)?.let { putString(PROBLEM, it) }
-            remove("folder"); remove("last"); remove("problem")
+            if (p.contains(OLD_TO_CONNECT) && !p.contains(TO_CONNECT)) putBoolean(TO_CONNECT, p.getBoolean(OLD_TO_CONNECT, true))
+            remove("folder"); remove("last"); remove("problem"); remove(OLD_TO_CONNECT)
         }.commit()
     }
+    /** "Back up to Plenty Connect" (a setting that goes in settings files and Move). */
+    const val TO_CONNECT = "back_up_to_connect"
+    private const val OLD_TO_CONNECT = "server"
     private const val FOLDER = "folder_tree_uri"
     private const val LAST = "last_backup"
     private const val PROBLEM = "last_problem"
@@ -54,8 +59,14 @@ object NotesBackup {
         prefs(c).edit().putString(FOLDER, uri.toString()).apply()
     }
     fun folderName(c: Context) = folder(c)?.let { DocumentFile.fromTreeUri(c, it)?.name }
-    fun toServer(c: Context) = prefs(c).getBoolean("server", true)
-    fun setToServer(c: Context, on: Boolean) = prefs(c).edit().putBoolean("server", on).apply()
+    fun toServer(c: Context): Boolean {
+        moved(c)
+        return prefs(c).getBoolean(TO_CONNECT, true)
+    }
+    fun setToServer(c: Context, on: Boolean) {
+        moved(c)
+        prefs(c).edit().putBoolean(TO_CONNECT, on).apply()
+    }
     fun daily(c: Context) = prefs(c).getBoolean("daily", false)
     fun setDaily(c: Context, on: Boolean) = prefs(c).edit().putBoolean("daily", on).apply()
     fun last(c: Context): Long {

@@ -12,7 +12,7 @@ import java.util.Date
  */
 object NoteTemplates {
     const val DIR = ".templates"
-    private const val STARTED = "templates_started"
+    const val STARTED = "templates_started"
 
     class Template(val name: String, val path: String) {
         /** The name as people read it: "Journal {{date}}" shows as "Journal (date)". */

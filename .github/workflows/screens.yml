@@ -1,12 +1,13 @@
 name: Screens
 # The shared screen check (plentysoftware/plenty-apps .github/workflows/screens.yml): first open, every tab, and every
-# settings page and button, on a normal phone (light and dark), with large text and on a small phone. Screenshots and
-# a report go to the ci-results branch ("screens", "screens-<variant>"; on a work branch "screens-<branch>..."). Runs
-# on every push to main and to the round's work branches (p2-...), or start it by hand.
+# settings page and button, on every screen the family checks: a normal phone (light and dark), large text, a small
+# phone, a tablet, the phone sideways, and dim dark. Screenshots and a report go to the ci-results branch ("screens",
+# "screens-<variant>"; on a work branch "screens-<branch>..."). Runs on every push to main and to the round's work
+# branches (p2-..., p3-...), or start it by hand.
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'p2-*']
+    branches: [main, 'p2-*', 'p3-*']
 concurrency:
   group: screens-${{ github.ref }}
   cancel-in-progress: true
@@ -19,6 +20,6 @@ jobs:
       build: ':app:assembleFossDebug'
       apk: 'app/build/outputs/apk/foss/debug'
       dir: '.'
-      variants: '["normal", "large-text", "small-phone"]'
+      variants: '["normal", "large-text", "small-phone", "tablet", "sideways", "dim-dark"]'
       seed: 'tools/screens-seed.sh'
       name: ${{ github.ref_name == 'main' && 'screens' || format('screens-{0}', github.ref_name) }}

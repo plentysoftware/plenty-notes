@@ -1,9 +1,9 @@
 # household-p2-notes: success
 
-- commit: 0b45cab7dadc2a9863c7648241a8b7219e0b3d2a
+- commit: d1c720e0adc353c597348352840dd1d38189d552
 - ref: p2-notes
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/47595830064
-- time: 2026-12-06T02:16:54Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/47599096271
+- time: 2026-12-06T03:07:33Z
 
 ## Errors
 ```
@@ -70,7 +70,7 @@ w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796522631009.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796525660695.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -80,7 +80,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 25s
+BUILD SUCCESSFUL in 1m 32s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-notes/plenty-notes/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -97,7 +97,7 @@ Screen: normal, 1080x2400
 
 ## light
 
-- light: tab Notes, tab 1 of 3: opened Wi-Fi and alarm codes. Wi-Fi · Testers-Home / correct-horse. Household. just now
+- light: tab Notes, tab 1 of 3: opened Holiday ideas. Noosa · Stradbroke. From Sam. just now
 - light: tab Folders, tab 2 of 3: opened Your notes are plain .md files kept inside Plenty Notes. Pick a folder of your own to open them in other apps or on a computer.. Change folder
 - Settings > Plenty Connect: opened a new screen or dialog
 - Settings > Plenty Connect > Sync now: opened a new screen or dialog
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:x4rVx3VBxgxd0KwUPXsEW4XofPqw5AaFi7nyMmnktYsGvyby5A", "dev_96Rh9djv.", "removed", null], ["s1:VDnlCRlOPB8H4u_sMRvgb4Rrh3EQ5MSCqp5KtutOdv8CUalv6uU", "dev_sVGZRyq1.", "on", null], ["s1:-0wZpKtbDH9ZktmH6cJhiH7joBAD3oj8EoC_awgTcOVnklhDWjbyucD1vk6l7Nshs0EwotqR", "dev_J6Ed2jOq.", "on", null]], "records": {"notes": {"dev_J6Ed2jOq.": 1, "dev_sVGZRyq1.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:x4rVx3VBxgxd0KwUPXsEW4XofPqw5AaFi7nyMmnktYsGvyby5A", "dev_96Rh9djv.", "removed", null], ["s1:VDnlCRlOPB8H4u_sMRvgb4Rrh3EQ5MSCqp5KtutOdv8CUalv6uU", "dev_sVGZRyq1.", "on", null], ["s1:-0wZpKtbDH9ZktmH6cJhiH7joBAD3oj8EoC_awgTcOVnklhDWjbyucD1vk6l7Nshs0EwotqR", "dev_J6Ed2jOq.", "removed", "dev_WNH_R96uW1aj"], ["s1:-0wZpKtbDH9ZktmH6cJhiH7joBAD3oj8EoC_awgTcOVnklhDWjbyucD1vk6l7Nshs0EwotqR", "dev_WNH_R96u.", "on", null]], "records": {"notes": {"dev_WNH_R96u.": 1, "dev_sVGZRyq1.": 1}}}
-- left and joined again: {"devices": [["s1:x4rVx3VBxgxd0KwUPXsEW4XofPqw5AaFi7nyMmnktYsGvyby5A", "dev_96Rh9djv.", "removed", null], ["s1:VDnlCRlOPB8H4u_sMRvgb4Rrh3EQ5MSCqp5KtutOdv8CUalv6uU", "dev_sVGZRyq1.", "on", null], ["s1:-0wZpKtbDH9ZktmH6cJhiH7joBAD3oj8EoC_awgTcOVnklhDWjbyucD1vk6l7Nshs0EwotqR", "dev_J6Ed2jOq.", "removed", "dev_WNH_R96uW1aj"], ["s1:-0wZpKtbDH9ZktmH6cJhiH7joBAD3oj8EoC_awgTcOVnklhDWjbyucD1vk6l7Nshs0EwotqR", "dev_WNH_R96u.", "on", null]], "records": {"notes": {"dev_WNH_R96u.": 1, "dev_sVGZRyq1.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:O2uOVvsN4Ai-MSQTHrWNk3LGfenoRggU35bPY_I3Xyl54FMcGQ", "dev_JztAEuZw.", "removed", null], ["s1:us3p4FyFX8xFJknA25pr5zumD5_uzlSKITtrv9nRaivmXY_ogdY", "dev_k9ZffPMw.", "on", null], ["s1:lNwTL1TWhUu3JUVM6GnmnqNznyBmROusXOSDY94OEuzdvrO1mldbEByIj9zAyJwBb7d_blD0", "dev_cdMMU0fn.", "on", null]], "records": {"notes": {"dev_cdMMU0fn.": 1, "dev_k9ZffPMw.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:O2uOVvsN4Ai-MSQTHrWNk3LGfenoRggU35bPY_I3Xyl54FMcGQ", "dev_JztAEuZw.", "removed", null], ["s1:us3p4FyFX8xFJknA25pr5zumD5_uzlSKITtrv9nRaivmXY_ogdY", "dev_k9ZffPMw.", "on", null], ["s1:lNwTL1TWhUu3JUVM6GnmnqNznyBmROusXOSDY94OEuzdvrO1mldbEByIj9zAyJwBb7d_blD0", "dev_cdMMU0fn.", "removed", "dev_7m8wWz6ZbcbS"], ["s1:lNwTL1TWhUu3JUVM6GnmnqNznyBmROusXOSDY94OEuzdvrO1mldbEByIj9zAyJwBb7d_blD0", "dev_7m8wWz6Z.", "on", null]], "records": {"notes": {"dev_7m8wWz6Z.": 1, "dev_k9ZffPMw.": 1}}}
+- left and joined again: {"devices": [["s1:O2uOVvsN4Ai-MSQTHrWNk3LGfenoRggU35bPY_I3Xyl54FMcGQ", "dev_JztAEuZw.", "removed", null], ["s1:us3p4FyFX8xFJknA25pr5zumD5_uzlSKITtrv9nRaivmXY_ogdY", "dev_k9ZffPMw.", "on", null], ["s1:lNwTL1TWhUu3JUVM6GnmnqNznyBmROusXOSDY94OEuzdvrO1mldbEByIj9zAyJwBb7d_blD0", "dev_cdMMU0fn.", "removed", "dev_7m8wWz6ZbcbS"], ["s1:lNwTL1TWhUu3JUVM6GnmnqNznyBmROusXOSDY94OEuzdvrO1mldbEByIj9zAyJwBb7d_blD0", "dev_7m8wWz6Z.", "on", null]], "records": {"notes": {"dev_7m8wWz6Z.": 1, "dev_k9ZffPMw.": 1}}}
 1 problems
 ```

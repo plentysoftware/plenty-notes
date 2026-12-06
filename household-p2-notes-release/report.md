@@ -176,7 +176,7 @@ Settings > Plenty Connect > Tags, tab 3 of 3
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:FmPvpKEYNraKS8ZDxKxiNFBsbCiB1JxjsRDyMtdOXtvqK6zr3Q", "dev_BOpXTdzZ.", "removed", null], ["s1:lcqsdxHYXeM_COpDMZs5YVVjIJJG5rTKxoIp_aYlGZIeSwoqf60", "dev_GjcBDP7F.", "on", null], ["s1:GD58yrHqy3qMR6mumNFpl29LcI1Q5rgs56pjuTy8Kw0-7GWIM27GKVauUTYub0QBJyD46Ya6", "dev_vV9WVYzw.", "on", null]], "records": {"notes": {"dev_GjcBDP7F.": 1, "dev_vV9WVYzw.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:TcwA0yVQa2uleDT12WXjSEG7rFGszPvDVqHE_8QkGqDHae55Gg", "dev_9c93knPX.", "removed", null], ["s1:tGEt1OYB-O9pkie2dK6fLDIJ8dJvFrQ422cnRQ_avPZ0Zet5Hlw", "dev_aHwHnc_w.", "on", null], ["s1:G2ZDOutP-YxaY2FJdKkR7sld2Klh_7S7Szav1gi0KoDuaTZF4qT3gUOW-J78A0jX8NxqC__D", "dev__C7MGDdl.", "on", null]], "records": {"notes": {"dev__C7MGDdl.": 1, "dev_aHwHnc_w.": 1}}}
 
 ![reinstalled: first open 1](shots/036-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -193,7 +193,7 @@ reinstalled: after Use Plenty Connect
 ![reinstalled: first open 4](shots/040-reinstalled-first-open-4.png)  
 reinstalled: first open 4
 
-- uninstalled and installed again: {"devices": [["s1:FmPvpKEYNraKS8ZDxKxiNFBsbCiB1JxjsRDyMtdOXtvqK6zr3Q", "dev_BOpXTdzZ.", "removed", null], ["s1:lcqsdxHYXeM_COpDMZs5YVVjIJJG5rTKxoIp_aYlGZIeSwoqf60", "dev_GjcBDP7F.", "on", null], ["s1:GD58yrHqy3qMR6mumNFpl29LcI1Q5rgs56pjuTy8Kw0-7GWIM27GKVauUTYub0QBJyD46Ya6", "dev_vV9WVYzw.", "removed", "dev_co2ErpQWH4Bt"], ["s1:GD58yrHqy3qMR6mumNFpl29LcI1Q5rgs56pjuTy8Kw0-7GWIM27GKVauUTYub0QBJyD46Ya6", "dev_co2ErpQW.", "on", null]], "records": {"notes": {"dev_GjcBDP7F.": 1, "dev_co2ErpQW.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:TcwA0yVQa2uleDT12WXjSEG7rFGszPvDVqHE_8QkGqDHae55Gg", "dev_9c93knPX.", "removed", null], ["s1:tGEt1OYB-O9pkie2dK6fLDIJ8dJvFrQ422cnRQ_avPZ0Zet5Hlw", "dev_aHwHnc_w.", "on", null], ["s1:G2ZDOutP-YxaY2FJdKkR7sld2Klh_7S7Szav1gi0KoDuaTZF4qT3gUOW-J78A0jX8NxqC__D", "dev__C7MGDdl.", "removed", "dev_YZoskWUyvUvX"], ["s1:G2ZDOutP-YxaY2FJdKkR7sld2Klh_7S7Szav1gi0KoDuaTZF4qT3gUOW-J78A0jX8NxqC__D", "dev_YZoskWUy.", "on", null]], "records": {"notes": {"dev_YZoskWUy.": 1, "dev_aHwHnc_w.": 1}}}
 
 ![reinstalled: main screen](shots/041-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -204,14 +204,14 @@ Plenty Connect page
 ![left Plenty Connect](shots/043-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["s1:FmPvpKEYNraKS8ZDxKxiNFBsbCiB1JxjsRDyMtdOXtvqK6zr3Q", "dev_BOpXTdzZ.", "removed", null], ["s1:lcqsdxHYXeM_COpDMZs5YVVjIJJG5rTKxoIp_aYlGZIeSwoqf60", "dev_GjcBDP7F.", "on", null], ["s1:GD58yrHqy3qMR6mumNFpl29LcI1Q5rgs56pjuTy8Kw0-7GWIM27GKVauUTYub0QBJyD46Ya6", "dev_vV9WVYzw.", "removed", "dev_co2ErpQWH4Bt"], ["s1:GD58yrHqy3qMR6mumNFpl29LcI1Q5rgs56pjuTy8Kw0-7GWIM27GKVauUTYub0QBJyD46Ya6", "dev_co2ErpQW.", "on", null]], "records": {"notes": {"dev_GjcBDP7F.": 1, "dev_co2ErpQW.": 1}}}
+- left and joined again: {"devices": [["s1:TcwA0yVQa2uleDT12WXjSEG7rFGszPvDVqHE_8QkGqDHae55Gg", "dev_9c93knPX.", "removed", null], ["s1:tGEt1OYB-O9pkie2dK6fLDIJ8dJvFrQ422cnRQ_avPZ0Zet5Hlw", "dev_aHwHnc_w.", "on", null], ["s1:G2ZDOutP-YxaY2FJdKkR7sld2Klh_7S7Szav1gi0KoDuaTZF4qT3gUOW-J78A0jX8NxqC__D", "dev__C7MGDdl.", "removed", "dev_YZoskWUyvUvX"], ["s1:G2ZDOutP-YxaY2FJdKkR7sld2Klh_7S7Szav1gi0KoDuaTZF4qT3gUOW-J78A0jX8NxqC__D", "dev_YZoskWUy.", "on", null]], "records": {"notes": {"dev_YZoskWUy.": 1, "dev_aHwHnc_w.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
 - Sam: shares a calendar (Sam's footy), a note (Holiday ideas) and a list (Camping gear) with Declan, can edit;
   keeps a diary note and a text to himself (Declan must not see them).
 - The household: Family calendar (with Dinner at Nan's), School terms (a calendar link, from the server),
-  Groceries list, a Wi-Fi note (view only), Aunty May (a family contact), a library card in Wallet.
+  Groceries shopping list, a Wi-Fi note (view only), Aunty May (a family contact), a library card in Wallet.
 - Declan's old phone (removed from the server): one of each thing for every app, "From your old phone (…)". They must come back.
 - Declan's work phone (still on the server): one of each, "From your other phone (…)". They stay that phone's.
 - Recordings (with their audio): from the old phone, a plain one, a WAV meeting with a description, transcript and markers, a FLAC
@@ -222,5 +222,5 @@ left Plenty Connect
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.0 on port 8787, data in /tmp/household-Z7XAqT
+Plenty Connect 0.20.0 on port 8787, data in /tmp/household-8kcX72
 ```

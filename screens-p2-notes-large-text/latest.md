@@ -1,21 +1,24 @@
 # screens-p2-notes-large-text: success
 
-- commit: 82ab9b3ecb0efa0fbcaa235bc626e7be8ad69aef
+- commit: 0b45cab7dadc2a9863c7648241a8b7219e0b3d2a
 - ref: p2-notes
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/47591743051
-- time: 2026-12-06T01:42:39Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/47595830033
+- time: 2026-12-06T02:35:53Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+> Task :app:compressFossDebugJavaRes
+> Task :app:mergeFossDebugJavaResource
+> Task :app:dexBuilderFossDebug
 > Task :app:mergeProjectDexFossDebug
 > Task :app:mergeLibDexFossDebug
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796519697905.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796522510488.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-notes/plenty-notes/build/reports/problems/problems-report.html
 
@@ -25,7 +28,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 33s
+BUILD SUCCESSFUL in 2m 37s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-notes/plenty-notes/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -71,12 +74,10 @@ Screen: large-text, 1080x2400, text 1.5x
 - Settings > Your data > About Move to a new phone: opened a new screen or dialog
 - Settings > Your data > Bring in notes: opened another app (com.google.android.documentsui)
 - Settings > Your data > About Bring in notes: opened a new screen or dialog
-- Settings > Your data > Old versions on this phone, 0 B: **nothing happened**
-- Settings > Your data > About Old versions on this phone: opened a new screen or dialog
 - Settings > Your data > What's stored: opened a new screen or dialog
 - Settings > Your data > About What's stored: opened a new screen or dialog
 - Settings > Backups: opened a new screen or dialog
-- Settings > Backups > Back up now, No backups yet: changed something on the page
+- Settings > Backups > Back up now, Never: changed something on the page
 - Settings > Backups > About Back up now: opened a new screen or dialog
 - Settings > Backups > Back up every day: changed something on the page
 - Settings > Backups > About Back up every day: opened a new screen or dialog
@@ -86,7 +87,6 @@ Screen: large-text, 1080x2400, text 1.5x
 - Settings > Backups > About Folder: opened a new screen or dialog
 - Settings > Recycle bin: opened a new screen or dialog
 - Settings > Notes folder: opened a new screen or dialog
-- Settings > Notes folder > Notes are kept in, Inside Plenty Notes: **nothing happened**
 - Settings > Notes folder > Pick a folder: opened another app (com.google.android.documentsui)
 - Settings > Notes folder > About Pick a folder: opened a new screen or dialog
 - Settings > Templates: opened a new screen or dialog
@@ -129,5 +129,5 @@ Screen: large-text, 1080x2400, text 1.5x
 
 ## The icon on the home screen
 
-2 problems
+0 problems
 ```

@@ -39,7 +39,14 @@ data class Note(
 class NoteStore(private val context: Context) {
     private val prefs = context.getSharedPreferences("plenty_notes", Context.MODE_PRIVATE)
 
-    val pickedFolder: Uri? get() = prefs.getString(FOLDER, null)?.let(Uri::parse)
+    val pickedFolder: Uri? get() = (prefs.getString(FOLDER, null) ?: legacyFolder())?.let(Uri::parse)
+
+    /** Before 0.20.0 the folder was kept as "folder": moved to a name settings files know is this phone's own. */
+    private fun legacyFolder(): String? {
+        val old = prefs.getString(OLD_FOLDER, null) ?: return null
+        prefs.edit().putString(FOLDER, old).remove(OLD_FOLDER).apply()
+        return old
+    }
 
     fun setFolder(uri: Uri?) {
         if (uri != null) {
@@ -48,7 +55,7 @@ class NoteStore(private val context: Context) {
             } catch (_: Exception) {
             }
         }
-        prefs.edit().putString(FOLDER, uri?.toString()).apply()
+        prefs.edit().putString(FOLDER, uri?.toString()).remove(OLD_FOLDER).apply()
     }
 
     /** The notes folder's name, for showing in settings. */
@@ -358,7 +365,9 @@ class NoteStore(private val context: Context) {
     }
 
     companion object {
-        private const val FOLDER = "folder"
+        /** The notes folder picked (a tree uri: this phone's own, never in a settings file). */
+        private const val FOLDER = "folder_tree_uri"
+        private const val OLD_FOLDER = "folder"
         private const val PINNED = "pinned"
         const val TRASH = ".trash"
         /** How much of each note is read for the list and search: all of nearly every note. */

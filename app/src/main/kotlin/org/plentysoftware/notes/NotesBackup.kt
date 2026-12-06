@@ -25,21 +25,47 @@ object NotesBackup {
     private val running = AtomicBoolean(false)
     private fun prefs(c: Context) = c.getSharedPreferences("plenty_notes_backup", Context.MODE_PRIVATE)
 
-    fun folder(c: Context): Uri? = prefs(c).getString("folder", null)?.let(Uri::parse)
+    // this phone's own (never in settings files): the folder picked, and how the last backup went. Before 0.20.0 they
+    // were "folder", "last" and "problem": moved once.
+    private fun moved(c: Context) {
+        val p = prefs(c)
+        if (!p.contains("folder") && !p.contains("last") && !p.contains("problem")) return
+        p.edit().apply {
+            p.getString("folder", null)?.let { putString(FOLDER, it) }
+            if (p.contains("last")) putLong(LAST, p.getLong("last", 0))
+            p.getString("problem", null)?.let { putString(PROBLEM, it) }
+            remove("folder"); remove("last"); remove("problem")
+        }.commit()
+    }
+    private const val FOLDER = "folder_tree_uri"
+    private const val LAST = "last_backup"
+    private const val PROBLEM = "last_problem"
+
+    fun folder(c: Context): Uri? {
+        moved(c)
+        return prefs(c).getString(FOLDER, null)?.let(Uri::parse)
+    }
     fun setFolder(c: Context, uri: Uri) {
         try {
             c.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
         } catch (_: Exception) {
         }
-        prefs(c).edit().putString("folder", uri.toString()).apply()
+        moved(c)
+        prefs(c).edit().putString(FOLDER, uri.toString()).apply()
     }
     fun folderName(c: Context) = folder(c)?.let { DocumentFile.fromTreeUri(c, it)?.name }
     fun toServer(c: Context) = prefs(c).getBoolean("server", true)
     fun setToServer(c: Context, on: Boolean) = prefs(c).edit().putBoolean("server", on).apply()
     fun daily(c: Context) = prefs(c).getBoolean("daily", false)
     fun setDaily(c: Context, on: Boolean) = prefs(c).edit().putBoolean("daily", on).apply()
-    fun last(c: Context) = prefs(c).getLong("last", 0)
-    fun lastProblem(c: Context): String? = prefs(c).getString("problem", null)
+    fun last(c: Context): Long {
+        moved(c)
+        return prefs(c).getLong(LAST, 0)
+    }
+    fun lastProblem(c: Context): String? {
+        moved(c)
+        return prefs(c).getString(PROBLEM, null)
+    }
 
     fun maybeDaily(c: Context) {
         if (daily(c) && System.currentTimeMillis() - last(c) > DAY) backUp(c, null)
@@ -96,7 +122,8 @@ object NotesBackup {
                 tmp.delete()
                 running.set(false)
             }
-            prefs(app).edit().putString("problem", problem).apply { if (problem == null) putLong("last", System.currentTimeMillis()) }.apply()
+            moved(app)
+            prefs(app).edit().putString(PROBLEM, problem).apply { if (problem == null) putLong(LAST, System.currentTimeMillis()) }.apply()
             done?.invoke(problem)
         }
     }

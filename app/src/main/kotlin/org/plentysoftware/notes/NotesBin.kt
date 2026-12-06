@@ -1,14 +1,17 @@
 package org.plentysoftware.notes
 
 import android.app.Activity
-import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.helpers.ensureBackgroundThread
-import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.PlentyAlertBuilder
+import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.PlentyListItem
+import org.plentysoftware.ui.listRows
 
 /**
  * The recycle bin (".trash" in the notes folder), shown over whichever screen opened it: the notes list, or
- * Settings (which stays where it was). Tap a note to put it back; Empty deletes them all for good.
+ * Settings (which stays where it was). Notes stay 30 days. Tap a note to put it back; Empty bin deletes them all
+ * for good (after asking, the family's way).
  */
 object NotesBin {
     fun show(activity: Activity, changed: () -> Unit = {}) {
@@ -21,50 +24,58 @@ object NotesBin {
             }
             activity.runOnUiThread {
                 if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
-                val builder = androidx.appcompat.app.AlertDialog.Builder(activity).setTitle(R.string.nt_bin)
                 if (items.isEmpty()) {
                     // said in the dialog, so opening it always shows something
-                    builder.setMessage(R.string.nt_bin_empty).setPositiveButton(org.fossify.commons.R.string.ok, null).showPlenty(activity)
+                    PlentyDialogs.show(activity, activity.getString(R.string.nt_bin), activity.getString(R.string.nt_bin_empty), activity.getString(org.fossify.commons.R.string.ok), {})
                     return@runOnUiThread
                 }
-                // its name, the folder it goes back to, and when it was deleted
-                val names = items.map {
-                    val was = NoteStore.trashedPath(it.first)
-                    listOfNotNull(
+                var dialog: androidx.appcompat.app.AlertDialog? = null
+                // its name, then the folder it goes back to and when it was deleted
+                val rows = PlentyDialogs.listRows(activity, items.map { (name, at) ->
+                    val was = NoteStore.trashedPath(name)
+                    PlentyListItem(
                         was.substringAfterLast('/').removeSuffix(".md").removeSuffix(".txt"),
-                        was.substringBeforeLast('/', "").ifEmpty { null },
-                        org.plentysoftware.ui.PlentyUi.ago(activity, it.second).toString(),
-                    ).joinToString("  ·  ")
-                }.toTypedArray()
-                builder
-                    .setItems(names) { _, i ->
-                        ensureBackgroundThread {
-                            var back: String? = null
-                            val problem = try {
-                                back = store.restore(items[i].first)
-                                null
-                            } catch (e: Exception) {
-                                e.message ?: activity.getString(R.string.notes_cant_save)
-                            }
-                            org.plentysoftware.connect.ConnectSync.soon(activity)
-                            NotesWidgets.refresh(activity)
-                            activity.runOnUiThread {
-                                val folder = back?.substringBeforeLast('/', "").orEmpty()
-                                activity.toast(problem ?: if (folder.isEmpty()) activity.getString(R.string.nt_restored) else activity.getString(R.string.nt_restored_in, folder))
-                                changed()
-                            }
-                        }
-                    }
+                        listOfNotNull(was.substringBeforeLast('/', "").ifEmpty { null }, org.plentysoftware.ui.PlentyUi.ago(activity, at).toString()).joinToString("  ·  "),
+                    ) { putBack(activity, store, name, changed) }
+                }) { item ->
+                    dialog?.dismiss()
+                    item.onPick()
+                }
+                val dp = { v: Int -> org.plentysoftware.ui.PlentyUi.dp(activity, v) }
+                val box = android.widget.LinearLayout(activity).apply {
+                    orientation = android.widget.LinearLayout.VERTICAL
+                    setPadding(0, dp(4), 0, dp(4))
+                    addView(org.plentysoftware.ui.PlentyUi.text(activity, activity.getString(R.string.nt_bin_info, org.plentysoftware.bin.PlentyBin.DAYS), 0.95f).apply {
+                        setPadding(dp(24), 0, dp(24), dp(10))
+                    })
+                    addView(rows)
+                }
+                dialog = PlentyAlertBuilder(activity).setTitle(R.string.nt_bin)
+                    .setView(android.widget.ScrollView(activity).apply { addView(box) })
                     .setPositiveButton(R.string.nt_empty_bin) { _, _ ->
-                        ConfirmationDialog(activity, activity.getString(R.string.nt_empty_bin_confirm, items.size), 0, R.string.nt_empty_bin, org.fossify.commons.R.string.cancel) {
-                            ensureBackgroundThread {
-                                store.emptyTrash()
-                                activity.runOnUiThread { changed() }
-                            }
-                        }
+                        org.plentysoftware.bin.PlentyBin.askEmpty(activity) { changed() }
                     }
                     .setNegativeButton(org.fossify.commons.R.string.cancel, null)
-                    .showPlenty(activity)
+                    .show()
+            }
+        }
+    }
+
+    private fun putBack(activity: Activity, store: NoteStore, name: String, changed: () -> Unit) {
+        ensureBackgroundThread {
+            var back: String? = null
+            val problem = try {
+                back = store.restore(name)
+                null
+            } catch (e: Exception) {
+                e.message ?: activity.getString(R.string.notes_cant_save)
+            }
+            NotesSync.soon(activity)
+            NotesWidgets.refresh(activity)
+            activity.runOnUiThread {
+                val folder = back?.substringBeforeLast('/', "").orEmpty()
+                activity.toast(problem ?: if (folder.isEmpty()) activity.getString(R.string.nt_restored) else activity.getString(R.string.nt_restored_in, folder))
+                changed()
             }
         }
     }

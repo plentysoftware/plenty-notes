@@ -16,7 +16,9 @@ import android.widget.RemoteViewsService
 import org.fossify.commons.extensions.baseConfig
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.plentysoftware.theme.PlentyTheme
-import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.PlentyListItem
+import org.plentysoftware.ui.list
 
 /**
  * Home screen widgets and the Quick Settings tile:
@@ -78,6 +80,48 @@ object NotesWidgets {
     }
 
     fun bar(c: Context) = PlentyTheme.barColor(c)
+
+    /**
+     * Settings > Make it yours > Widgets: what each widget does, and a button to put it on the home screen (on
+     * launchers that let an app do that; otherwise hold the home screen and pick Widgets).
+     */
+    fun settings(context: Context): List<org.plentysoftware.settings.SettingsSection> {
+        val c = context.applicationContext
+        fun canPin() = try {
+            Build.VERSION.SDK_INT >= 26 && AppWidgetManager.getInstance(c).isRequestPinAppWidgetSupported
+        } catch (_: Exception) {
+            false
+        }
+        fun add(provider: Class<*>) = org.plentysoftware.settings.SettingsRow.Action(
+            c.getString(when (provider) {
+                NewNoteWidget::class.java -> R.string.wg_new_name
+                NoteWidget::class.java -> R.string.wg_note_name
+                else -> R.string.wg_pinned_name
+            }),
+            c.getString(when (provider) {
+                NewNoteWidget::class.java -> R.string.wg_new_description
+                NoteWidget::class.java -> R.string.wg_note_description
+                else -> R.string.wg_pinned_description
+            }),
+            value = { c.getString(R.string.wg_add) },
+            visible = { canPin() },
+        ) {
+            try {
+                AppWidgetManager.getInstance(c).requestPinAppWidget(ComponentName(c, provider), null, null)
+            } catch (_: Exception) {
+            }
+        }
+        return listOf(
+            org.plentysoftware.settings.SettingsSection(
+                c.getString(R.string.wg_settings_label), listOf(
+                    add(NewNoteWidget::class.java),
+                    add(NoteWidget::class.java),
+                    add(PinnedWidget::class.java),
+                    org.plentysoftware.settings.SettingsRow.Note(c.getString(R.string.wg_settings_note)),
+                )
+            )
+        )
+    }
     fun onBar(c: Context) = PlentyTheme.onColor(bar(c))
     fun dark(c: Context) = try {
         PlentyTheme.isDark(c)
@@ -260,23 +304,24 @@ class NoteWidgetConfigureActivity : NotesBaseActivity() {
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
                 if (notes.isEmpty()) {
-                    androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.wg_pick_title).setMessage(R.string.notes_empty)
-                        .setPositiveButton(org.fossify.commons.R.string.ok) { _, _ -> finish() }
-                        .setOnCancelListener { finish() }
-                        .showPlenty(this)
+                    PlentyDialogs.show(this, getString(R.string.wg_pick_title), getString(R.string.notes_empty), getString(org.fossify.commons.R.string.ok), { finish() })
+                        ?.setOnDismissListener { finish() }
                     return@runOnUiThread
                 }
-                val names = notes.map { (if (it.locked) "🔒 " else "") + it.title + (if (it.folder.isEmpty()) "" else "  ·  " + it.folder) }.toTypedArray()
-                androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.wg_pick_title)
-                    .setItems(names) { _, i ->
-                        NotesWidgets.setNote(this, id, notes[i].path)
+                var picked = false
+                PlentyDialogs.list(this, getString(R.string.wg_pick_title), null, notes.map { n ->
+                    PlentyListItem(n.title, listOfNotNull(if (n.locked) getString(R.string.nl_locked_short) else null, n.folder.ifEmpty { null }).joinToString("  ·  ").ifEmpty { null },
+                        icon = if (n.locked) org.fossify.commons.R.drawable.plenty_ic_lock else null) {
+                        picked = true
+                        NotesWidgets.setNote(this, id, n.path)
                         ensureBackgroundThread { NoteWidget.draw(applicationContext, AppWidgetManager.getInstance(applicationContext), intArrayOf(id)) }
                         setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id))
                         finish()
                     }
-                    .setOnCancelListener { finish() }
-                    .setNegativeButton(org.fossify.commons.R.string.cancel) { _, _ -> finish() }
-                    .showPlenty(this)
+                })?.setOnDismissListener {
+                    // a pick closes the list first, then runs: only a list closed without a pick ends here
+                    android.os.Handler(android.os.Looper.getMainLooper()).post { if (!picked && !isFinishing) finish() }
+                }
             }
         }
     }

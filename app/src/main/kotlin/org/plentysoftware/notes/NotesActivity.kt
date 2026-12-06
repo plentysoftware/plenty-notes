@@ -1,7 +1,12 @@
 package org.plentysoftware.notes
 
-import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.ask
 import org.plentysoftware.ui.choose
+import org.plentysoftware.ui.listRows
+import org.plentysoftware.ui.PlentyAlertBuilder
+import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.PlentyListItem
+import org.plentysoftware.ui.PlentyMenu
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -22,14 +27,11 @@ import org.plentysoftware.ui.PlentyBottomBar
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
 import org.fossify.commons.activities.BaseSimpleActivity
-import org.fossify.commons.dialogs.ConfirmationDialog
-import org.fossify.commons.extensions.getAlertDialogBuilder
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.setNavigationBarAppearance
 import org.fossify.commons.extensions.setStatusBarAppearance
-import org.fossify.commons.extensions.setupDialogStuff
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.ensureBackgroundThread
@@ -77,6 +79,8 @@ class NotesActivity : NotesBaseActivity() {
         bottom.onSelect = { switchTo(it) }
         bottom.onReselect = { binding.notesList.smoothScrollToPosition(0) }
         PlentyUi.placeFab(binding.notesNew, bottom)
+        // the last notes clear of the bottom bar and the + (and of the phone's own bar)
+        PlentyUi.padForBottomBar(binding.notesList, binding.notesBottom, extraDp = 72)
         binding.notesNew.setOnClickListener { plus() }
         binding.notesNew.setOnLongClickListener {
             NotesTemplatesDialog.show(this)
@@ -93,7 +97,12 @@ class NotesActivity : NotesBaseActivity() {
      */
     private fun handle(intent: Intent?) {
         intent ?: return
-        val open = intent.getStringExtra(NotesWidgets.EXTRA_OPEN)
+        // a note to open (from a widget): only one of your notes, by a path that stays in the notes folder
+        val open = try {
+            intent.getStringExtra(NotesWidgets.EXTRA_OPEN)?.takeIf { NotesSync.safePath(it, note = true) == it }
+        } catch (_: Exception) {
+            null
+        }
         when {
             open != null -> openEditor(open)
             intent.action == NotesWidgets.ACTION_NEW -> openEditor(null)
@@ -188,8 +197,6 @@ class NotesActivity : NotesBaseActivity() {
         window.setNavigationBarAppearance(bar)
         binding.notesNew.backgroundTintList = ColorStateList.valueOf(org.plentysoftware.theme.PlentyTheme.buttonColor(this))
         binding.notesNew.imageTintList = ColorStateList.valueOf(org.plentysoftware.theme.PlentyTheme.onColor(org.plentysoftware.theme.PlentyTheme.buttonColor(this)))
-        // the search hint, easier to read than the family's for now (85%: see the Plenty Connect list)
-        top.searchField?.setHintTextColor((PlentyTheme.onColor(PlentyTheme.shownBarColor(this)) and 0x00FFFFFF) or 0xD9000000.toInt())
         setLayout()
         load()
         NotesSync.maybeSync(this) { runOnUiThread { load() } }
@@ -345,7 +352,7 @@ class NotesActivity : NotesBaseActivity() {
             TAGS -> R.string.nt_tab_tags
             else -> R.string.nt_tab_notes
         }))
-        if (tab == NOTES) top.addAction(org.fossify.commons.R.drawable.ic_sort_vector, getString(R.string.nt_sort)) { sortMenu() }
+        if (tab == NOTES) top.addAction(org.fossify.commons.R.drawable.plenty_ic_sort, getString(R.string.nt_sort)) { sortMenu() }
         top.addAction(org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(R.string.notes_settings)) {
             startActivity(Intent(this, NotesSettingsActivity::class.java))
         }
@@ -441,62 +448,50 @@ class NotesActivity : NotesBaseActivity() {
         return rows
     }
 
-    /** Sort and view, together: how the notes are ordered, and how they're shown. Changes straight away. */
+    /**
+     * Sort and view, together: how the notes are ordered, and how they're shown, as the family's picker rows (a tick
+     * on the one that's set). Picking one changes it straight away.
+     */
     private fun sortMenu() {
         val dp = { v: Int -> PlentyUi.dp(this, v) }
-        fun group(heading: Int, options: List<Pair<String, Int>>, now: String, set: (String) -> Unit): View {
-            val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-            box.addView(label(getString(heading)))
-            val radios = android.widget.RadioGroup(this)
-            options.forEachIndexed { i, (key, words) ->
-                radios.addView(org.fossify.commons.views.MyCompatRadioButton(this).apply {
-                    id = View.generateViewId()
-                    text = getString(words)
-                    setTextColor(getProperTextColor())
-                    buttonTintList = ColorStateList.valueOf(getProperPrimaryColor())
-                    minHeight = dp(if (PlentyTheme.bigTouch(context)) 56 else 48)
-                    isChecked = key == now
-                    setOnCheckedChangeListener { _, on -> if (on) set(key) }
-                    tag = i
-                })
+        var dialog: androidx.appcompat.app.AlertDialog? = null
+        fun rows(options: List<Pair<String, Int>>, now: String, set: (String) -> Unit) =
+            PlentyDialogs.listRows(this, options.map { (key, words) -> PlentyListItem(getString(words), picked = key == now) { set(key) } }) { item ->
+                dialog?.dismiss()
+                item.onPick()
             }
-            box.addView(radios)
-            return box
-        }
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(4), dp(20), 0)
+            setPadding(0, dp(4), 0, dp(4))
         }
-        box.addView(group(R.string.nt_sort_label, listOf(
+        box.addView(label(getString(R.string.nt_sort_label)).apply { setPadding(dp(24), dp(8), dp(24), dp(4)) })
+        box.addView(rows(listOf(
             SORT_CHANGED to R.string.nt_sort_recent,
             SORT_OLDEST to R.string.nt_sort_oldest,
             SORT_MADE to R.string.nt_sort_made,
             SORT_AZ to R.string.nt_sort_az,
             SORT_ZA to R.string.nt_sort_za,
         ), sort) { prefs.edit().putString("sort", it).apply(); draw() })
-        box.addView(group(R.string.nt_view_label, listOf(
+        box.addView(label(getString(R.string.nt_view_label)).apply { setPadding(dp(24), dp(16), dp(24), dp(4)) })
+        box.addView(rows(listOf(
             VIEW_LIST to R.string.nt_view_list,
             VIEW_COMPACT to R.string.nt_view_compact,
             VIEW_GRID to R.string.nt_view_grid,
         ), viewStyle) { prefs.edit().putString("view", it).apply(); setLayout(); draw() })
-        androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.nt_sort)
+        dialog = PlentyAlertBuilder(this).setTitle(R.string.nt_sort)
             .setView(android.widget.ScrollView(this).apply { addView(box) })
-            .setPositiveButton(R.string.nt_done, null)
-            .showPlenty(this)
+            .setNegativeButton(org.fossify.commons.R.string.cancel, null)
+            .show()
     }
 
     // ------------------------------------------------------------------ actions
 
     private fun plus() {
         if (tab == FOLDERS) {
-            val menu = androidx.appcompat.widget.PopupMenu(this, binding.notesNew)
-            menu.menu.add(0, 1, 0, R.string.notes_new_folder)
-            menu.menu.add(0, 2, 1, R.string.notes_new)
-            menu.setOnMenuItemClickListener {
-                if (it.itemId == 1) newFolder("") else openEditor(null)
-                true
-            }
-            menu.show()
+            PlentyMenu.show(binding.notesNew, listOf(
+                PlentyListItem(getString(R.string.notes_new_folder), icon = R.drawable.nt_ic_new_folder) { newFolder("") },
+                PlentyListItem(getString(R.string.notes_new), icon = R.drawable.nt_ic_new_note) { openEditor(null) },
+            ))
         } else {
             val folder = if (filter != ALL && filter != PINNED && !filter.startsWith("#")) filter else ""
             if (!canAdd(folder)) return
@@ -522,25 +517,9 @@ class NotesActivity : NotesBaseActivity() {
     }
 
     private fun nameDialog(title: Int, start: String, done: (String) -> Unit) {
-        val field = EditText(this).apply {
-            hint = getString(R.string.notes_folder_name)
-            contentDescription = getString(R.string.notes_folder_name)
-            setTextColor(getProperTextColor())
-            isSingleLine = true
-            setText(start)
+        PlentyDialogs.ask(this, getString(title), getString(R.string.notes_folder_name), initial = start) { typed ->
+            done(NoteStore.fileName(typed).removeSuffix(".md"))
         }
-        val pad = PlentyUi.dp(this, 20)
-        val box = android.widget.FrameLayout(this).apply {
-            setPadding(pad, 0, pad, 0)
-            addView(field)
-        }
-        getAlertDialogBuilder()
-            .setPositiveButton(org.fossify.commons.R.string.ok) { _, _ ->
-                val name = NoteStore.fileName(field.text.toString()).removeSuffix(".md")
-                done(name)
-            }
-            .setNegativeButton(org.fossify.commons.R.string.cancel, null)
-            .apply { setupDialogStuff(box, this, titleText = getString(title)) }
     }
 
     private fun newFolder(parent: String) {
@@ -548,44 +527,70 @@ class NotesActivity : NotesBaseActivity() {
             val path = if (parent.isEmpty()) name else "$parent/$name"
             ensureBackgroundThread {
                 store.makeFolder(path)
+                NotesSync.soon(this)
                 runOnUiThread { load() }
             }
         }
     }
 
     private fun folderMenu(folder: String, anchor: View) {
-        val menu = androidx.appcompat.widget.PopupMenu(this, anchor)
-        menu.menu.add(0, 1, 0, R.string.notes_new)
-        menu.menu.add(0, 2, 1, R.string.nt_new_folder_inside)
         val theirs = folder.isNotEmpty() && NotesSync.isTheirs(this, folder)
-        if (folder.isNotEmpty() && !theirs) {
-            menu.menu.add(0, 5, 2, R.string.nt_share_menu)
-            menu.menu.add(0, 3, 3, R.string.nt_rename_folder)
-            menu.menu.add(0, 4, 4, R.string.nt_delete_folder)
-        }
-        menu.setOnMenuItemClickListener {
-            when (it.itemId) {
-                1 -> if (canAdd(folder)) openEditor(null, folder = folder)
-                2 -> if (canAdd(folder)) newFolder(folder)
-                5 -> share(folder, isFolder = true)
-                3 -> nameDialog(R.string.nt_rename_folder, folder.substringAfterLast('/')) { name ->
+        val mine = folder.isNotEmpty() && !theirs
+        PlentyMenu.show(anchor, listOfNotNull(
+            PlentyListItem(getString(R.string.notes_new), icon = R.drawable.nt_ic_new_note) { if (canAdd(folder)) openEditor(null, folder = folder) },
+            PlentyListItem(getString(R.string.nt_new_folder_inside), icon = R.drawable.nt_ic_new_folder) { if (canAdd(folder)) newFolder(folder) },
+            if (mine) PlentyListItem(getString(R.string.nt_share_menu), icon = org.fossify.commons.R.drawable.plenty_ic_person) { share(folder, isFolder = true) } else null,
+            if (folder.isNotEmpty()) PlentyListItem(getString(R.string.nt_send_folder), icon = org.fossify.commons.R.drawable.plenty_ic_send) { sendFolder(folder) } else null,
+            if (mine) PlentyListItem(getString(R.string.nt_rename_folder)) {
+                nameDialog(R.string.nt_rename_folder, folder.substringAfterLast('/')) { name ->
                     val to = if ('/' in folder) folder.substringBeforeLast('/') + "/" + name else name
                     ensureBackgroundThread {
                         store.renameFolder(folder, to)
+                        NotesSync.soon(this)
                         runOnUiThread { load() }
                     }
                 }
-                4 -> ensureBackgroundThread {
+            } else null,
+            if (mine) PlentyListItem(getString(R.string.nt_delete_folder), danger = true) {
+                ensureBackgroundThread {
                     val gone = store.deleteFolderIfEmpty(folder)
+                    if (gone) NotesSync.soon(this)
                     runOnUiThread {
                         toast(if (gone) R.string.nt_folder_deleted else R.string.nt_folder_not_empty)
                         load()
                     }
                 }
+            } else null,
+        ))
+    }
+
+    /**
+     * A copy of a folder for someone (once): its notes with their photos and files, in a .zip, to any app (a message,
+     * an email, Nearby Share). Locked notes stay locked.
+     */
+    private fun sendFolder(folder: String) {
+        toast(R.string.nx_preparing)
+        ensureBackgroundThread {
+            val f = try {
+                val dir = java.io.File(cacheDir, "open").apply { mkdirs() }
+                java.io.File(dir, NoteStore.fileName(folder.substringAfterLast('/')).removeSuffix(".md") + ".zip").also { out ->
+                    out.outputStream().buffered().use { NotesData.folderZip(this, folder, it) }
+                }
+            } catch (_: Exception) {
+                null
             }
-            true
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                if (f == null) return@runOnUiThread toast(R.string.nx_cant_make)
+                try {
+                    val uri = androidx.core.content.FileProvider.getUriForFile(this, "$packageName.provider", f)
+                    startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("application/zip").putExtra(Intent.EXTRA_STREAM, uri)
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), f.name))
+                } catch (_: Exception) {
+                    toast(R.string.nf_no_app)
+                }
+            }
         }
-        menu.show()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -807,37 +812,45 @@ class NotesActivity : NotesBaseActivity() {
         ).joinToString(". ")
         setOnClickListener { openEditor(note.path) }
         setOnLongClickListener {
-            val menu = androidx.appcompat.widget.PopupMenu(context, this)
-            menu.menu.add(0, 1, 0, if (pinned) R.string.notes_unpin else R.string.notes_pin)
-            if (!note.locked) menu.menu.add(0, 2, 1, R.string.notes_send_once_menu)
-            if (!NotesSync.viewOnly(context, note.path)) menu.menu.add(0, 3, 2, R.string.notes_delete)
-            if (!NotesSync.isTheirs(context, note.path)) menu.menu.add(0, 4, 3, R.string.nt_share_menu)
-            menu.setOnMenuItemClickListener {
-                when (it.itemId) {
-                    1 -> {
-                        store.setPinned(note.path, !pinned)
-                        NotesWidgets.refresh(this@NotesActivity)
-                        draw()
-                    }
-                    2 -> ensureBackgroundThread {
-                        val text = store.read(note.path)
-                        runOnUiThread { org.plentysoftware.share.SendOnce(this@NotesActivity, note.title, "# ${note.title}\n\n$text") }
-                    }
-                    4 -> share(note.path, isFolder = false)
-                    3 -> ConfirmationDialog(this@NotesActivity, getString(R.string.notes_delete_confirm, note.title), 0, R.string.notes_delete, org.fossify.commons.R.string.cancel) {
-                        ensureBackgroundThread {
-                            store.trash(note.path)
-                            org.plentysoftware.connect.ConnectSync.soon(this@NotesActivity)
-                            NotesWidgets.refresh(this@NotesActivity)
-                            runOnUiThread { load() }
-                        }
-                    }
-                }
-                true
-            }
-            menu.show()
+            noteMenu(note, pinned, this)
             true
         }
+        ViewCompat.replaceAccessibilityAction(this, androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_LONG_CLICK, getString(R.string.nt_note_options), null)
+    }
+
+    /** A note's menu (hold it): pin, send once, share, delete. */
+    private fun noteMenu(note: Note, pinned: Boolean, anchor: View) {
+        PlentyMenu.show(anchor, listOfNotNull(
+            PlentyListItem(getString(if (pinned) R.string.notes_unpin else R.string.notes_pin), icon = R.drawable.nt_ic_pin) {
+                ensureBackgroundThread {
+                    store.setPinned(note.path, !pinned)
+                    NotesSync.soon(this)
+                    NotesWidgets.refresh(this)
+                    runOnUiThread { draw() }
+                }
+            },
+            if (!note.locked) PlentyListItem(getString(R.string.notes_send_once_menu), icon = org.fossify.commons.R.drawable.plenty_ic_send) {
+                ensureBackgroundThread {
+                    val text = store.read(note.path)
+                    runOnUiThread { org.plentysoftware.share.SendOnce(this, note.title, "# ${note.title}\n\n$text") }
+                }
+            } else null,
+            if (!NotesSync.isTheirs(this, note.path)) PlentyListItem(getString(R.string.nt_share_menu), icon = org.fossify.commons.R.drawable.plenty_ic_person) { share(note.path, isFolder = false) } else null,
+            if (!NotesSync.viewOnly(this, note.path)) PlentyListItem(getString(R.string.notes_delete), icon = R.drawable.nt_ic_bin, danger = true) {
+                PlentyDialogs.show(this, getString(R.string.notes_delete), getString(R.string.notes_delete_confirm, note.title), getString(R.string.notes_delete), {
+                    ensureBackgroundThread {
+                        store.trash(note.path)
+                        NotesSync.soon(this)
+                        NotesWidgets.refresh(this)
+                        runOnUiThread {
+                            load()
+                            // the first time: where it went (the recycle bin, 30 days)
+                            org.plentysoftware.bin.PlentyBin.tellIfPending(this)
+                        }
+                    }
+                }, getString(org.fossify.commons.R.string.cancel))
+            } else null,
+        ))
     }
 
     companion object {

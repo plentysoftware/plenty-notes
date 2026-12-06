@@ -129,6 +129,12 @@ class NoteStore(private val context: Context) {
         return context.contentResolver.openInputStream(file.uri)?.use { it.readBytes() }
     }
 
+    /** Any file, to read a piece at a time (a big photo or file in a note), or null when it isn't there. */
+    fun open(path: String): java.io.InputStream? {
+        val file = find(path)?.takeIf { it.isFile } ?: return null
+        return context.contentResolver.openInputStream(file.uri)
+    }
+
     fun size(path: String): Long = find(path)?.length() ?: -1
 
     /** When a file last changed (0 when it isn't there). */
@@ -162,14 +168,19 @@ class NoteStore(private val context: Context) {
     fun write(path: String, text: String) = writeBytes(path, text.toByteArray())
 
     /** Saves any file (a note, a photo in one) at [path], making folders as needed. */
-    fun writeBytes(path: String, bytes: ByteArray) {
+    fun writeBytes(path: String, bytes: ByteArray) = writeFrom(path) { it.write(bytes) }
+
+    /** The same, copied from [input] a piece at a time (a big file from your other phone). */
+    fun writeStream(path: String, input: java.io.InputStream) = writeFrom(path) { input.copyTo(it, 256 * 1024) }
+
+    private fun writeFrom(path: String, write: (java.io.OutputStream) -> Unit) {
         val dir = folder(path.substringBeforeLast('/', ""))
         val name = path.substringAfterLast('/')
         require(name.isNotEmpty() && name != "." && name != "..") { "Not a file name: $name" }
         val file = dir.findFile(name) ?: create(dir, name) ?: throw IllegalStateException("Couldn't make the file")
         // some file pickers add their own extension; make sure the name is the one asked for
         if (file.name != name) file.renameTo(name)
-        context.contentResolver.openOutputStream(file.uri, "wt")!!.use { it.write(bytes) }
+        context.contentResolver.openOutputStream(file.uri, "wt")!!.use { write(it) }
         if (isNote(name)) NoteTimes.made(context, path)
     }
 

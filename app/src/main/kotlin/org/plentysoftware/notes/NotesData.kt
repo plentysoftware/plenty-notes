@@ -13,70 +13,169 @@ import java.util.zip.ZipOutputStream
 
 /**
  * Your data for Plenty Notes: every note in one .zip, laid out the same as the notes folder (folders kept, each
- * folder's photos and files in its ".attachments", templates in ".templates"). Export notes picks what goes in
- * (notes, their files, templates, the recycle bin, the app's settings). Bringing one in adds its notes next to
- * yours (a note with the same name is kept twice). A single .md or .txt file, or a note sent with Send once,
- * comes in as a new note.
+ * folder's photos and files in its ".attachments", templates in ".templates"). Settings > Your data > Choose what to
+ * export ticks the parts (notes, their files, templates, the recycle bin; the settings file and Plenty Connect details
+ * are the family's own tick boxes). Bringing one in adds its notes next to yours (a note with the same name is kept
+ * twice). A single .md or .txt file, or a note sent with Send once, comes in as a new note.
  */
 object NotesData : PlentyDataSource {
     override val appName = "Plenty Notes"
     override val kind = "notes"
     const val SETTINGS_FILE = "plenty-notes-settings.json"
 
-    /** What Export notes can put in the file. */
-    enum class Part { NOTES, FILES, TEMPLATES, BIN, SETTINGS }
+    /** What a file can hold. [SETTINGS]: only in files from before 0.20.0 (now the family's own settings file). */
+    enum class Part(val id: String) { NOTES("notes"), FILES("files"), TEMPLATES("templates"), BIN("bin"), SETTINGS("settings") }
 
-    override fun export(context: Context) = PlentyExport(
-        fileName(),
-        "application/zip",
-        NotesBackup.zip(context),
-    )
+    private val CHOOSABLE = listOf(Part.NOTES, Part.FILES, Part.TEMPLATES, Part.BIN)
+
+    override fun parts(context: Context): List<Pair<String, String>> = CHOOSABLE.map {
+        it.id to context.getString(when (it) {
+            Part.NOTES -> R.string.nd_part_notes
+            Part.FILES -> R.string.nd_part_files
+            Part.TEMPLATES -> R.string.nd_part_templates
+            else -> R.string.nd_part_bin
+        })
+    }
+
+    private fun partsOf(ids: Set<String>) = CHOOSABLE.filter { it.id in ids }.toSet()
+
+    override fun partLine(context: Context, part: String): String? {
+        val store = NoteStore(context)
+        val r = context.resources
+        return try {
+            when (part) {
+                Part.NOTES.id -> {
+                    val n = store.all().size
+                    val f = store.folders().size
+                    listOf(r.getQuantityString(R.plurals.nd_notes_count, n, n), r.getQuantityString(R.plurals.nd_folders_count, f, f)).joinToString(", ")
+                }
+                Part.FILES.id -> context.getString(R.string.nd_part_files_info)
+                Part.TEMPLATES.id -> NoteTemplates.list(store).size.let { r.getQuantityString(R.plurals.nd_templates_count, it, it) }
+                Part.BIN.id -> store.trashed().size.let { r.getQuantityString(R.plurals.nd_notes_count, it, it) }
+                else -> null
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    override fun partSize(context: Context, part: String): Long = try {
+        val store = NoteStore(context)
+        when (part) {
+            Part.NOTES.id -> store.all().sumOf { maxOf(0L, store.size(it.path)) }
+            Part.FILES.id -> (listOf("") + store.folders() + NoteTemplates.DIR).sumOf { f ->
+                store.list(if (f.isEmpty()) NoteFiles.DIR else "$f/${NoteFiles.DIR}").sumOf { it.size }
+            }
+            Part.TEMPLATES.id -> NoteTemplates.list(store).sumOf { maxOf(0L, store.size(it.path)) }
+            Part.BIN.id -> store.list(NoteStore.TRASH).sumOf { it.size }
+            else -> -1
+        }
+    } catch (_: Exception) {
+        -1
+    }
+
+    /** Everything (Move to a new phone): notes, their files, templates. Made in storage, never all in memory. */
+    override fun export(context: Context): PlentyExport = exportParts(context, NotesBackup.PARTS)
+
+    override fun export(context: Context, parts: Set<String>): PlentyExport = exportParts(context, partsOf(parts))
+
+    private fun exportParts(context: Context, parts: Set<Part>): PlentyExport {
+        val f = org.plentysoftware.share.PlentyFiles.temp(context, ".zip")
+        f.outputStream().buffered().use { zipTo(context, parts, it) }
+        return PlentyExport(fileName(), "application/zip", f)
+    }
 
     fun fileName() = "plenty-notes-" + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(Date()) + ".zip"
 
-    /** The parts picked, in one .zip. Call from a background thread. */
-    fun zip(context: Context, parts: Set<Part>): ByteArray = ByteArrayOutputStream().also { zipTo(context, parts, it) }.toByteArray()
-
-    /** The same, written to [out] as it's made (a backup with many photos is never all in memory). */
+    /** The parts picked, written to [out] as they're made (a backup with many photos is never all in memory). */
     fun zipTo(context: Context, parts: Set<Part>, out: java.io.OutputStream) {
         val store = NoteStore(context)
         val files = Part.FILES in parts
         ZipOutputStream(out).use { zip ->
-            fun put(name: String, bytes: ByteArray) {
+            fun put(name: String, write: (java.io.OutputStream) -> Unit) {
                 zip.putNextEntry(ZipEntry(name))
-                zip.write(bytes)
+                write(zip)
                 zip.closeEntry()
             }
             fun withFiles(path: String, text: String) {
-                put(path, text.toByteArray())
-                if (files) for (f in NoteFiles.linked(text)) store.readBytes(NoteFiles.pathOf(path, f))?.let { put(NoteFiles.pathOf(path, f), it) }
+                put(path) { it.write(text.toByteArray()) }
+                if (files) for (f in NoteFiles.linked(text)) {
+                    val p = NoteFiles.pathOf(path, f)
+                    store.open(p)?.use { input -> put(p) { input.copyTo(it, 64 * 1024) } }
+                }
             }
-            if (Part.NOTES in parts) store.all().forEach { n -> withFiles(n.path, store.read(n.path)) }
+            if (Part.NOTES in parts) {
+                store.all().forEach { n -> withFiles(n.path, store.read(n.path)) }
+                // empty folders too
+                val used = store.all().map { it.folder }.toSet()
+                store.folders().filter { f -> used.none { it == f || it.startsWith("$f/") } }.forEach { f ->
+                    zip.putNextEntry(ZipEntry("$f/"))
+                    zip.closeEntry()
+                }
+            }
             if (Part.TEMPLATES in parts) NoteTemplates.list(store).forEach { t -> withFiles(t.path, store.read(t.path)) }
             if (Part.BIN in parts) {
-                store.list(NoteStore.TRASH).forEach { f -> store.readBytes("${NoteStore.TRASH}/${f.name}")?.let { put("${NoteStore.TRASH}/${f.name}", it) } }
+                store.list(NoteStore.TRASH).forEach { f ->
+                    store.open("${NoteStore.TRASH}/${f.name}")?.use { input -> put("${NoteStore.TRASH}/${f.name}") { input.copyTo(it, 64 * 1024) } }
+                }
             }
             if (Part.SETTINGS in parts) {
-                put(SETTINGS_FILE, org.plentysoftware.settings.PlentySettingsFile.toJson(context).toString(2).toByteArray())
+                put(SETTINGS_FILE) { it.write(org.plentysoftware.settings.PlentySettingsFile.toJson(context).toString(2).toByteArray()) }
             }
         }
     }
 
-    override fun import(context: Context, bytes: ByteArray, name: String?): String {
+    /** One folder's notes (and the folders in it) with their photos and files, for sending a copy to someone. */
+    fun folderZip(context: Context, folder: String, out: java.io.OutputStream) {
         val store = NoteStore(context)
+        val top = folder.substringBeforeLast('/', "").let { if (it.isEmpty()) "" else "$it/" }
+        ZipOutputStream(out).use { zip ->
+            fun put(name: String, write: (java.io.OutputStream) -> Unit) {
+                zip.putNextEntry(ZipEntry(name.removePrefix(top)))
+                write(zip)
+                zip.closeEntry()
+            }
+            store.all().filter { it.folder == folder || it.folder.startsWith("$folder/") }.forEach { n ->
+                val text = store.read(n.path)
+                put(n.path) { it.write(text.toByteArray()) }
+                for (f in NoteFiles.linked(text)) {
+                    val p = NoteFiles.pathOf(n.path, f)
+                    store.open(p)?.use { input -> put(p) { input.copyTo(it, 64 * 1024) } }
+                }
+            }
+        }
+    }
+
+    /** A file from Export notes, a backup or a single note, from storage: read a piece at a time. */
+    override fun importFile(context: Context, file: java.io.File, name: String?): String? = importFile(context, file, name, emptySet())
+
+    override fun importFile(context: Context, file: java.io.File, name: String?, parts: Set<String>): String? {
+        val head = org.plentysoftware.share.PlentyFiles.head(file, 4)
+        val isZip = head.size >= 2 && head[0] == 0x50.toByte() && head[1] == 0x4B.toByte()
+        if (!isZip) return import(context, file.inputStream().use { NoteFiles.readUpTo(it, MAX_NOTE.toLong()) }, name)
+        return file.inputStream().buffered().use { importZip(context, it, if (parts.isEmpty()) null else partsOf(parts)) }
+    }
+
+    override fun import(context: Context, bytes: ByteArray, name: String?): String {
         val isZip = bytes.size > 4 && bytes[0] == 0x50.toByte() && bytes[1] == 0x4B.toByte()
         if (!isZip) {
             return importText(context, bytes.toString(Charsets.UTF_8), name?.substringBeforeLast('.'))
                 ?: throw IllegalArgumentException(context.getString(R.string.nt_import_unknown))
         }
+        return importZip(context, bytes.inputStream(), null)
+    }
+
+    /** A .zip of notes: only [only] of it (null: all of it). */
+    private fun importZip(context: Context, input: java.io.InputStream, only: Set<Part>?): String {
+        val store = NoteStore(context)
+        fun wants(p: Part) = only == null || p in only
         var added = 0
         var templates = 0
         var settings = false
         var total = 0L
         // a note that had to get a new name ("Shopping 2"): its files go next to it, under the names it uses
         val renamed = HashMap<String, String>()
-        val later = ArrayList<Pair<String, ByteArray>>()
-        ZipInputStream(bytes.inputStream()).use { zip ->
+        ZipInputStream(input).use { zip ->
             while (true) {
                 val entry = zip.nextEntry ?: break
                 if (entry.isDirectory) continue
@@ -86,27 +185,37 @@ object NotesData : PlentyDataSource {
                 total += data.size
                 if (total > MAX_ALL || added >= MAX_NOTES) break
                 when {
-                    raw == SETTINGS_FILE -> {
+                    raw == SETTINGS_FILE && only == null -> {
                         try {
                             org.plentysoftware.settings.PlentySettingsFile.fromJson(context, org.json.JSONObject(data.toString(Charsets.UTF_8)))
                             settings = true
                         } catch (_: Exception) {
                         }
                     }
+                    raw == SETTINGS_FILE -> {}
                     raw.startsWith(NoteStore.TRASH + "/") -> {
+                        if (!wants(Part.BIN)) continue
                         // the recycle bin: just its notes (named when and where they were)
                         val n = raw.removePrefix(NoteStore.TRASH + "/")
                         if ('/' !in n && NoteStore.isNote(n) && !n.startsWith(".")) store.writeBytes(store.unique("${NoteStore.TRASH}/$n"), data)
                     }
                     raw.startsWith(NoteTemplates.DIR + "/") && NoteStore.isNote(raw) -> {
+                        if (!wants(Part.TEMPLATES)) continue
                         val n = NotesSync.safePath(raw.removePrefix(NoteTemplates.DIR + "/"), note = true)?.takeIf { '/' !in it } ?: continue
                         val path = store.unique("${NoteTemplates.DIR}/$n")
                         store.write(path, data.toString(Charsets.UTF_8))
                         renamed["${NoteTemplates.DIR}/$n"] = path
                         templates++
                     }
-                    fileEntry(raw) != null -> later.add(fileEntry(raw)!! to data)
+                    fileEntry(raw) != null -> if (wants(Part.FILES)) {
+                        // into the folder its note went to (a .zip has each note before its files)
+                        val path = fileEntry(raw)!!
+                        val folder = if (path.startsWith(NoteFiles.DIR + "/")) "" else path.substringBeforeLast("/${NoteFiles.DIR}/", "")
+                        val dest = (if (folder.isEmpty()) "" else "$folder/") + "${NoteFiles.DIR}/${path.substringAfterLast('/')}"
+                        if (!store.exists(dest)) store.writeBytes(dest, data)
+                    }
                     else -> {
+                        if (!wants(Part.NOTES)) continue
                         // only notes, and only inside the notes folder (no "..", nothing hidden like the recycle bin)
                         val path = NotesSync.safePath(raw, note = true) ?: continue
                         val target = store.unique(path)
@@ -117,14 +226,8 @@ object NotesData : PlentyDataSource {
                 }
             }
         }
-        // photos and files, once the notes they belong to are in (each goes to the folder its note went to)
-        for ((path, data) in later) {
-            val folder = path.substringBeforeLast("/${NoteFiles.DIR}/", "").let { if (path.startsWith(NoteFiles.DIR + "/")) "" else it }
-            val name = path.substringAfterLast('/')
-            val dest = (if (folder.isEmpty()) "" else "$folder/") + "${NoteFiles.DIR}/$name"
-            if (!store.exists(dest)) store.writeBytes(dest, data)
-        }
         NotesSync.maybeSync(context, force = true)
+        NotesSync.soon(context)
         NotesWidgets.refresh(context)
         return listOfNotNull(
             context.resources.getQuantityString(R.plurals.nt_imported, added, added),
@@ -177,6 +280,7 @@ object NotesData : PlentyDataSource {
         val path = store.unique(NoteStore.fileName(title))
         store.write(path, body)
         NotesSync.maybeSync(context, force = true)
+        NotesSync.soon(context)
         return context.getString(R.string.nt_imported_one, path.removeSuffix(".md"))
     }
 }

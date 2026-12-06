@@ -2,7 +2,7 @@
 
 ## Problems
 
-None found.
+- Nothing happened after tapping **Settings > Plenty Connect > see**
 Screen: normal, 1080x2400
 
 
@@ -58,126 +58,166 @@ light: tab Tags, tab 3 of 3
 ![light: settings](shots/013-light-settings.png)  
 light: settings
 
-![Settings > Notes folder, Inside Plenty Notes](shots/014-settings-notes-folder-inside-plenty-notes.png)  
-Settings > Notes folder, Inside Plenty Notes
-
-- Settings > Notes folder, Inside Plenty Notes: opened a new screen or dialog
-
-![Settings > Templates](shots/015-settings-templates.png)  
-Settings > Templates
-
-- Settings > Templates: opened a new screen or dialog
-
-![Settings > About Templates](shots/016-settings-about-templates.png)  
-Settings > About Templates
-
-- Settings > About Templates: opened a new screen or dialog
-
-![Settings > Make it yours](shots/017-settings-make-it-yours.png)  
-Settings > Make it yours
-
-- Settings > Make it yours: opened a new screen or dialog
-
-![Settings > Accessibility](shots/018-settings-accessibility.png)  
-Settings > Accessibility
-
-- Settings > Accessibility: opened a new screen or dialog
-
-![Settings > Language and region](shots/019-settings-language-and-region.png)  
-Settings > Language and region
-
-- Settings > Language and region: opened a new screen or dialog
-
-![Settings > Plenty Connect](shots/020-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/014-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Other ways to sync](shots/021-settings-other-ways-to-sync.png)  
-Settings > Other ways to sync
+![Settings > Plenty Connect > Sync now](shots/015-settings-plenty-connect-sync-now.png)  
+Settings > Plenty Connect > Sync now
 
-- Settings > Other ways to sync: opened a new screen or dialog
+- Settings > Plenty Connect > Sync now: opened a new screen or dialog
 
-![Settings > Your data](shots/022-settings-your-data.png)  
-Settings > Your data
+![Settings > Plenty Connect > Sort](shots/016-settings-plenty-connect-sort.png)  
+Settings > Plenty Connect > Sort
 
-- Settings > Your data: opened a new screen or dialog
+- Settings > Plenty Connect > Sort: opened a new screen or dialog
 
-![Settings > Recycle bin](shots/023-settings-recycle-bin.png)  
-Settings > Recycle bin
+![Settings > Plenty Connect > Settings](shots/017-settings-plenty-connect-settings.png)  
+Settings > Plenty Connect > Settings
 
-- Settings > Recycle bin: opened a new screen or dialog
+- Settings > Plenty Connect > Settings: opened a new screen or dialog
 
-![Settings > About Recycle bin](shots/024-settings-about-recycle-bin.png)  
-Settings > About Recycle bin
+![Settings > Plenty Connect > Settings > Plenty Connect](shots/018-settings-plenty-connect-settings-plenty-connect.png)  
+Settings > Plenty Connect > Settings > Plenty Connect
 
-- Settings > About Recycle bin: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Privacy and security](shots/025-settings-privacy-and-security.png)  
-Settings > Privacy and security
+![Settings > Plenty Connect > Settings > Other ways to sync](shots/019-settings-plenty-connect-settings-other-ways-to-sync.png)  
+Settings > Plenty Connect > Settings > Other ways to sync
 
-- Settings > Privacy and security: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Other ways to sync: opened a new screen or dialog
 
-![Settings > Advanced](shots/026-settings-advanced.png)  
-Settings > Advanced
+![Settings > Plenty Connect > Settings > Your data](shots/020-settings-plenty-connect-settings-your-data.png)  
+Settings > Plenty Connect > Settings > Your data
 
-- Settings > Advanced: opened a new screen or dialog
+- Settings > Plenty Connect > Settings > Your data: opened a new screen or dialog
 
-- Settings > Help: opened another app (com.android.chrome)
+![Settings > Plenty Connect > Settings > Backups](shots/021-settings-plenty-connect-settings-backups.png)  
+Settings > Plenty Connect > Settings > Backups
 
-![Settings > About](shots/027-settings-about.png)  
-Settings > About
+- Settings > Plenty Connect > Settings > Backups: opened a new screen or dialog
 
-- Settings > About: opened a new screen or dialog
+![Settings > Plenty Connect > Settings > Recycle bin](shots/022-settings-plenty-connect-settings-recycle-bin.png)  
+Settings > Plenty Connect > Settings > Recycle bin
+
+- Settings > Plenty Connect > Settings > Recycle bin: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Notes folder](shots/023-settings-plenty-connect-settings-notes-folder.png)  
+Settings > Plenty Connect > Settings > Notes folder
+
+- Settings > Plenty Connect > Settings > Notes folder: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Templates](shots/024-settings-plenty-connect-settings-templates.png)  
+Settings > Plenty Connect > Settings > Templates
+
+- Settings > Plenty Connect > Settings > Templates: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Permissions](shots/025-settings-plenty-connect-settings-permissions.png)  
+Settings > Plenty Connect > Settings > Permissions
+
+- Settings > Plenty Connect > Settings > Permissions: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Make it yours](shots/026-settings-plenty-connect-settings-make-it-yours.png)  
+Settings > Plenty Connect > Settings > Make it yours
+
+- Settings > Plenty Connect > Settings > Make it yours: opened a new screen or dialog
+
+- Settings > Plenty Connect > Settings > Accessibility: opened another app (com.google.android.apps.nexuslauncher)
+
+![Settings > Plenty Connect > Settings > Language and region](shots/027-settings-plenty-connect-settings-language-and-region.png)  
+Settings > Plenty Connect > Settings > Language and region
+
+- Settings > Plenty Connect > Settings > Language and region: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Format](shots/028-settings-plenty-connect-settings-format.png)  
+Settings > Plenty Connect > Settings > Format
+
+- Settings > Plenty Connect > Settings > Format: opened a new screen or dialog
+
+![Settings > Plenty Connect > Settings > Privacy and security](shots/029-settings-plenty-connect-settings-privacy-and-security.png)  
+Settings > Plenty Connect > Settings > Privacy and security
+
+- Settings > Plenty Connect > Settings > Privacy and security: opened a new screen or dialog
+
+- Settings > Plenty Connect > Settings > Help: opened another app (com.android.chrome)
+
+![Settings > Plenty Connect > Settings > About](shots/030-settings-plenty-connect-settings-about.png)  
+Settings > Plenty Connect > Settings > About
+
+- Settings > Plenty Connect > Settings > About: opened a new screen or dialog
+
+- Settings > Plenty Connect > see: **nothing happened**
+
+![Settings > Plenty Connect > New note](shots/031-settings-plenty-connect-new-note.png)  
+Settings > Plenty Connect > New note
+
+- Settings > Plenty Connect > New note: opened a new screen or dialog
+
+![Settings > Plenty Connect > Notes, tab 1 of 3](shots/032-settings-plenty-connect-notes-tab-1-of-3.png)  
+Settings > Plenty Connect > Notes, tab 1 of 3
+
+- Settings > Plenty Connect > Notes, tab 1 of 3: opened a new screen or dialog
+
+![Settings > Plenty Connect > Folders, tab 2 of 3](shots/033-settings-plenty-connect-folders-tab-2-of-3.png)  
+Settings > Plenty Connect > Folders, tab 2 of 3
+
+- Settings > Plenty Connect > Folders, tab 2 of 3: opened a new screen or dialog
+
+![Settings > Plenty Connect > Tags, tab 3 of 3](shots/034-settings-plenty-connect-tags-tab-3-of-3.png)  
+Settings > Plenty Connect > Tags, tab 3 of 3
+
+- Settings > Plenty Connect > Tags, tab 3 of 3: opened a new screen or dialog
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_AUzk6jxj.", "removed", null], ["Work phone", "dev_yrBLXTqS.", "on", null], ["Google sdk_gphone64_x86_64", "dev_uaozqp-h.", "on", null]], "records": {"notes": {"dev_uaozqp-h.": 1, "dev_yrBLXTqS.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:3NRZktn11vNLGKZBmF-TG1882FReM0ZrgU7SBhB8jz45HyS87A", "dev_CWEvoZBO.", "removed", null], ["s1:6jhPigCYDNWoeWzE7ffgAX97ULPHKgPrJhseMQ0-qvx91WaOnh8", "dev_yWl_uNry.", "on", null], ["s1:60w12mPbl1brTaQU7J192EpKk5oCOJjJAfqhGybZhjV2EVcsFq-0lYhbPbivYP_Zj7LSo8XL", "dev_f3pLwaIE.", "on", null]], "records": {"notes": {"dev_f3pLwaIE.": 1, "dev_yWl_uNry.": 1}}}
 
-![reinstalled: first open 1](shots/028-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/035-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/029-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/036-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/030-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/037-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/031-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/038-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-![reinstalled: first open 4](shots/032-reinstalled-first-open-4.png)  
+![reinstalled: first open 4](shots/039-reinstalled-first-open-4.png)  
 reinstalled: first open 4
 
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_AUzk6jxj.", "removed", null], ["Work phone", "dev_yrBLXTqS.", "on", null], ["Google sdk_gphone64_x86_64", "dev_uaozqp-h.", "removed", "dev_ReVD2tWi5e0I"], ["Google sdk_gphone64_x86_64", "dev_ReVD2tWi.", "on", null]], "records": {"notes": {"dev_ReVD2tWi.": 1, "dev_yrBLXTqS.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:3NRZktn11vNLGKZBmF-TG1882FReM0ZrgU7SBhB8jz45HyS87A", "dev_CWEvoZBO.", "removed", null], ["s1:6jhPigCYDNWoeWzE7ffgAX97ULPHKgPrJhseMQ0-qvx91WaOnh8", "dev_yWl_uNry.", "on", null], ["s1:60w12mPbl1brTaQU7J192EpKk5oCOJjJAfqhGybZhjV2EVcsFq-0lYhbPbivYP_Zj7LSo8XL", "dev_f3pLwaIE.", "removed", "dev_cXFrThvSncrR"], ["s1:60w12mPbl1brTaQU7J192EpKk5oCOJjJAfqhGybZhjV2EVcsFq-0lYhbPbivYP_Zj7LSo8XL", "dev_cXFrThvS.", "on", null]], "records": {"notes": {"dev_cXFrThvS.": 1, "dev_yWl_uNry.": 1}}}
 
-![reinstalled: main screen](shots/033-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/040-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/034-plenty-connect-page.png)  
+![Plenty Connect page](shots/041-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/035-left-plenty-connect.png)  
+![left Plenty Connect](shots/042-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["Old Pixel", "dev_AUzk6jxj.", "removed", null], ["Work phone", "dev_yrBLXTqS.", "on", null], ["Google sdk_gphone64_x86_64", "dev_uaozqp-h.", "removed", "dev_ReVD2tWi5e0I"], ["Google sdk_gphone64_x86_64", "dev_ReVD2tWi.", "on", null]], "records": {"notes": {"dev_ReVD2tWi.": 1, "dev_yrBLXTqS.": 1}}}
+- left and joined again: {"devices": [["s1:3NRZktn11vNLGKZBmF-TG1882FReM0ZrgU7SBhB8jz45HyS87A", "dev_CWEvoZBO.", "removed", null], ["s1:6jhPigCYDNWoeWzE7ffgAX97ULPHKgPrJhseMQ0-qvx91WaOnh8", "dev_yWl_uNry.", "on", null], ["s1:60w12mPbl1brTaQU7J192EpKk5oCOJjJAfqhGybZhjV2EVcsFq-0lYhbPbivYP_Zj7LSo8XL", "dev_f3pLwaIE.", "removed", "dev_cXFrThvSncrR"], ["s1:60w12mPbl1brTaQU7J192EpKk5oCOJjJAfqhGybZhjV2EVcsFq-0lYhbPbivYP_Zj7LSo8XL", "dev_cXFrThvS.", "on", null]], "records": {"notes": {"dev_cXFrThvS.": 1, "dev_yWl_uNry.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
 - Sam: shares a calendar (Sam's footy), a note (Holiday ideas) and a list (Camping gear) with Declan, can edit;
   keeps a diary note and a text to himself (Declan must not see them).
 - The household: Family calendar (with Dinner at Nan's), School terms (a calendar link, from the server),
-  Groceries list, a Wi-Fi note (view only), Aunty May (a family contact), a library card in Wallet.
+  Groceries shopping list, a Wi-Fi note (view only), Aunty May (a family contact), a library card in Wallet.
 - Declan's old phone (removed from the server): one of each thing for every app, "From your old phone (…)". They must come back.
 - Declan's work phone (still on the server): one of each, "From your other phone (…)". They stay that phone's.
-- Recordings (with their audio): one from the old phone, one from the work phone, and "Sam's voice memo" shared with Declan, view only.
+- Recordings (with their audio): from the old phone, a plain one, a WAV meeting with a description, transcript and markers, a FLAC
+  song idea and a 41 MB WAV lecture (sent in pieces); one from the work phone; and "Sam's voice memo" shared with Declan, view only.
 - Recipes: a meal on the plan with each recipe. Warranty: a warranty. Plants: a home with a plant in it. Files: Declan's settings with two clouds, from the old phone.
 - Talk: a contact, a call and a text from each phone (and the same for Contacts, Phone and Messages on their own).
 
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.16.0 on port 8787, data in /tmp/household-WmHeWA
+Plenty Connect 0.20.0 on port 8787, data in /tmp/household-Samu9Q
 ```

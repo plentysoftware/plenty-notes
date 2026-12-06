@@ -13,7 +13,6 @@ Markdown notes in a folder you pick, with folders, tags, templates, locked notes
 - The server's reasons in plain words, per note.
 - Phone-to-phone sync sends a few notes at a time; a note too big to send stays here and the page says which one.
 - "Keep a copy on Plenty Connect" travels with settings; this phone's own settings stay here.
-- Move to a new phone over Wi-Fi works (network config allows plain http, checked to your own network only).
 
 ## Held (waiting for Declan's go)
 

@@ -206,9 +206,9 @@ class NotesActivity : NotesBaseActivity() {
 
     /** Once a day: photos no note uses any more, after 30 days (see [NoteFiles.tidy]). */
     private fun tidyNow() {
-        val last = prefs.getLong("tidied", 0)
+        val last = prefs.getLong("last_tidied", 0)
         if (System.currentTimeMillis() - last < 24 * 3600_000L) return
-        prefs.edit().putLong("tidied", System.currentTimeMillis()).apply()
+        prefs.edit().putLong("last_tidied", System.currentTimeMillis()).remove("tidied").apply()
         ensureBackgroundThread {
             try {
                 NoteFiles.tidy(store)

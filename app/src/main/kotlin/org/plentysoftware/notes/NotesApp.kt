@@ -7,7 +7,11 @@ class NotesApp : org.fossify.commons.FossifyApp() {
         // Notes keeps its recycle bin in the notes folder (".trash"), so the shared bin buttons use that one
         org.plentysoftware.bin.PlentyBin.opener = { a -> NotesBin.show(a) { (a as? NotesActivity)?.reload() } }
         org.plentysoftware.bin.PlentyBin.emptier = { c -> NoteStore(c).emptyTrash() }
-        // Settings > Move your data
+        // Notes' own settings files (sort and view, pins; backups' schedule) go in settings files, Choose what to export
+        // and Move with the shared ones. This phone's own (the folders picked, widgets, sharing, sync state) don't.
+        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_notes")
+        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_notes_backup")
+        // Settings > Your data
         org.plentysoftware.share.PlentyData.app = NotesData
         // Plenty Connect: background sync at the phone's interval (the same for every Plenty app), soon after changes
         org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> NotesSync.maybeSync(c, force, done) }

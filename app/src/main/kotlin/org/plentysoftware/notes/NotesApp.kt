@@ -9,8 +9,15 @@ class NotesApp : org.fossify.commons.FossifyApp() {
         org.plentysoftware.bin.PlentyBin.emptier = { c -> NoteStore(c).emptyTrash() }
         // Notes' own settings files (sort and view, pins; backups' schedule) go in settings files, Choose what to export
         // and Move with the shared ones. This phone's own (the folders picked, widgets, sharing, sync state) don't.
-        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_notes")
-        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_notes_backup")
+        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_notes", defaults = mapOf(
+            "sort" to "recent", "view" to "list", "pinned" to emptySet<String>(),
+        ))
+        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_notes_backup", defaults = mapOf("daily" to false, "server" to true))
+        // only the sorts and views Notes has come in from a file
+        org.plentysoftware.settings.PlentySettingsRules.appTextRules = org.plentysoftware.settings.PlentySettingsRules.appTextRules + mapOf(
+            "sort" to { v: String -> v in setOf("recent", "oldest", "made", "az", "za") },
+            "view" to { v: String -> v in setOf("list", "compact", "grid") },
+        )
         // Settings > Your data
         org.plentysoftware.share.PlentyData.app = NotesData
         // Plenty Connect: background sync at the phone's interval (the same for every Plenty app), soon after changes

@@ -59,6 +59,12 @@
     <string name="ns_folder_note">Folders inside it are your note folders. Syncthing or Nextcloud can keep a folder like this in step with a computer.</string>
     <string name="ns_folder_set">Notes folder changed</string>
     <string name="ns_sync_notes">Notes</string>
+    <!-- a note the Plenty Connect server didn't keep: its name, then the server's reason in plain words -->
+    <string name="ns_not_kept_one">Not synced: “%1$s”. %2$s</string>
+    <string name="ns_not_kept_more">Not synced: “%1$s” and %2$d more. %3$s</string>
+    <!-- a note too big to go to your other phone (it stays on this phone until it's smaller) -->
+    <string name="ns_too_big_for_phone_one">“%1$s” is too big to sync with your other phone, so it stays on this phone only. Split it into smaller notes to sync it.</string>
+    <string name="ns_too_big_for_phone_more">“%1$s” and %2$d more are too big to sync with your other phone, so they stay on this phone only. Split them into smaller notes to sync them.</string>
 
     <!-- Backups -->
     <string name="nb_backups">Backups</string>

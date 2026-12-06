@@ -2,6 +2,7 @@ package org.plentysoftware.notes
 
 import android.content.Context
 import org.plentysoftware.connect.Connect
+import org.plentysoftware.connect.ConnectProblem
 import org.plentysoftware.connect.ConnectProtocol
 import org.plentysoftware.connect.ConnectPull
 import org.plentysoftware.connect.ConnectPush
@@ -99,17 +100,19 @@ object NotesSync {
         }
         ensureBackgroundThread {
             val problem = try {
+                // notes the server didn't keep, and why (too big, your space is full...): said on the Plenty Connect page
+                val notKept = ArrayList<NotKept>()
                 if (Connect.sends(app, NOTES)) {
                     val store = NoteStore(app)
                     // your own notes from an old install (a reinstall, the new app ID) or an old phone, back here first
                     ConnectRestore.run(app, client, Restore(app, store))
-                    shared(app, store)
-                    pushOwn(app, store)
+                    shared(app, store, notKept)
+                    pushOwn(app, store, notKept)
                 }
                 Connect.setLastSync(app, System.currentTimeMillis())
                 // notes that came down show on the home screen too
                 NotesWidgets.refresh(app)
-                null
+                notKeptWords(app, notKept)
             } catch (e: Exception) {
                 e.message ?: e.javaClass.simpleName
             } finally {
@@ -119,6 +122,32 @@ object NotesSync {
             done?.invoke(problem)
         }
     }
+
+    /** A note (or folder, or template) the server didn't keep: its name here and the server's reason. */
+    internal class NotKept(val name: String, val problem: ConnectProblem)
+
+    /**
+     * What the server didn't keep, in plain words for the Plenty Connect page, or null when it kept everything:
+     * "Not synced: “Trip”. This is too big to keep on your Plenty Connect server." (or "“Trip” and 2 more").
+     */
+    internal fun notKeptWords(context: Context, notKept: List<NotKept>): String? = notKeptWords(notKept,
+        one = { name, why -> context.getString(R.string.ns_not_kept_one, name, why) },
+        more = { name, others, why -> context.getString(R.string.ns_not_kept_more, name, others, why) },
+    )
+
+    /** [one]: (name, why). [more]: (a name, how many others, why), with the reason most of them share. */
+    internal fun notKeptWords(notKept: List<NotKept>, one: (String, String) -> String, more: (String, Int, String) -> String): String? {
+        if (notKept.isEmpty()) return null
+        if (notKept.size == 1) return one(notKept[0].name, notKept[0].problem.words)
+        val first = notKept.groupBy { it.problem.code }.maxBy { it.value.size }.value.first()
+        return more(first.name, notKept.size - 1, first.problem.words)
+    }
+
+    /** A record's name for people: a note's or template's title, a folder's name. */
+    private fun nameOf(data: JsonObject?, fallback: String): String =
+        (data?.get("title") ?: data?.get("name"))?.let { (it as? JsonPrimitive)?.contentOrNull }?.takeIf { it.isNotBlank() }
+            ?: (data?.get("path") as? JsonPrimitive)?.contentOrNull?.substringAfterLast('/')?.removeSuffix(".md")?.removeSuffix(".txt")?.takeIf { it.isNotBlank() }
+            ?: fallback
 
     /**
      * Something changed here: Plenty Connect soon, and your other phone (Other ways to sync) if one is paired.
@@ -242,7 +271,7 @@ object NotesSync {
     }
 
     /** Your own notes, the folders you've shared and your templates, each shared its own way. */
-    private fun pushOwn(context: Context, store: NoteStore) {
+    private fun pushOwn(context: Context, store: NoteStore, notKept: MutableList<NotKept>) {
         val client = Connect.client(context)
         val prefix = (client.deviceId ?: return).take(12) + "."
         val shared = load(context)
@@ -302,7 +331,8 @@ object NotesSync {
             shares[id] = Sharing.PRIVATE
             notNotes.add(id)
         }
-        ConnectPush(context, client).push(NOTES, records) { shares[it] ?: Sharing.PRIVATE }
+        val result = ConnectPush(context, client).push(NOTES, records) { shares[it] ?: Sharing.PRIVATE }
+        result.problems.forEach { p -> notKept.add(NotKept(nameOf(records[p.localId], p.localId), p)) }
         // what each of yours said when it went up, so a change someone else makes to it can come back down
         saveSent(context, records.filterKeys { it !in notNotes }.map { (id, d) -> prefix + id to hash(d["text"]?.jsonPrimitive?.contentOrNull.orEmpty()) }.toMap())
     }
@@ -326,6 +356,9 @@ object NotesSync {
     }
 
     private const val HAD_FILES = "had_files"
+
+    /** Refusals that are how sharing works (a view only note put back), not problems to tell anyone about. */
+    private val QUIET = setOf(ConnectProblem.VIEW_ONLY, ConnectProblem.NOT_OWNER, "conflict")
 
     /**
      * The server's name for a note's record, for its old versions: someone else's (shared with you) or your own
@@ -502,7 +535,7 @@ object NotesSync {
     }
 
     /** What's shared with you: what changed on the server comes down, then what changed here goes up. */
-    private fun shared(context: Context, store: NoteStore) {
+    private fun shared(context: Context, store: NoteStore, notKept: MutableList<NotKept>) {
         val client = Connect.client(context)
         val me = client.personId
         try {
@@ -700,10 +733,14 @@ object NotesSync {
                     share = r["share"]?.jsonPrimitive?.contentOrNull ?: s.share,
                     data = (changes[i]["data"] as? JsonObject)?.toString() ?: s.data,
                 )
-                // refused (view only, or not yours to delete): the server's copy comes back next time
+                // refused (view only, or not yours to delete): the server's copy comes back next time. A change it
+                // couldn't keep for another reason (too big, your space is full) is said on the Plenty Connect page.
                 else -> {
                     if (s.rev == 0L) shared.remove(id) else shared[id] = s.copy(hash = "")
                     ConnectPull(context, client, PULL).reset()
+                    ConnectProblem.of(r, id, NOTES, "")?.takeIf { it.code !in QUIET }?.let { p ->
+                        notKept.add(NotKept(nameOf(changes[i]["data"] as? JsonObject, s.path.substringAfterLast('/').removeSuffix(".md").removeSuffix(".txt")), p))
+                    }
                 }
             }
         }

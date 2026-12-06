@@ -77,6 +77,11 @@ class NotesSettingsActivity : NotesBaseActivity() {
             },
             redraw = { screen.draw() },
         )
+        // Sync with your other phone: the family's page, with a word about notes too big to go (they stay here)
+        PHONE_SYNC -> SharedPages.shared(this, id) { screen.draw() }?.let { p ->
+            val big = NotesPhoneSync.tooBigWords(this) ?: return@let p
+            SettingsPage(p.id, p.title, p.icon, p.description, listOf(SettingsSection(null, listOf(SettingsRow.Note(big)))) + p.sections, p.shape)
+        }
         else -> SharedPages.shared(this, id) { screen.draw() }
     }
 
@@ -265,6 +270,8 @@ class NotesSettingsActivity : NotesBaseActivity() {
         const val FOLDER = "folder"
         /** Your data's id before 0.20.0 (it's the family's page now). */
         const val DATA = "notes_data"
+        /** The shared Sync with your other phone page's id (the shared sync pages' PHONE). */
+        private const val PHONE_SYNC = "plenty_other_sync_phone"
         private const val REPO = "https://github.com/plentysoftware/plenty-notes"
     }
 }

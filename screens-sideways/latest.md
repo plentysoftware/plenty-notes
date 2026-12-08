@@ -1,15 +1,16 @@
 # screens-sideways: success
 
-- commit: bdab359b19f104fe083f3ddb2426db278718e0cf
+- commit: fba2a6898d2f028dcf7c438e838a8558dcb9ef27
 - ref: main
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/47693876466
-- time: 2026-12-07T00:12:44Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/48148051400
+- time: 2026-12-08T22:58:55Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+- Settings > Backups > Back up now, Never: changed something on the page
 - Settings > Backups > About Back up now: opened a dialog
 - Settings > Backups > Back up every day: changed something on the page
 - Settings > Backups > About Back up every day: opened a dialog
@@ -51,8 +52,7 @@
 - Settings > Make it yours > About New note: opened a dialog
 - Settings > Make it yours > A note, Add: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Make it yours > About A note: opened a dialog
-- Settings > Make it yours > Pinned notes, Add: **nothing happened**
-- Settings > Make it yours > About Pinned notes: opened a dialog
+- Settings > Make it yours > Pinned notes, Add: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Accessibility: opened a new screen
 - Settings > Accessibility > Bold text: changed something on the page
 - Settings > Accessibility > About Bold text: opened a dialog
@@ -84,7 +84,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/06/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -99,7 +99,7 @@
 - Settings > Privacy and security > About Close open locked notes: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.1 (19): changed something on the page
+- Settings > About > Version, 0.20.3 (20): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > What's new: opened another app (com.android.chrome)
@@ -129,5 +129,5 @@
 
 ## The icon on the home screen
 
-3 problems
+2 problems
 ```

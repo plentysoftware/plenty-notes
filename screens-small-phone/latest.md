@@ -1,32 +1,15 @@
 # screens-small-phone: success
 
-- commit: bdab359b19f104fe083f3ddb2426db278718e0cf
+- commit: fba2a6898d2f028dcf7c438e838a8558dcb9ef27
 - ref: main
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/47693876466
-- time: 2026-12-06T23:46:36Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/48148051400
+- time: 2026-12-08T21:48:09Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Plenty Connect > Paste a join link: opened a dialog
-- Settings > Other ways to sync: opened a new screen
-- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
-- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
-- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
-- Settings > Other ways to sync > About Sync through a folder: opened a dialog
-- Settings > Your data: opened a new screen
-- Settings > Your data > Choose what to export: opened a dialog
-- Settings > Your data > About Choose what to export: opened a dialog
-- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
-- Settings > Your data > About Choose what to import: opened a dialog
-- Settings > Your data > Move to a new phone: opened a new screen
-- Settings > Your data > About Move to a new phone: opened a dialog
-- Settings > Your data > Bring in notes: opened another app (com.google.android.documentsui)
-- Settings > Your data > About Bring in notes: opened a dialog
-- Settings > Your data > What's stored: opened a dialog
-- Settings > Your data > About What's stored: opened a dialog
 - Settings > Backups: opened a new screen
 - Settings > Backups > Back up now, Never: changed something on the page
 - Settings > Backups > About Back up now: opened a dialog
@@ -68,7 +51,24 @@
 - Settings > Make it yours > New note, Add: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Make it yours > About New note: opened a dialog
 - Settings > Make it yours > A note, Add: opened another app (com.google.android.apps.nexuslauncher)
-- Settings > Accessibility: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Accessibility: opened a new screen
+- Settings > Accessibility > Bold text: changed something on the page
+- Settings > Accessibility > About Bold text: opened a dialog
+- Settings > Accessibility > High contrast: changed something on the page
+- Settings > Accessibility > About High contrast: opened a dialog
+- Settings > Accessibility > Easier reading spacing: changed something on the page
+- Settings > Accessibility > About Easier reading spacing: opened a dialog
+- Settings > Accessibility > Show ticks on switches: changed something on the page
+- Settings > Accessibility > About Show ticks on switches: opened a dialog
+- Settings > Accessibility > Bigger buttons: changed something on the page
+- Settings > Accessibility > About Bigger buttons: opened a dialog
+- Settings > Accessibility > No swiping: changed something on the page
+- Settings > Accessibility > About No swiping: opened a dialog
+- Settings > Accessibility > Less motion: changed something on the page
+- Settings > Accessibility > About Less motion: opened a dialog
+- Settings > Accessibility > Messages stay longer: changed something on the page
+- Settings > Accessibility > About Messages stay longer: opened a dialog
+- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
 - Settings > Language and region: opened a new screen
 - Settings > Language and region > Language, English: opened a dialog
 - Settings > Language and region > About Language: opened a dialog
@@ -82,7 +82,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/06/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -95,12 +95,12 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Privacy and security > Close open locked notes: opened a dialog
 - Settings > Privacy and security > About Close open locked notes: opened a dialog
-- Settings > Help: opened a web page in the browser
+- Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.1 (19): changed something on the page
+- Settings > About > Version, 0.20.3 (20): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
-- Settings > About > What's new: opened a web page in the browser
+- Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
 

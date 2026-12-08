@@ -515,10 +515,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/06/2026](shots/103-settings-format-date-format-region-default-12-06-2026.png)  
-Settings > Format > Date format, Region default: 12/06/2026
+![Settings > Format > Date format, Region default: 12/08/2026](shots/103-settings-format-date-format-region-default-12-08-2026.png)  
+Settings > Format > Date format, Region default: 12/08/2026
 
-- Settings > Format > Date format, Region default: 12/06/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/104-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -587,10 +587,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.1 (19): changed something on the page
+- Settings > About > Version, 0.20.3 (20): changed something on the page
 
-![Settings > About > Version, 0.20.1 (19) (changed)](shots/117-settings-about-version-0-20-1-19-changed.png)  
-Settings > About > Version, 0.20.1 (19) (changed)
+![Settings > About > Version, 0.20.3 (20) (changed)](shots/117-settings-about-version-0-20-3-20-changed.png)  
+Settings > About > Version, 0.20.3 (20) (changed)
 
 ![Settings > About > About Version](shots/118-settings-about-about-version.png)  
 Settings > About > About Version

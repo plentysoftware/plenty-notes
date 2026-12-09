@@ -594,10 +594,10 @@ Settings > Language and region > Format > About Currency
 
 - Settings > Language and region > Format > About Currency: opened a dialog
 
-![Settings > Language and region > Format > Date format, Region default: 12/08/2026](shots/116-settings-language-and-region-format-date-format-region-defau.png)  
-Settings > Language and region > Format > Date format, Region default: 12/08/2026
+![Settings > Language and region > Format > Date format, Region default: 12/09/2026](shots/116-settings-language-and-region-format-date-format-region-defau.png)  
+Settings > Language and region > Format > Date format, Region default: 12/09/2026
 
-- Settings > Language and region > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/09/2026: opened a dialog
 
 ![Settings > Language and region > Format > About Date format](shots/117-settings-language-and-region-format-about-date-format.png)  
 Settings > Language and region > Format > About Date format
@@ -659,10 +659,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/08/2026](shots/129-settings-format-date-format-region-default-12-08-2026.png)  
-Settings > Format > Date format, Region default: 12/08/2026
+![Settings > Format > Date format, Region default: 12/09/2026](shots/129-settings-format-date-format-region-default-12-09-2026.png)  
+Settings > Format > Date format, Region default: 12/09/2026
 
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/130-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -731,10 +731,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.3 (20): changed something on the page
+- Settings > About > Version, 0.20.4 (21): changed something on the page
 
-![Settings > About > Version, 0.20.3 (20) (changed)](shots/143-settings-about-version-0-20-3-20-changed.png)  
-Settings > About > Version, 0.20.3 (20) (changed)
+![Settings > About > Version, 0.20.4 (21) (changed)](shots/143-settings-about-version-0-20-4-21-changed.png)  
+Settings > About > Version, 0.20.4 (21) (changed)
 
 ![Settings > About > About Version](shots/144-settings-about-about-version.png)  
 Settings > About > About Version
@@ -743,11 +743,18 @@ Settings > About > About Version
 
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 
+- Settings > About > Privacy: opened another app (com.android.chrome)
+
+![Settings > About > About Privacy](shots/145-settings-about-about-privacy.png)  
+Settings > About > About Privacy
+
+- Settings > About > About Privacy: opened a dialog
+
 - Settings > About > What's new: opened another app (com.android.chrome)
 
 - Settings > About > Fossify: opened another app (com.android.chrome)
 
-![Settings > About > About Fossify](shots/145-settings-about-about-fossify.png)  
+![Settings > About > About Fossify](shots/146-settings-about-about-fossify.png)  
 Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
@@ -756,38 +763,38 @@ Settings > About > About Fossify
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:5Vnmjabdi1qRSqklUE2EwARXDxrQr_dnK_oxZ8JPbxgkV_ciLw", "dev_tUdW-rp6.", "removed", null], ["s1:FOuRNPJAgByAkZiHI7s4quHaay95I94ZkCuaGvRpW5NprmTGqgo", "dev_ksKq3Cal.", "on", null], ["s1:di2GruthwklePpBDGp34XmxUbqhzcnza6KtlTSu18MmZuDX0sfLa7fe6mHH_v4wmHx5_XG5W", "dev_FJe7SOI1.", "on", null]], "records": {"notes": {"dev_FJe7SOI1.": 6, "dev_ksKq3Cal.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:KfLIJYhu13A7mwr2qT1WRexcix-zFlw-tMJGE5kA8jw-kDp_Jw", "dev_DdOFV3nv.", "removed", null], ["s1:3wufp9mCq1ynouyXhlO2ZEh94oFm8o8Sp_zNhC0qULguH4CTAnU", "dev_J290GY9M.", "on", null], ["s1:3qYK9KVVZB3KLQqnl-5XvuHhLGUO8s8q0RyXVvsM26ytvuVOhjeLGUOzfkvaKjJd7oboG4XD", "dev_enrx-37u.", "on", null]], "records": {"notes": {"dev_J290GY9M.": 1, "dev_enrx-37u.": 6}}}
 
-![reinstalled: first open 1](shots/146-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/147-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/147-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/148-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/148-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/149-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/149-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/150-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-![reinstalled: first open 4](shots/150-reinstalled-first-open-4.png)  
+![reinstalled: first open 4](shots/151-reinstalled-first-open-4.png)  
 reinstalled: first open 4
 
-- uninstalled and installed again: {"devices": [["s1:5Vnmjabdi1qRSqklUE2EwARXDxrQr_dnK_oxZ8JPbxgkV_ciLw", "dev_tUdW-rp6.", "removed", null], ["s1:FOuRNPJAgByAkZiHI7s4quHaay95I94ZkCuaGvRpW5NprmTGqgo", "dev_ksKq3Cal.", "on", null], ["s1:di2GruthwklePpBDGp34XmxUbqhzcnza6KtlTSu18MmZuDX0sfLa7fe6mHH_v4wmHx5_XG5W", "dev_FJe7SOI1.", "removed", "dev_NDgw1L0LMYgf"], ["s1:di2GruthwklePpBDGp34XmxUbqhzcnza6KtlTSu18MmZuDX0sfLa7fe6mHH_v4wmHx5_XG5W", "dev_NDgw1L0L.", "on", null]], "records": {"notes": {"dev_NDgw1L0L.": 6, "dev_ksKq3Cal.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:KfLIJYhu13A7mwr2qT1WRexcix-zFlw-tMJGE5kA8jw-kDp_Jw", "dev_DdOFV3nv.", "removed", null], ["s1:3wufp9mCq1ynouyXhlO2ZEh94oFm8o8Sp_zNhC0qULguH4CTAnU", "dev_J290GY9M.", "on", null], ["s1:3qYK9KVVZB3KLQqnl-5XvuHhLGUO8s8q0RyXVvsM26ytvuVOhjeLGUOzfkvaKjJd7oboG4XD", "dev_enrx-37u.", "removed", "dev_g6FWNtL4W1tl"], ["s1:3qYK9KVVZB3KLQqnl-5XvuHhLGUO8s8q0RyXVvsM26ytvuVOhjeLGUOzfkvaKjJd7oboG4XD", "dev_g6FWNtL4.", "on", null]], "records": {"notes": {"dev_J290GY9M.": 1, "dev_g6FWNtL4.": 6}}}
 
-![reinstalled: main screen](shots/151-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/152-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/152-plenty-connect-page.png)  
+![Plenty Connect page](shots/153-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/153-left-plenty-connect.png)  
+![left Plenty Connect](shots/154-left-plenty-connect.png)  
 left Plenty Connect
 
-![join screen](shots/154-join-screen.png)  
+![join screen](shots/155-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:5Vnmjabdi1qRSqklUE2EwARXDxrQr_dnK_oxZ8JPbxgkV_ciLw", "dev_tUdW-rp6.", "removed", null], ["s1:FOuRNPJAgByAkZiHI7s4quHaay95I94ZkCuaGvRpW5NprmTGqgo", "dev_ksKq3Cal.", "on", null], ["s1:di2GruthwklePpBDGp34XmxUbqhzcnza6KtlTSu18MmZuDX0sfLa7fe6mHH_v4wmHx5_XG5W", "dev_FJe7SOI1.", "removed", "dev_NDgw1L0LMYgf"], ["s1:di2GruthwklePpBDGp34XmxUbqhzcnza6KtlTSu18MmZuDX0sfLa7fe6mHH_v4wmHx5_XG5W", "dev_NDgw1L0L.", "on", null]], "records": {"notes": {"dev_NDgw1L0L.": 6, "dev_ksKq3Cal.": 1}}}
+- left and joined again: {"devices": [["s1:KfLIJYhu13A7mwr2qT1WRexcix-zFlw-tMJGE5kA8jw-kDp_Jw", "dev_DdOFV3nv.", "removed", null], ["s1:3wufp9mCq1ynouyXhlO2ZEh94oFm8o8Sp_zNhC0qULguH4CTAnU", "dev_J290GY9M.", "on", null], ["s1:3qYK9KVVZB3KLQqnl-5XvuHhLGUO8s8q0RyXVvsM26ytvuVOhjeLGUOzfkvaKjJd7oboG4XD", "dev_enrx-37u.", "removed", "dev_g6FWNtL4W1tl"], ["s1:3qYK9KVVZB3KLQqnl-5XvuHhLGUO8s8q0RyXVvsM26ytvuVOhjeLGUOzfkvaKjJd7oboG4XD", "dev_g6FWNtL4.", "on", null]], "records": {"notes": {"dev_J290GY9M.": 1, "dev_g6FWNtL4.": 6}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -805,5 +812,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.3 on port 8787, data in /tmp/household-4QXskl
+Plenty Connect 0.21.3 on port 8787, data in /tmp/household-yTh4Th
 ```

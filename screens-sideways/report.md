@@ -494,10 +494,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/08/2026](shots/097-settings-format-date-format-region-default-12-08-2026.png)  
-Settings > Format > Date format, Region default: 12/08/2026
+![Settings > Format > Date format, Region default: 12/09/2026](shots/097-settings-format-date-format-region-default-12-09-2026.png)  
+Settings > Format > Date format, Region default: 12/09/2026
 
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/098-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -566,10 +566,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.3 (20): changed something on the page
+- Settings > About > Version, 0.20.4 (21): changed something on the page
 
-![Settings > About > Version, 0.20.3 (20) (changed)](shots/111-settings-about-version-0-20-3-20-changed.png)  
-Settings > About > Version, 0.20.3 (20) (changed)
+![Settings > About > Version, 0.20.4 (21) (changed)](shots/111-settings-about-version-0-20-4-21-changed.png)  
+Settings > About > Version, 0.20.4 (21) (changed)
 
 ![Settings > About > About Version](shots/112-settings-about-about-version.png)  
 Settings > About > About Version
@@ -578,11 +578,18 @@ Settings > About > About Version
 
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 
+- Settings > About > Privacy: opened another app (com.android.chrome)
+
+![Settings > About > About Privacy](shots/113-settings-about-about-privacy.png)  
+Settings > About > About Privacy
+
+- Settings > About > About Privacy: opened a dialog
+
 - Settings > About > What's new: opened another app (com.android.chrome)
 
 - Settings > About > Fossify: opened another app (com.android.chrome)
 
-![Settings > About > About Fossify](shots/113-settings-about-about-fossify.png)  
+![Settings > About > About Fossify](shots/114-settings-about-about-fossify.png)  
 Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
@@ -591,116 +598,116 @@ Settings > About > About Fossify
 ## dark (true black)
 
 
-![dark (true black): first open 1](shots/114-dark-true-black-first-open-1.png)  
+![dark (true black): first open 1](shots/115-dark-true-black-first-open-1.png)  
 dark (true black): first open 1
 
-![dark (true black): first open 2](shots/115-dark-true-black-first-open-2.png)  
+![dark (true black): first open 2](shots/116-dark-true-black-first-open-2.png)  
 dark (true black): first open 2
 
-![dark (true black): first open 3](shots/116-dark-true-black-first-open-3.png)  
+![dark (true black): first open 3](shots/117-dark-true-black-first-open-3.png)  
 dark (true black): first open 3
 
-![dark (true black): first open 4](shots/117-dark-true-black-first-open-4.png)  
+![dark (true black): first open 4](shots/118-dark-true-black-first-open-4.png)  
 dark (true black): first open 4
 
 - test data from tools/screens-seed.sh: added
 
-![dark (true black): main screen](shots/118-dark-true-black-main-screen.png)  
+![dark (true black): main screen](shots/119-dark-true-black-main-screen.png)  
 dark (true black): main screen
 
-![dark (true black): main screen: Meeting notes. Agenda · Budget · Roster for December. Work. just now](shots/119-dark-true-black-main-screen-meeting-notes-agenda-budget-rost.png)  
+![dark (true black): main screen: Meeting notes. Agenda · Budget · Roster for December. Work. just now](shots/120-dark-true-black-main-screen-meeting-notes-agenda-budget-rost.png)  
 dark (true black): main screen: Meeting notes. Agenda · Budget · Roster for December. Work. just now
 
 - dark (true black): main screen: opened Meeting notes. Agenda · Budget · Roster for December. Work. just now
 
-![dark (true black): main screen: Meeting notes. Agenda · Budget · Roster for December. Work. just now > Show formatted (changed)](shots/120-dark-true-black-main-screen-meeting-notes-agenda-budget-rost.png)  
+![dark (true black): main screen: Meeting notes. Agenda · Budget · Roster for December. Work. just now > Show formatted (changed)](shots/121-dark-true-black-main-screen-meeting-notes-agenda-budget-rost.png)  
 dark (true black): main screen: Meeting notes. Agenda · Budget · Roster for December. Work. just now > Show formatted (changed)
 
-![dark (true black): tab All](shots/121-dark-true-black-tab-all.png)  
+![dark (true black): tab All](shots/122-dark-true-black-tab-all.png)  
 dark (true black): tab All
 
-![dark (true black): tab All: Meeting notes. Agenda · Budget · Roster for December. Work. just now](shots/122-dark-true-black-tab-all-meeting-notes-agenda-budget-roster-f.png)  
+![dark (true black): tab All: Meeting notes. Agenda · Budget · Roster for December. Work. just now](shots/123-dark-true-black-tab-all-meeting-notes-agenda-budget-roster-f.png)  
 dark (true black): tab All: Meeting notes. Agenda · Budget · Roster for December. Work. just now
 
 - dark (true black): tab All: opened Meeting notes. Agenda · Budget · Roster for December. Work. just now
 
-![dark (true black): tab All: Meeting notes. Agenda · Budget · Roster for December. Work. just now > Show formatted (changed)](shots/123-dark-true-black-tab-all-meeting-notes-agenda-budget-roster-f.png)  
+![dark (true black): tab All: Meeting notes. Agenda · Budget · Roster for December. Work. just now > Show formatted (changed)](shots/124-dark-true-black-tab-all-meeting-notes-agenda-budget-roster-f.png)  
 dark (true black): tab All: Meeting notes. Agenda · Budget · Roster for December. Work. just now > Show formatted (changed)
 
-![dark (true black): top bar Sort](shots/124-dark-true-black-top-bar-sort.png)  
+![dark (true black): top bar Sort](shots/125-dark-true-black-top-bar-sort.png)  
 dark (true black): top bar Sort
 
-![dark (true black): settings](shots/125-dark-true-black-settings.png)  
+![dark (true black): settings](shots/126-dark-true-black-settings.png)  
 dark (true black): settings
 
-![Settings > Plenty Connect](shots/126-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/127-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-![Settings > Other ways to sync](shots/127-settings-other-ways-to-sync.png)  
+![Settings > Other ways to sync](shots/128-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
 - Settings > Other ways to sync: opened a new screen
 
-![Settings > Your data](shots/128-settings-your-data.png)  
+![Settings > Your data](shots/129-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen
 
-![Settings > Backups](shots/129-settings-backups.png)  
+![Settings > Backups](shots/130-settings-backups.png)  
 Settings > Backups
 
 - Settings > Backups: opened a new screen
 
-![Settings > Recycle bin](shots/130-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/131-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a dialog
 
-![Settings > Notes folder](shots/131-settings-notes-folder.png)  
+![Settings > Notes folder](shots/132-settings-notes-folder.png)  
 Settings > Notes folder
 
 - Settings > Notes folder: opened a new screen
 
-![Settings > Templates](shots/132-settings-templates.png)  
+![Settings > Templates](shots/133-settings-templates.png)  
 Settings > Templates
 
 - Settings > Templates: opened a dialog
 
-![Settings > Permissions](shots/133-settings-permissions.png)  
+![Settings > Permissions](shots/134-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen
 
-![Settings > Make it yours](shots/134-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/135-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
-![Settings > Accessibility](shots/135-settings-accessibility.png)  
+![Settings > Accessibility](shots/136-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen
 
-![Settings > Language and region](shots/136-settings-language-and-region.png)  
+![Settings > Language and region](shots/137-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen
 
-![Settings > Format](shots/137-settings-format.png)  
+![Settings > Format](shots/138-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen
 
-![Settings > Privacy and security](shots/138-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/139-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/139-settings-about.png)  
+![Settings > About](shots/140-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen
@@ -709,5 +716,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/140-app-drawer.png)  
+![app drawer](shots/141-app-drawer.png)  
 app drawer

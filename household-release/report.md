@@ -36,13 +36,13 @@ light: main screen
 ![light: tab Notes, tab 1 of 3](shots/007-light-tab-notes-tab-1-of-3.png)  
 light: tab Notes, tab 1 of 3
 
-![light: tab Notes, tab 1 of 3: Wi-Fi and alarm codes. Wi-Fi · Testers-Home / correct-horse. Household. just now](shots/008-light-tab-notes-tab-1-of-3-wi-fi-and-alarm-codes-wi-fi-teste.png)  
-light: tab Notes, tab 1 of 3: Wi-Fi and alarm codes. Wi-Fi · Testers-Home / correct-horse. Household. just now
+![light: tab Notes, tab 1 of 3: Holiday ideas. Noosa · Stradbroke. From Sam. just now](shots/008-light-tab-notes-tab-1-of-3-holiday-ideas-noosa-stradbroke-fr.png)  
+light: tab Notes, tab 1 of 3: Holiday ideas. Noosa · Stradbroke. From Sam. just now
 
-- light: tab Notes, tab 1 of 3: opened Wi-Fi and alarm codes. Wi-Fi · Testers-Home / correct-horse. Household. just now
+- light: tab Notes, tab 1 of 3: opened Holiday ideas. Noosa · Stradbroke. From Sam. just now
 
-![light: tab Notes, tab 1 of 3: Wi-Fi and alarm codes. Wi-Fi · Testers-Home / correct-horse. Household. just now > Show formatted (changed)](shots/009-light-tab-notes-tab-1-of-3-wi-fi-and-alarm-codes-wi-fi-teste.png)  
-light: tab Notes, tab 1 of 3: Wi-Fi and alarm codes. Wi-Fi · Testers-Home / correct-horse. Household. just now > Show formatted (changed)
+![light: tab Notes, tab 1 of 3: Holiday ideas. Noosa · Stradbroke. From Sam. just now > Show formatted (changed)](shots/009-light-tab-notes-tab-1-of-3-holiday-ideas-noosa-stradbroke-fr.png)  
+light: tab Notes, tab 1 of 3: Holiday ideas. Noosa · Stradbroke. From Sam. just now > Show formatted (changed)
 
 ![light: tab Folders, tab 2 of 3](shots/010-light-tab-folders-tab-2-of-3.png)  
 light: tab Folders, tab 2 of 3
@@ -594,10 +594,10 @@ Settings > Language and region > Format > About Currency
 
 - Settings > Language and region > Format > About Currency: opened a dialog
 
-![Settings > Language and region > Format > Date format, Region default: 12/08/2026](shots/116-settings-language-and-region-format-date-format-region-defau.png)  
-Settings > Language and region > Format > Date format, Region default: 12/08/2026
+![Settings > Language and region > Format > Date format, Region default: 12/09/2026](shots/116-settings-language-and-region-format-date-format-region-defau.png)  
+Settings > Language and region > Format > Date format, Region default: 12/09/2026
 
-- Settings > Language and region > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/09/2026: opened a dialog
 
 ![Settings > Language and region > Format > About Date format](shots/117-settings-language-and-region-format-about-date-format.png)  
 Settings > Language and region > Format > About Date format
@@ -659,10 +659,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/08/2026](shots/129-settings-format-date-format-region-default-12-08-2026.png)  
-Settings > Format > Date format, Region default: 12/08/2026
+![Settings > Format > Date format, Region default: 12/09/2026](shots/129-settings-format-date-format-region-default-12-09-2026.png)  
+Settings > Format > Date format, Region default: 12/09/2026
 
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/130-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -731,10 +731,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.3 (20): changed something on the page
+- Settings > About > Version, 0.20.4 (21): changed something on the page
 
-![Settings > About > Version, 0.20.3 (20) (changed)](shots/143-settings-about-version-0-20-3-20-changed.png)  
-Settings > About > Version, 0.20.3 (20) (changed)
+![Settings > About > Version, 0.20.4 (21) (changed)](shots/143-settings-about-version-0-20-4-21-changed.png)  
+Settings > About > Version, 0.20.4 (21) (changed)
 
 ![Settings > About > About Version](shots/144-settings-about-about-version.png)  
 Settings > About > About Version
@@ -743,11 +743,18 @@ Settings > About > About Version
 
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 
+- Settings > About > Privacy: opened another app (com.android.chrome)
+
+![Settings > About > About Privacy](shots/145-settings-about-about-privacy.png)  
+Settings > About > About Privacy
+
+- Settings > About > About Privacy: opened a dialog
+
 - Settings > About > What's new: opened another app (com.android.chrome)
 
 - Settings > About > Fossify: opened another app (com.android.chrome)
 
-![Settings > About > About Fossify](shots/145-settings-about-about-fossify.png)  
+![Settings > About > About Fossify](shots/146-settings-about-about-fossify.png)  
 Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
@@ -756,38 +763,38 @@ Settings > About > About Fossify
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:Gv3YBatJlZYh7hLiCUm01XaavuOmiy7R7HKTpSCSiHNHW5rGSg", "dev_QMyyUP-b.", "removed", null], ["s1:XCcG8CkcMKL75DJC2LP1VUk4BV931FU5c3JY3FjdUQiFVTK-I2Q", "dev_ZZT3jNcx.", "on", null], ["s1:mHQqa1No0PmGSB_Wk7_yCMYichwPxuK5Wl0cvl4R4fE6FDpNYCYtUSn6oMbmGjzFiigooi_N", "dev_MHkHO7uw.", "on", null]], "records": {"notes": {"dev_MHkHO7uw.": 6, "dev_ZZT3jNcx.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:P0mA1rCXoms53hdb9aMdv5RCv6tZn8yJw3bOc5wPyXC3aJYgag", "dev_zHFjb04Q.", "removed", null], ["s1:5X08E_ihWplUJp9q2df8T00buDGooivVBoVgh7Go199JuAylIqE", "dev_YwU-cJmt.", "on", null], ["s1:6vJ_XrB7873p_QalfKwktSNFYUD3yQk0oAfZLe4TTGN5quuB6BZ466BbzcMDqEM3GsFQA6pl", "dev_JiynDmSj.", "on", null]], "records": {"notes": {"dev_JiynDmSj.": 6, "dev_YwU-cJmt.": 1}}}
 
-![reinstalled: first open 1](shots/146-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/147-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/147-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/148-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/148-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/149-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/149-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/150-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-![reinstalled: first open 4](shots/150-reinstalled-first-open-4.png)  
+![reinstalled: first open 4](shots/151-reinstalled-first-open-4.png)  
 reinstalled: first open 4
 
-- uninstalled and installed again: {"devices": [["s1:Gv3YBatJlZYh7hLiCUm01XaavuOmiy7R7HKTpSCSiHNHW5rGSg", "dev_QMyyUP-b.", "removed", null], ["s1:XCcG8CkcMKL75DJC2LP1VUk4BV931FU5c3JY3FjdUQiFVTK-I2Q", "dev_ZZT3jNcx.", "on", null], ["s1:mHQqa1No0PmGSB_Wk7_yCMYichwPxuK5Wl0cvl4R4fE6FDpNYCYtUSn6oMbmGjzFiigooi_N", "dev_MHkHO7uw.", "removed", "dev_g6EwyTIdeeCy"], ["s1:mHQqa1No0PmGSB_Wk7_yCMYichwPxuK5Wl0cvl4R4fE6FDpNYCYtUSn6oMbmGjzFiigooi_N", "dev_g6EwyTId.", "on", null]], "records": {"notes": {"dev_ZZT3jNcx.": 1, "dev_g6EwyTId.": 6}}}
+- uninstalled and installed again: {"devices": [["s1:P0mA1rCXoms53hdb9aMdv5RCv6tZn8yJw3bOc5wPyXC3aJYgag", "dev_zHFjb04Q.", "removed", null], ["s1:5X08E_ihWplUJp9q2df8T00buDGooivVBoVgh7Go199JuAylIqE", "dev_YwU-cJmt.", "on", null], ["s1:6vJ_XrB7873p_QalfKwktSNFYUD3yQk0oAfZLe4TTGN5quuB6BZ466BbzcMDqEM3GsFQA6pl", "dev_JiynDmSj.", "removed", "dev_jOpnMOseeKa7"], ["s1:6vJ_XrB7873p_QalfKwktSNFYUD3yQk0oAfZLe4TTGN5quuB6BZ466BbzcMDqEM3GsFQA6pl", "dev_jOpnMOse.", "on", null]], "records": {"notes": {"dev_YwU-cJmt.": 1, "dev_jOpnMOse.": 6}}}
 
-![reinstalled: main screen](shots/151-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/152-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/152-plenty-connect-page.png)  
+![Plenty Connect page](shots/153-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/153-left-plenty-connect.png)  
+![left Plenty Connect](shots/154-left-plenty-connect.png)  
 left Plenty Connect
 
-![join screen](shots/154-join-screen.png)  
+![join screen](shots/155-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:Gv3YBatJlZYh7hLiCUm01XaavuOmiy7R7HKTpSCSiHNHW5rGSg", "dev_QMyyUP-b.", "removed", null], ["s1:XCcG8CkcMKL75DJC2LP1VUk4BV931FU5c3JY3FjdUQiFVTK-I2Q", "dev_ZZT3jNcx.", "on", null], ["s1:mHQqa1No0PmGSB_Wk7_yCMYichwPxuK5Wl0cvl4R4fE6FDpNYCYtUSn6oMbmGjzFiigooi_N", "dev_MHkHO7uw.", "removed", "dev_g6EwyTIdeeCy"], ["s1:mHQqa1No0PmGSB_Wk7_yCMYichwPxuK5Wl0cvl4R4fE6FDpNYCYtUSn6oMbmGjzFiigooi_N", "dev_g6EwyTId.", "on", null]], "records": {"notes": {"dev_ZZT3jNcx.": 1, "dev_g6EwyTId.": 6}}}
+- left and joined again: {"devices": [["s1:P0mA1rCXoms53hdb9aMdv5RCv6tZn8yJw3bOc5wPyXC3aJYgag", "dev_zHFjb04Q.", "removed", null], ["s1:5X08E_ihWplUJp9q2df8T00buDGooivVBoVgh7Go199JuAylIqE", "dev_YwU-cJmt.", "on", null], ["s1:6vJ_XrB7873p_QalfKwktSNFYUD3yQk0oAfZLe4TTGN5quuB6BZ466BbzcMDqEM3GsFQA6pl", "dev_JiynDmSj.", "removed", "dev_jOpnMOseeKa7"], ["s1:6vJ_XrB7873p_QalfKwktSNFYUD3yQk0oAfZLe4TTGN5quuB6BZ466BbzcMDqEM3GsFQA6pl", "dev_jOpnMOse.", "on", null]], "records": {"notes": {"dev_YwU-cJmt.": 1, "dev_jOpnMOse.": 6}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -805,5 +812,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.3 on port 8787, data in /tmp/household-RSiMRi
+Plenty Connect 0.21.3 on port 8787, data in /tmp/household-Y4Fr0f
 ```

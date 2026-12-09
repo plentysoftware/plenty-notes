@@ -1,17 +1,15 @@
 # household-release: success
 
-- commit: fba2a6898d2f028dcf7c438e838a8558dcb9ef27
+- commit: 06c84d4bd6e8b5befb53bf1f3f24e88586ddf5c5
 - ref: main
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/48148051414
-- time: 2026-12-08T21:23:29Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/48297332556
+- time: 2026-12-09T13:05:28Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Your data > About Bring in notes: opened a dialog
-- Settings > Your data > What's stored: opened a dialog
 - Settings > Your data > About What's stored: opened a dialog
 - Settings > Backups: opened a new screen
 - Settings > Backups > Back up now, Never: changed something on the page
@@ -89,7 +87,7 @@
 - Settings > Language and region > Format > About Temperature: opened a dialog
 - Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Language and region > Format > About Currency: opened a dialog
-- Settings > Language and region > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/09/2026: opened a dialog
 - Settings > Language and region > Format > About Date format: opened a dialog
 - Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Language and region > Format > About Time format: opened a dialog
@@ -102,7 +100,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -117,17 +115,19 @@
 - Settings > Privacy and security > About Close open locked notes: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.3 (20): changed something on the page
+- Settings > About > Version, 0.20.4 (21): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > Privacy: opened another app (com.android.chrome)
+- Settings > About > About Privacy: opened a dialog
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:Gv3YBatJlZYh7hLiCUm01XaavuOmiy7R7HKTpSCSiHNHW5rGSg", "dev_QMyyUP-b.", "removed", null], ["s1:XCcG8CkcMKL75DJC2LP1VUk4BV931FU5c3JY3FjdUQiFVTK-I2Q", "dev_ZZT3jNcx.", "on", null], ["s1:mHQqa1No0PmGSB_Wk7_yCMYichwPxuK5Wl0cvl4R4fE6FDpNYCYtUSn6oMbmGjzFiigooi_N", "dev_MHkHO7uw.", "on", null]], "records": {"notes": {"dev_MHkHO7uw.": 6, "dev_ZZT3jNcx.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:Gv3YBatJlZYh7hLiCUm01XaavuOmiy7R7HKTpSCSiHNHW5rGSg", "dev_QMyyUP-b.", "removed", null], ["s1:XCcG8CkcMKL75DJC2LP1VUk4BV931FU5c3JY3FjdUQiFVTK-I2Q", "dev_ZZT3jNcx.", "on", null], ["s1:mHQqa1No0PmGSB_Wk7_yCMYichwPxuK5Wl0cvl4R4fE6FDpNYCYtUSn6oMbmGjzFiigooi_N", "dev_MHkHO7uw.", "removed", "dev_g6EwyTIdeeCy"], ["s1:mHQqa1No0PmGSB_Wk7_yCMYichwPxuK5Wl0cvl4R4fE6FDpNYCYtUSn6oMbmGjzFiigooi_N", "dev_g6EwyTId.", "on", null]], "records": {"notes": {"dev_ZZT3jNcx.": 1, "dev_g6EwyTId.": 6}}}
-- left and joined again: {"devices": [["s1:Gv3YBatJlZYh7hLiCUm01XaavuOmiy7R7HKTpSCSiHNHW5rGSg", "dev_QMyyUP-b.", "removed", null], ["s1:XCcG8CkcMKL75DJC2LP1VUk4BV931FU5c3JY3FjdUQiFVTK-I2Q", "dev_ZZT3jNcx.", "on", null], ["s1:mHQqa1No0PmGSB_Wk7_yCMYichwPxuK5Wl0cvl4R4fE6FDpNYCYtUSn6oMbmGjzFiigooi_N", "dev_MHkHO7uw.", "removed", "dev_g6EwyTIdeeCy"], ["s1:mHQqa1No0PmGSB_Wk7_yCMYichwPxuK5Wl0cvl4R4fE6FDpNYCYtUSn6oMbmGjzFiigooi_N", "dev_g6EwyTId.", "on", null]], "records": {"notes": {"dev_ZZT3jNcx.": 1, "dev_g6EwyTId.": 6}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:P0mA1rCXoms53hdb9aMdv5RCv6tZn8yJw3bOc5wPyXC3aJYgag", "dev_zHFjb04Q.", "removed", null], ["s1:5X08E_ihWplUJp9q2df8T00buDGooivVBoVgh7Go199JuAylIqE", "dev_YwU-cJmt.", "on", null], ["s1:6vJ_XrB7873p_QalfKwktSNFYUD3yQk0oAfZLe4TTGN5quuB6BZ466BbzcMDqEM3GsFQA6pl", "dev_JiynDmSj.", "on", null]], "records": {"notes": {"dev_JiynDmSj.": 6, "dev_YwU-cJmt.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:P0mA1rCXoms53hdb9aMdv5RCv6tZn8yJw3bOc5wPyXC3aJYgag", "dev_zHFjb04Q.", "removed", null], ["s1:5X08E_ihWplUJp9q2df8T00buDGooivVBoVgh7Go199JuAylIqE", "dev_YwU-cJmt.", "on", null], ["s1:6vJ_XrB7873p_QalfKwktSNFYUD3yQk0oAfZLe4TTGN5quuB6BZ466BbzcMDqEM3GsFQA6pl", "dev_JiynDmSj.", "removed", "dev_jOpnMOseeKa7"], ["s1:6vJ_XrB7873p_QalfKwktSNFYUD3yQk0oAfZLe4TTGN5quuB6BZ466BbzcMDqEM3GsFQA6pl", "dev_jOpnMOse.", "on", null]], "records": {"notes": {"dev_YwU-cJmt.": 1, "dev_jOpnMOse.": 6}}}
+- left and joined again: {"devices": [["s1:P0mA1rCXoms53hdb9aMdv5RCv6tZn8yJw3bOc5wPyXC3aJYgag", "dev_zHFjb04Q.", "removed", null], ["s1:5X08E_ihWplUJp9q2df8T00buDGooivVBoVgh7Go199JuAylIqE", "dev_YwU-cJmt.", "on", null], ["s1:6vJ_XrB7873p_QalfKwktSNFYUD3yQk0oAfZLe4TTGN5quuB6BZ466BbzcMDqEM3GsFQA6pl", "dev_JiynDmSj.", "removed", "dev_jOpnMOseeKa7"], ["s1:6vJ_XrB7873p_QalfKwktSNFYUD3yQk0oAfZLe4TTGN5quuB6BZ466BbzcMDqEM3GsFQA6pl", "dev_jOpnMOse.", "on", null]], "records": {"notes": {"dev_YwU-cJmt.": 1, "dev_jOpnMOse.": 6}}}
 0 problems
 ```

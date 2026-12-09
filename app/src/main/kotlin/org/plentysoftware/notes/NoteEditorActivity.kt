@@ -420,6 +420,9 @@ class NoteEditorActivity : NotesBaseActivity() {
         val known = path != null
         val mine = !isTheirs && !readOnly && !isTemplate && !outside
         val locked = key != null || waitingForPassword
+        // a locked note is kept out of screenshots, screen recordings and the recent-apps picture (standard §11)
+        if (locked) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+        else window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
         fun show(id: Int, on: Boolean) {
             menu.findItem(id)?.isVisible = on
         }

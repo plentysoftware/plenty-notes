@@ -594,10 +594,10 @@ Settings > Language and region > Format > About Currency
 
 - Settings > Language and region > Format > About Currency: opened a dialog
 
-![Settings > Language and region > Format > Date format, Region default: 12/09/2026](shots/116-settings-language-and-region-format-date-format-region-defau.png)  
-Settings > Language and region > Format > Date format, Region default: 12/09/2026
+![Settings > Language and region > Format > Date format, Region default: 12/14/2026](shots/116-settings-language-and-region-format-date-format-region-defau.png)  
+Settings > Language and region > Format > Date format, Region default: 12/14/2026
 
-- Settings > Language and region > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/14/2026: opened a dialog
 
 ![Settings > Language and region > Format > About Date format](shots/117-settings-language-and-region-format-about-date-format.png)  
 Settings > Language and region > Format > About Date format
@@ -659,10 +659,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/09/2026](shots/129-settings-format-date-format-region-default-12-09-2026.png)  
-Settings > Format > Date format, Region default: 12/09/2026
+![Settings > Format > Date format, Region default: 12/14/2026](shots/129-settings-format-date-format-region-default-12-14-2026.png)  
+Settings > Format > Date format, Region default: 12/14/2026
 
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/130-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -763,7 +763,7 @@ Settings > About > About Fossify
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:KfLIJYhu13A7mwr2qT1WRexcix-zFlw-tMJGE5kA8jw-kDp_Jw", "dev_DdOFV3nv.", "removed", null], ["s1:3wufp9mCq1ynouyXhlO2ZEh94oFm8o8Sp_zNhC0qULguH4CTAnU", "dev_J290GY9M.", "on", null], ["s1:3qYK9KVVZB3KLQqnl-5XvuHhLGUO8s8q0RyXVvsM26ytvuVOhjeLGUOzfkvaKjJd7oboG4XD", "dev_enrx-37u.", "on", null]], "records": {"notes": {"dev_J290GY9M.": 1, "dev_enrx-37u.": 6}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:rt-XIFLFqrmGZiqeA1bCBAyoH_5MhxTJ7jGvNZgZsfVv2bwlWg", "dev_D-qJWVWM.", "removed", null], ["s1:rfK5JWRBqa9aBEPO75PAqh3gK49icxHOWrt4rBm3Qrh2rMQkB-0", "dev_PC42j7C4.", "on", null], ["s1:2xrM8lUabkdRVLfKkPTNlKkVNh91h67aB8HAE--BZ7XthESc5gGfjBAYSerrteuXhbcaER6f", "dev_XMj8lSTd.", "on", null]], "records": {"notes": {"dev_PC42j7C4.": 1, "dev_XMj8lSTd.": 6}}}
 
 ![reinstalled: first open 1](shots/147-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -780,7 +780,7 @@ reinstalled: after Use Plenty Connect
 ![reinstalled: first open 4](shots/151-reinstalled-first-open-4.png)  
 reinstalled: first open 4
 
-- uninstalled and installed again: {"devices": [["s1:KfLIJYhu13A7mwr2qT1WRexcix-zFlw-tMJGE5kA8jw-kDp_Jw", "dev_DdOFV3nv.", "removed", null], ["s1:3wufp9mCq1ynouyXhlO2ZEh94oFm8o8Sp_zNhC0qULguH4CTAnU", "dev_J290GY9M.", "on", null], ["s1:3qYK9KVVZB3KLQqnl-5XvuHhLGUO8s8q0RyXVvsM26ytvuVOhjeLGUOzfkvaKjJd7oboG4XD", "dev_enrx-37u.", "removed", "dev_g6FWNtL4W1tl"], ["s1:3qYK9KVVZB3KLQqnl-5XvuHhLGUO8s8q0RyXVvsM26ytvuVOhjeLGUOzfkvaKjJd7oboG4XD", "dev_g6FWNtL4.", "on", null]], "records": {"notes": {"dev_J290GY9M.": 1, "dev_g6FWNtL4.": 6}}}
+- uninstalled and installed again: {"devices": [["s1:rt-XIFLFqrmGZiqeA1bCBAyoH_5MhxTJ7jGvNZgZsfVv2bwlWg", "dev_D-qJWVWM.", "removed", null], ["s1:rfK5JWRBqa9aBEPO75PAqh3gK49icxHOWrt4rBm3Qrh2rMQkB-0", "dev_PC42j7C4.", "on", null], ["s1:2xrM8lUabkdRVLfKkPTNlKkVNh91h67aB8HAE--BZ7XthESc5gGfjBAYSerrteuXhbcaER6f", "dev_XMj8lSTd.", "removed", "dev_M9vP8VZGyX43"], ["s1:2xrM8lUabkdRVLfKkPTNlKkVNh91h67aB8HAE--BZ7XthESc5gGfjBAYSerrteuXhbcaER6f", "dev_M9vP8VZG.", "on", null]], "records": {"notes": {"dev_M9vP8VZG.": 6, "dev_PC42j7C4.": 1}}}
 
 ![reinstalled: main screen](shots/152-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -794,7 +794,7 @@ left Plenty Connect
 ![join screen](shots/155-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:KfLIJYhu13A7mwr2qT1WRexcix-zFlw-tMJGE5kA8jw-kDp_Jw", "dev_DdOFV3nv.", "removed", null], ["s1:3wufp9mCq1ynouyXhlO2ZEh94oFm8o8Sp_zNhC0qULguH4CTAnU", "dev_J290GY9M.", "on", null], ["s1:3qYK9KVVZB3KLQqnl-5XvuHhLGUO8s8q0RyXVvsM26ytvuVOhjeLGUOzfkvaKjJd7oboG4XD", "dev_enrx-37u.", "removed", "dev_g6FWNtL4W1tl"], ["s1:3qYK9KVVZB3KLQqnl-5XvuHhLGUO8s8q0RyXVvsM26ytvuVOhjeLGUOzfkvaKjJd7oboG4XD", "dev_g6FWNtL4.", "on", null]], "records": {"notes": {"dev_J290GY9M.": 1, "dev_g6FWNtL4.": 6}}}
+- left and joined again: {"devices": [["s1:rt-XIFLFqrmGZiqeA1bCBAyoH_5MhxTJ7jGvNZgZsfVv2bwlWg", "dev_D-qJWVWM.", "removed", null], ["s1:rfK5JWRBqa9aBEPO75PAqh3gK49icxHOWrt4rBm3Qrh2rMQkB-0", "dev_PC42j7C4.", "on", null], ["s1:2xrM8lUabkdRVLfKkPTNlKkVNh91h67aB8HAE--BZ7XthESc5gGfjBAYSerrteuXhbcaER6f", "dev_XMj8lSTd.", "removed", "dev_M9vP8VZGyX43"], ["s1:2xrM8lUabkdRVLfKkPTNlKkVNh91h67aB8HAE--BZ7XthESc5gGfjBAYSerrteuXhbcaER6f", "dev_M9vP8VZG.", "on", null]], "records": {"notes": {"dev_M9vP8VZG.": 6, "dev_PC42j7C4.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -812,5 +812,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.21.3 on port 8787, data in /tmp/household-yTh4Th
+Plenty Connect 0.30.2 on port 8787, data in /tmp/household-ejLWl9
 ```

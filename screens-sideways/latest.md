@@ -1,16 +1,15 @@
 # screens-sideways: success
 
-- commit: 06c84d4bd6e8b5befb53bf1f3f24e88586ddf5c5
+- commit: 04b1edbe0a754803b4da3ef7dbdeae504973f6b9
 - ref: main
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/48297332685
-- time: 2026-12-09T13:08:21Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/49176148693
+- time: 2026-12-14T04:26:16Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Backups > Back up every day: changed something on the page
 - Settings > Backups > About Back up every day: opened a dialog
 - Settings > Backups > Password for backups: opened a dialog
 - Settings > Backups > About Password for backups: opened a dialog
@@ -50,7 +49,8 @@
 - Settings > Make it yours > About New note: opened a dialog
 - Settings > Make it yours > A note, Add: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Make it yours > About A note: opened a dialog
-- Settings > Make it yours > Pinned notes, Add: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Make it yours > Pinned notes, Add: **nothing happened**
+- Settings > Make it yours > About Pinned notes: opened a dialog
 - Settings > Accessibility: opened a new screen
 - Settings > Accessibility > Bold text: changed something on the page
 - Settings > Accessibility > About Bold text: opened a dialog
@@ -82,7 +82,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -102,7 +102,7 @@
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > Privacy: opened another app (com.android.chrome)
 - Settings > About > About Privacy: opened a dialog
-- Settings > About > What's new: opened another app (com.android.chrome)
+- Settings > About > What's new: opened a web page in the browser
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
 
@@ -129,5 +129,5 @@
 
 ## The icon on the home screen
 
-2 problems
+3 problems
 ```

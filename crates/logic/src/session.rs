@@ -407,11 +407,20 @@ impl Session {
         if let Some(p) = notes::lock::password_problem(password, again) {
             return Err(p);
         }
+        self.lock_with(phone, path, notelock::new_key(password))
+    }
+
+    /// Locks a note with a key already made from its new password (made away from the screen: it's slow).
+    pub fn lock_with(
+        &mut self,
+        phone: &dyn Phone,
+        path: &str,
+        key: notelock::NoteKey,
+    ) -> Result<(), String> {
         let text = self.read(phone, path);
         if notelock::is_locked(&text) {
             return Err(notes::words::w("nl_locked_short"));
         }
-        let key = notelock::new_key(password);
         let sealed =
             notelock::seal(&text, &key, &notes::lock::notice()).map_err(|e| e.to_string())?;
         self.seal_files(phone, path, &text, &key, None)?;
@@ -437,12 +446,21 @@ impl Session {
         if let Some(p) = notes::lock::password_problem(password, again) {
             return Err(p);
         }
+        self.change_with(phone, path, notelock::new_key(password))
+    }
+
+    /// Changes an open locked note's password to a key already made from the new one.
+    pub fn change_with(
+        &mut self,
+        phone: &dyn Phone,
+        path: &str,
+        key: notelock::NoteKey,
+    ) -> Result<(), String> {
         let Some(old) = self.open.remembered(path, phone.now()) else {
             return Err(notes::words::w("nl_wrong"));
         };
         let raw = self.read(phone, path);
         let text = notelock::open(&raw, &old).map_err(|_| notes::words::w("nl_wrong"))?;
-        let key = notelock::new_key(password);
         let sealed =
             notelock::seal(&text, &key, &notes::lock::notice()).map_err(|e| e.to_string())?;
         self.seal_files(phone, path, &text, &key, Some(&old))?;
@@ -455,6 +473,19 @@ impl Session {
         self.open.remember(path, key, phone.now());
         self.changed(phone);
         Ok(())
+    }
+
+    /// Opens a locked note with a key already made from its password: its text, the key kept for 5 minutes.
+    pub fn unlock_with(
+        &mut self,
+        phone: &dyn Phone,
+        path: &str,
+        key: notelock::NoteKey,
+    ) -> Result<String, String> {
+        let text = self.read(phone, path);
+        let open = notelock::open(&text, &key).map_err(|_| notes::words::w("nl_wrong"))?;
+        self.open.remember(path, key, phone.now());
+        Ok(open)
     }
 
     /// Takes the lock off an open locked note: plain text again, and its photos and files too.

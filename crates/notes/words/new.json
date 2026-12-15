@@ -15,6 +15,21 @@
   "nt_online_connect": "Your own Plenty Connect server, and only once you join it. No other address, ever.",
   "nt_syncs_settings": "Notes settings",
   "nt_stop_selecting": "Stop selecting",
-  "nt_not_kept": "Your Plenty Connect server didn't keep it."
+  "nt_not_kept": "Your Plenty Connect server didn't keep it.",
+  "nt_formatting": "Formatting",
+  "nt_lock_closes": "Once open, it closes again 5 minutes after you leave it, or when the phone locks.",
+  "nt_locked_zip": "This file is locked with a password. Type it to bring the notes in.",
+  "nt_moved_to_bin": "Moved to the bin",
+  "nt_promise": "Every note is a plain Markdown file on this phone, in a folder you choose. Nothing is sent anywhere unless you choose Plenty Connect, and there are no ads or tracking.",
+  "nt_put_back_note": "The note as it is now is kept as an old version too.",
+  "nt_selected#one": "%d selected",
+  "nt_selected#other": "%d selected",
+  "nt_today": "Today",
+  "nt_versions_footer": "Tap one to look at it and put it back. This phone keeps a copy as you write (at most every 10 minutes), and Plenty Connect keeps every version it's sent, both for 30 days.",
+  "nt_more_options": "More options",
+  "nt_part_settings": "Settings",
+  "nt_kept_connect": "Plenty Connect",
+  "nt_kept_phone": "This phone",
+  "nt_bring_in_button": "Bring in"
  }
 }

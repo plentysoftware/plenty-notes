@@ -1,1 +1,20 @@
-{"about": "Words the Rust rewrite adds (design handover 1.1.0), never replacing one of 0.20.4's.", "words": {}}
+{
+ "about": "Words the Rust rewrite adds (design handover 1.1.0), never replacing one of 0.20.4's.",
+ "words": {
+  "nt_add_new_widget": "Add the New note widget",
+  "nt_add_note_widget": "Add the A note widget",
+  "nt_add_pinned_widget": "Add the Pinned notes widget",
+  "nt_add_tile": "Add the Quick Settings tile",
+  "nt_add_tile_info": "New note, one tap from the top of the screen.",
+  "nt_kept_in": "Notes are kept in",
+  "nt_your_templates": "Your templates",
+  "nt_templates_note": "Tap one to start a note from it, change it, rename it or delete it. In a note, ⋮ › Save as template makes a new one. Put (date) in a name, like Journal (date), and each new note gets that day as its title.",
+  "nt_templates_line": "Start a note from a ready-made one, with the date, time and weekday filled in",
+  "nt_camera_reason": "Take a photo for a note, and scan a code to join Plenty Connect or for Transfer between devices.",
+  "nt_no_pinned_widget": "No pinned notes. Select a note in Plenty Notes and tap Pin.",
+  "nt_online_connect": "Your own Plenty Connect server, and only once you join it. No other address, ever.",
+  "nt_syncs_settings": "Notes settings",
+  "nt_stop_selecting": "Stop selecting",
+  "nt_not_kept": "Your Plenty Connect server didn't keep it."
+ }
+}

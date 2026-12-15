@@ -2,7 +2,7 @@
 
 ## Version
 
-Released: **0.20.4 (beta)**, Kotlin (VERSION_CODE 21). In the works: **0.21.0 (beta), rewritten in Rust** on branch `rust` (VERSION_CODE 22; APKs 221, 222, 223), Plenty Core as a submodule at `notes-core`.
+Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026), on `main` and `rust`, VERSION_CODE 22 (APKs 221, 222, 223), on **Plenty Core 0.18.0** (da60e6b, Notes' pieces released). Before it: 0.20.4 (beta), Kotlin (VERSION_CODE 21).
 
 ## The Rust rewrite (branch `rust`)
 
@@ -20,6 +20,7 @@ Released: **0.20.4 (beta)**, Kotlin (VERSION_CODE 21). In the works: **0.21.0 (b
 
 ## Decisions made for Declan
 
+- 15 Dec: **released 0.21.0 with one known rough edge**: leaving Notes with the search box focused brings the keyboard back over an empty box on return (Slint's Android backend, family-wide, for the Plenty Core chat). People may notice: tap Back to hide it.
 - 15 Dec: workspace as Warranty's (0.21.0, answer 73); the notes folder is never moved or rewritten; the takeover reads 0.20.4's files once into `files/plenty-notes/notes-app.json`; old versions stay in `files/note_history`; a picked folder that can't be written falls back to the app's own with "Couldn't read the notes folder. Pick it again in Settings."
 - 15 Dec: locked notes with RustCrypto in Plenty Core (`notelock`), 0.20.4's format byte for byte; keys are made away from the screen ("Opening…", "Locking…").
 - 15 Dec (people may notice): Delete goes straight to the bin with "Moved to the bin · Undo" (answer 36); Empty bin, Take it out of the note and Delete a template still ask once.

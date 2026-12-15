@@ -390,6 +390,36 @@ pub fn tidy(
     Ok(gone)
 }
 
+/// A photo's words, read on the phone (Plenty Core's `plenty-ocr`; held for Declan's go, STATUS), put into the note
+/// on the line under the photo's link (or at the end when the link isn't found), with an empty line before.
+///
+/// ```
+/// use notes::files::text_under;
+/// assert_eq!(text_under("a\n![r](.attachments/r.jpg)\nb", "r.jpg", "MILK 2.50"), "a\n![r](.attachments/r.jpg)\n\nMILK 2.50\nb");
+/// ```
+pub fn text_under(text: &str, name: &str, words: &str) -> String {
+    let words = words.trim();
+    if words.is_empty() {
+        return text.to_string();
+    }
+    let link = format!("{ATTACHMENTS}/{name}");
+    match text.find(&link) {
+        Some(at) => {
+            let end = text
+                .get(at..)
+                .and_then(|r| r.find('\n'))
+                .map(|n| at + n)
+                .unwrap_or(text.len());
+            format!(
+                "{}\n\n{words}{}",
+                text.get(..end).unwrap_or(text),
+                text.get(end..).unwrap_or("")
+            )
+        }
+        None => format!("{}\n\n{words}", text.trim_end()),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -513,6 +543,16 @@ mod tests {
         assert_eq!(
             prepare(b"junk".to_vec(), "image/jpeg", "1234.jpg", "x").1,
             "1234.jpg"
+        );
+    }
+
+    #[test]
+    fn words_read_from_a_photo() {
+        assert_eq!(text_under("x", "r.jpg", "  "), "x");
+        assert_eq!(text_under("x\n", "gone.jpg", "W"), "x\n\nW");
+        assert_eq!(
+            text_under("![r](.attachments/r.jpg)", "r.jpg", "W"),
+            "![r](.attachments/r.jpg)\n\nW"
         );
     }
 

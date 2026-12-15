@@ -1,0 +1,18 @@
+[package]
+name = "notes-logic"
+description = "Plenty Notes' app logic without screens: the notes folder chosen (inside the app or picked), what's kept beside it, the takeover of 0.20.4, the changes people make (saving with old versions and made dates, moving with pins, sharing and locks following, the bin with Undo), locked notes closing by themselves, all testable on a computer through the Phone trait"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+notes = { path = "../notes" }
+serde_json = { version = "1", features = ["preserve_order"] }
+plenty-store = { path = "../../plenty-core/crates/plenty-store" }
+plenty-crypto = { path = "../../plenty-core/crates/plenty-crypto" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

@@ -46,13 +46,13 @@ light: main screen: Pancakes. 1 cup flour, 1 egg, 1 cup milk. Rest 10 minutes. #
 ![light: tab Notes, tab 1 of 3](shots/010-light-tab-notes-tab-1-of-3.png)  
 light: tab Notes, tab 1 of 3
 
-![light: tab Notes, tab 1 of 3: Meeting notes. Agenda · Budget · Roster for December. Work. just now](shots/011-light-tab-notes-tab-1-of-3-meeting-notes-agenda-budget-roste.png)  
-light: tab Notes, tab 1 of 3: Meeting notes. Agenda · Budget · Roster for December. Work. just now
+![light: tab Notes, tab 1 of 3: Meeting notes. Agenda · Budget · Roster for December. Work. 1 minute ago](shots/011-light-tab-notes-tab-1-of-3-meeting-notes-agenda-budget-roste.png)  
+light: tab Notes, tab 1 of 3: Meeting notes. Agenda · Budget · Roster for December. Work. 1 minute ago
 
-- light: tab Notes, tab 1 of 3: opened Meeting notes. Agenda · Budget · Roster for December. Work. just now
+- light: tab Notes, tab 1 of 3: opened Meeting notes. Agenda · Budget · Roster for December. Work. 1 minute ago
 
-![light: tab Notes, tab 1 of 3: Meeting notes. Agenda · Budget · Roster for December. Work. just now > Show formatted (changed)](shots/012-light-tab-notes-tab-1-of-3-meeting-notes-agenda-budget-roste.png)  
-light: tab Notes, tab 1 of 3: Meeting notes. Agenda · Budget · Roster for December. Work. just now > Show formatted (changed)
+![light: tab Notes, tab 1 of 3: Meeting notes. Agenda · Budget · Roster for December. Work. 1 minute ago > Show formatted (changed)](shots/012-light-tab-notes-tab-1-of-3-meeting-notes-agenda-budget-roste.png)  
+light: tab Notes, tab 1 of 3: Meeting notes. Agenda · Budget · Roster for December. Work. 1 minute ago > Show formatted (changed)
 
 ![light: tab Folders, tab 2 of 3](shots/013-light-tab-folders-tab-2-of-3.png)  
 light: tab Folders, tab 2 of 3
@@ -502,10 +502,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/14/2026](shots/099-settings-format-date-format-region-default-12-14-2026.png)  
-Settings > Format > Date format, Region default: 12/14/2026
+![Settings > Format > Date format, Region default: 12/15/2026](shots/099-settings-format-date-format-region-default-12-15-2026.png)  
+Settings > Format > Date format, Region default: 12/15/2026
 
-- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/100-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -574,10 +574,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.4 (21): changed something on the page
+- Settings > About > Version, 0.21.0 (22): changed something on the page
 
-![Settings > About > Version, 0.20.4 (21) (changed)](shots/113-settings-about-version-0-20-4-21-changed.png)  
-Settings > About > Version, 0.20.4 (21) (changed)
+![Settings > About > Version, 0.21.0 (22) (changed)](shots/113-settings-about-version-0-21-0-22-changed.png)  
+Settings > About > Version, 0.21.0 (22) (changed)
 
 ![Settings > About > About Version](shots/114-settings-about-about-version.png)  
 Settings > About > About Version

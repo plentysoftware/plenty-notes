@@ -2,7 +2,7 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Make it yours > Pinned notes, Add**
+None found.
 Screen: large-text, 1080x2400, text 1.5x
 
 
@@ -356,7 +356,7 @@ Settings > Make it yours > About A note
 
 - Settings > Make it yours > About A note: opened a dialog
 
-- Settings > Make it yours > Pinned notes, Add: **nothing happened**
+- Settings > Make it yours > Pinned notes, Add: opened another app (com.google.android.apps.nexuslauncher)
 
 ![Settings > Make it yours > About Pinned notes](shots/072-settings-make-it-yours-about-pinned-notes.png)  
 Settings > Make it yours > About Pinned notes
@@ -515,10 +515,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/14/2026](shots/103-settings-format-date-format-region-default-12-14-2026.png)  
-Settings > Format > Date format, Region default: 12/14/2026
+![Settings > Format > Date format, Region default: 12/15/2026](shots/103-settings-format-date-format-region-default-12-15-2026.png)  
+Settings > Format > Date format, Region default: 12/15/2026
 
-- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/104-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -587,10 +587,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.4 (21): changed something on the page
+- Settings > About > Version, 0.21.0 (22): changed something on the page
 
-![Settings > About > Version, 0.20.4 (21) (changed)](shots/117-settings-about-version-0-20-4-21-changed.png)  
-Settings > About > Version, 0.20.4 (21) (changed)
+![Settings > About > Version, 0.21.0 (22) (changed)](shots/117-settings-about-version-0-21-0-22-changed.png)  
+Settings > About > Version, 0.21.0 (22) (changed)
 
 ![Settings > About > About Version](shots/118-settings-about-about-version.png)  
 Settings > About > About Version

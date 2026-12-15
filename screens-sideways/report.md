@@ -500,10 +500,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/14/2026](shots/098-settings-format-date-format-region-default-12-14-2026.png)  
-Settings > Format > Date format, Region default: 12/14/2026
+![Settings > Format > Date format, Region default: 12/15/2026](shots/098-settings-format-date-format-region-default-12-15-2026.png)  
+Settings > Format > Date format, Region default: 12/15/2026
 
-- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/099-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -572,10 +572,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.4 (21): changed something on the page
+- Settings > About > Version, 0.21.0 (22): changed something on the page
 
-![Settings > About > Version, 0.20.4 (21) (changed)](shots/112-settings-about-version-0-20-4-21-changed.png)  
-Settings > About > Version, 0.20.4 (21) (changed)
+![Settings > About > Version, 0.21.0 (22) (changed)](shots/112-settings-about-version-0-21-0-22-changed.png)  
+Settings > About > Version, 0.21.0 (22) (changed)
 
 ![Settings > About > About Version](shots/113-settings-about-about-version.png)  
 Settings > About > About Version
@@ -591,7 +591,7 @@ Settings > About > About Privacy
 
 - Settings > About > About Privacy: opened a dialog
 
-- Settings > About > What's new: opened a web page in the browser
+- Settings > About > What's new: opened another app (com.android.chrome)
 
 - Settings > About > Fossify: opened another app (com.android.chrome)
 

@@ -1,16 +1,15 @@
 # household: success
 
-- commit: ee4c34f67d7fce7ee2fea41f4715a4d5a697194e
+- commit: fce6be403e97edcc91da8980c476c8a39e9a712b
 - ref: main
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/49489293149
-- time: 2026-12-15T08:22:57Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/49510157834
+- time: 2026-12-15T10:25:37Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Your data > What's stored: opened a dialog
 - Settings > Your data > About What's stored: opened a dialog
 - Settings > Backups: opened a new screen
 - Settings > Backups > Back up now, Never: changed something on the page
@@ -127,7 +126,8 @@
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:INE7qVU7BDDic72NJk-PbO2j7wzK5F4lpYKNLlZiEUB_FgHWAQ", "dev_0_sYAtOF.", "removed", null], ["s1:R91SWEiZnhF0ppvmb5vPhRaiNc4xs1g0XxQDXIFcQps3DaCCiRU", "dev_BreVHMiI.", "on", null], ["s1:7-7TMvGeNe3hRdvsj9gPlQLAAHk33rb_pyYyyMA92aSo_vP50-U_bqtVK02zdCz18_yxoQDL", "dev_knE90xpI.", "on", null]], "records": {"notes": {"dev_BreVHMiI.": 1, "dev_knE90xpI.": 6}}}
-- uninstalled and installed again: {"devices": [["s1:INE7qVU7BDDic72NJk-PbO2j7wzK5F4lpYKNLlZiEUB_FgHWAQ", "dev_0_sYAtOF.", "removed", null], ["s1:R91SWEiZnhF0ppvmb5vPhRaiNc4xs1g0XxQDXIFcQps3DaCCiRU", "dev_BreVHMiI.", "on", null], ["s1:7-7TMvGeNe3hRdvsj9gPlQLAAHk33rb_pyYyyMA92aSo_vP50-U_bqtVK02zdCz18_yxoQDL", "dev_knE90xpI.", "on", null]], "records": {"notes": {"dev_BreVHMiI.": 1, "dev_knE90xpI.": 6}}}
-2 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:Lb1EkWqXqlCpoPv3xSveOFS6JBtOpTAwES3X9Kfl-sl4ElxRIg", "dev_E2JEbUS5.", "removed", null], ["s1:0G2-Td21uBTfRtxxf-izDzTXvF60M0zFfcPRiMVoGk1HzMdmXUE", "dev_VQS0SvEH.", "on", null], ["s1:wrEidJWkuRtMlg8YUFFZR8WeMK_q2sO4EJTG1saLp-P47yWyDah_o8UGsxFu9wb0jQyljUeG", "dev_4mGjuv_F.", "on", null]], "records": {"notes": {"dev_4mGjuv_F.": 6, "dev_VQS0SvEH.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:Lb1EkWqXqlCpoPv3xSveOFS6JBtOpTAwES3X9Kfl-sl4ElxRIg", "dev_E2JEbUS5.", "removed", null], ["s1:0G2-Td21uBTfRtxxf-izDzTXvF60M0zFfcPRiMVoGk1HzMdmXUE", "dev_VQS0SvEH.", "on", null], ["s1:wrEidJWkuRtMlg8YUFFZR8WeMK_q2sO4EJTG1saLp-P47yWyDah_o8UGsxFu9wb0jQyljUeG", "dev_4mGjuv_F.", "removed", "dev_U7HvP51h_XH5"], ["s1:wrEidJWkuRtMlg8YUFFZR8WeMK_q2sO4EJTG1saLp-P47yWyDah_o8UGsxFu9wb0jQyljUeG", "dev_U7HvP51h.", "on", null]], "records": {"notes": {"dev_U7HvP51h.": 6, "dev_VQS0SvEH.": 1}}}
+- left and joined again: {"devices": [["s1:Lb1EkWqXqlCpoPv3xSveOFS6JBtOpTAwES3X9Kfl-sl4ElxRIg", "dev_E2JEbUS5.", "removed", null], ["s1:0G2-Td21uBTfRtxxf-izDzTXvF60M0zFfcPRiMVoGk1HzMdmXUE", "dev_VQS0SvEH.", "on", null], ["s1:wrEidJWkuRtMlg8YUFFZR8WeMK_q2sO4EJTG1saLp-P47yWyDah_o8UGsxFu9wb0jQyljUeG", "dev_4mGjuv_F.", "removed", "dev_U7HvP51h_XH5"], ["s1:wrEidJWkuRtMlg8YUFFZR8WeMK_q2sO4EJTG1saLp-P47yWyDah_o8UGsxFu9wb0jQyljUeG", "dev_U7HvP51h.", "on", null]], "records": {"notes": {"dev_U7HvP51h.": 6, "dev_VQS0SvEH.": 1}}}
+0 problems
 ```

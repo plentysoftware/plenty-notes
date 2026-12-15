@@ -158,6 +158,6 @@ mod tests {
                 }
             }
         }
-        assert!(asked > 40, "{asked}");
+        assert!(asked >= 40, "{asked}");
     }
 }

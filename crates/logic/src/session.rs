@@ -1005,28 +1005,28 @@ mod tests {
     fn the_takeover_of_0_20_4_leaves_the_notes_folder_as_it_was() {
         let d = tempfile::tempdir().unwrap();
         let a = d.path();
-        let w = |rel: &str, text: &str| {
+        let put = |rel: &str, text: &str| {
             let p = a.join(rel);
             std::fs::create_dir_all(p.parent().unwrap()).unwrap();
             std::fs::write(p, text).unwrap();
         };
-        w(
+        put(
             "shared_prefs/plenty_notes.xml",
             r#"<map><string name="sort">az</string><set name="pinned"><string>Work/Plan.md</string></set><boolean name="templates_started" value="true" /></map>"#,
         );
-        w(
+        put(
             "shared_prefs/Prefs.xml",
             r#"<map><boolean name="plenty_secure_screen" value="false" /><boolean name="plenty_screenshots_asked" value="true" /></map>"#,
         );
-        w("files/Notes/Work/Plan.md", "# Plan\r\n- [x] done #work");
-        w("files/Notes/Work/.attachments/p.jpg", "JPEG");
-        w("files/Notes/.trash/1700000000000 Old.md", "old");
+        put("files/Notes/Work/Plan.md", "# Plan\r\n- [x] done #work");
+        put("files/Notes/Work/.attachments/p.jpg", "JPEG");
+        put("files/Notes/.trash/1700000000000 Old.md", "old");
         let id = notes::names::id_of("Work/Plan.md");
-        w(
+        put(
             &format!("files/note_history/{id}/1700000000000.md"),
             "an old version",
         );
-        w(
+        put(
             "files/notes_made.json",
             r#"{"Work/Plan.md": 1600000000000}"#,
         );

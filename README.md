@@ -49,22 +49,22 @@ Every note in Plenty Notes is a plain Markdown (.md) file in a folder you choose
 
 - **Three tabs**: Notes, Folders and Tags, in a coloured bar at the bottom.
 - **Your folder**: Pick any folder, including a Nextcloud, Syncthing or Dropbox folder, or keep notes inside the app.
-- **Organise**: Folders, pins and #tags. Search looks through every word of every note.
+- **Organise**: Folders, pins and #tags. Search looks through every word of every note. Hold a note to select several: pin them, move them, delete them or share them at once.
 - **Sort and view**: by when it was changed or made, or by title; as a list, a compact list of titles, or a grid of cards.
 - **Write**: A formatting row for headings, bold, strikethrough, lists, checkboxes, tables, quotes, code and links, and a formatted view.
 - **Photos and files**: Take a photo or add photos and files to a note. They sit next to it (in `.attachments`), so the note still shows them in any Markdown app. Photos are made smaller and lose where they were taken.
 - **Locked notes**: Give any note a password of its own (AES-256). Not another app, not your server, not us can read it without the password, and someone you share it with needs it too.
-- **Find in note**, and **details**: words, characters, lines, reading time, when it was made and changed.
-- **Old versions**: Your phone keeps a copy as you write, and Plenty Connect keeps every version it's sent, both for 30 days. Look at one and put it back.
-- **Templates**: Start a note from a shopping list, meeting notes, a journal page or your own. `{{date}}`, `{{time}}` and `{{weekday}}` are filled in.
+- **Find in note** (the search button at the top of a note: "3 of 7", next and previous), and **details**: words, characters, lines, reading time, when it was made and changed.
+- **Old versions**: Your phone keeps a copy as you write, and Plenty Connect keeps every version it's sent, both for 30 days. They have their own screen: look at one, formatted, and put it back.
+- **Templates**: Start a note from a shopping list, meeting notes, a journal page or your own (Start from, under a new note's title, or hold +). `{{date}}`, `{{time}}` and `{{weekday}}` are filled in. Settings › Templates makes, changes, renames and deletes them.
 - **Export and print**: A note as Markdown (with its photos, a .zip), plain text or a PDF, or printed.
 - **Open .md and .txt files** from any file app: read them, or add them to your notes. Share text, photos or PDFs to Plenty Notes to make a note.
 - **Widgets**: New note, one note you pick, and your pinned notes. A **New note** tile for Quick Settings, and shortcuts on the app's icon.
 - **Recycle bin**: Deleted notes (with their photos) wait 30 days, and go back to the folder they were in.
 - **Shared notes**: Share a folder or a single note with the household or just some people (each can change it or only read it) through Plenty Connect, or keep it on this phone only.
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link, photos and files included (up to 50 MB each). Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something. Old versions say who changed the note and on which phone.
-- **Sync with your other phone**, no server needed: pair two phones once with a QR code, and your notes, folders and templates (photos and files too) stay the same on both, encrypted, over your Wi-Fi. Or sync through a folder, locked with a password. Locked notes stay locked all the way.
-- **Your data**: Choose what to export (notes, photos and files, templates, the recycle bin, settings), Choose what to import, Move to a new phone, and Bring in notes from .md and .txt files. **Backups** (notes, photos and templates, to a folder and your server, locked with your backup password if you set one) have their own row.
+- **Sync with another device**, no server needed: pair two devices once with a QR code, and your notes, folders and templates (photos and files too) stay the same on both, encrypted, over your Wi-Fi. Or sync through a folder, locked with a password. Locked notes stay locked all the way, and a note too big to send is named and stays where it is.
+- **Your data**: Choose what to export (notes, photos and files, templates, the recycle bin, settings), Choose what to import, Transfer between devices, and Bring in notes from .md and .txt files. **Backups** (notes, photos and templates, to a folder and your server, locked with your backup password if you set one) have their own row.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern), Hide from screenshots, and locked notes.
 - **For tinkerers**: see exactly what the app stores (**Settings › Your data › What's stored**), and save your settings as a readable file.
@@ -101,7 +101,7 @@ Every note is a plain Markdown (.md) file in a folder you choose (in **Settings*
 <details>
 <summary><b>Can I sync notes with Nextcloud, Syncthing or my computer?</b></summary>
 
-Yes: pick a folder that Nextcloud, Syncthing, Dropbox or OneDrive keeps in step (**Settings › Notes folder**), and Plenty Notes uses it directly. To keep two of your own phones the same without a server, use **Settings › Plenty Connect › Other ways to sync › Sync with your other phone** (scan a code once; it syncs over your Wi-Fi, encrypted). Or join Plenty Connect to keep notes on your household's server and share them.
+Yes: pick a folder that Nextcloud, Syncthing, Dropbox or OneDrive keeps in step (**Settings › Notes folder**), and Plenty Notes uses it directly. To keep two of your own phones the same without a server, use **Settings › Plenty Connect › Other ways to sync › Sync with another device** (scan a code once; it syncs over your Wi-Fi, encrypted). Or join Plenty Connect to keep notes on your household's server and share them.
 
 </details>
 
@@ -150,7 +150,7 @@ Yes: open the note, then its menu, **Lock with a password**. The note (and its p
 <details>
 <summary><b>How do I add a photo or a file to a note?</b></summary>
 
-Tap 📎 at the start of the formatting row: take a photo, choose photos, or choose any file. It goes in where the cursor is, and shows in the formatted view. The note's photos and files are along the top of the note: tap one to open it, hold it to send it, save a copy or take it out. They're kept next to the note in a `.attachments` folder, so other Markdown apps show them too. Files up to 50 MB go to Plenty Connect and your other phone with the note (big ones in pieces; a server older than 0.12 takes 8 MB at most).
+Tap 📎 at the start of the formatting row: take a photo, choose photos, or choose any file. It goes in where the cursor is, and shows in the formatted view. The note's photos and files are tiles under its text: tap one to open it, hold it to send it, save a copy or take it out. They're kept next to the note in a `.attachments` folder, so other Markdown apps show them too. Files up to 50 MB go to Plenty Connect and your other phone with the note (big ones in pieces; a server older than 0.12 takes 8 MB at most).
 
 </details>
 
@@ -258,7 +258,7 @@ Open **Settings › Your data › Choose what to export**: one file with your da
 
 **With Plenty Connect:** install the apps on the new phone and join (scan the QR code in the Plenty Connect app and tap **Join all my apps**, or answer **Use Plenty Connect?** when an app starts for the first time). Everything of yours comes straight down.
 
-**Without a server:** on the old phone, open **Settings › Your data › Move to a new phone**, and follow the steps on both phones. Both phones need the same Wi-Fi (or one phone's hotspot). It's encrypted and goes straight from phone to phone. Or save a file on the old phone and bring it in on the new one.
+**Without a server:** on the old phone, open **Settings › Your data › Transfer between devices**, and follow the steps on both phones. Both phones need the same Wi-Fi (or one phone's hotspot). It's encrypted and goes straight from phone to phone. Or save a file on the old phone and bring it in on the new one.
 
 </details>
 
@@ -384,22 +384,23 @@ Still stuck? [Open an issue](https://github.com/plentysoftware/plenty-notes/issu
 
 ## Build
 
+Plenty Notes is written in Rust on [Plenty Core](https://github.com/plentysoftware/plenty-core), with Slint for its screens (from 0.21.0; 0.20.4 and older were Kotlin). The Build workflow (`.github/workflows/build.yml`) is the recipe:
+
 ```
 git clone --recurse-submodules https://github.com/plentysoftware/plenty-notes
 cd plenty-notes
-./gradlew :app:assembleFossDebug
+cargo test --workspace
+cd crates/app && cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release && cd ../..
+./gradlew -p android assembleDebug
 ```
 
 ## Credits
 
-Built on [ideas from Joplin and FUTO Notes (the code is new)](https://joplinapp.org/) and [Fossify Commons](https://github.com/FossifyOrg/Commons). Thank you to everyone who made them.
+Built in Rust on [Plenty Core](https://github.com/plentysoftware/plenty-core) (GPL-3.0), with ideas from [Joplin](https://joplinapp.org/) and [FUTO Notes](https://notes.futo.org/) (their ideas, not their code).
 
-| Also uses | Licence |
-|---|---|
-| [Markwon](https://github.com/noties/Markwon) (with its image plugin) | Apache-2.0 |
-| [commonmark-java](https://github.com/commonmark/commonmark-java) | BSD-2-Clause |
+With thanks to [Slint](https://slint.dev/) (GPL-3.0), [pulldown-cmark](https://github.com/pulldown-cmark/pulldown-cmark) (MIT), which reads Markdown for the formatted view, RustCrypto's aes-gcm, pbkdf2 and sha2, which lock notes (MIT or Apache-2.0), image, pdf-writer, flate2, serde_json, regex, base64, ureq and rustls (each MIT or Apache-2.0), zip (MIT), [jiff](https://github.com/BurntSushi/jiff) (MIT or Unlicense) and zxing-android-embedded (Apache-2.0).
 
-And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://apps.plentysoftware.org/credits/).
+And the libraries in every Plenty app: [every one, with its licence](https://apps.plentysoftware.org/credits/).
 
 ## Privacy
 

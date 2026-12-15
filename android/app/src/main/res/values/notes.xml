@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The names, icon colour and widget words Android shows, the only words Android needs outside Rust (0.20.4's) -->
+<resources>
+    <string name="app_name">Plenty Notes</string>
+    <string name="app_home_name">Notes</string>
+    <string name="notes_settings">Settings</string>
+    <string name="notes_new">New note</string>
+    <string name="wg_new_name">New note</string>
+    <string name="wg_new_description">One tap to a new note</string>
+    <string name="wg_note_name">A note</string>
+    <string name="wg_note_description">One note you pick, on your home screen</string>
+    <string name="wg_pinned_name">Pinned notes</string>
+    <string name="wg_pinned_description">Your pinned notes, and + for a new one</string>
+    <string name="wg_pick">Tap to pick a note</string>
+    <color name="notes_icon_background">#FF3D1F5C</color>
+    <color name="plenty_default_bar">#FF3D1F5C</color>
+</resources>

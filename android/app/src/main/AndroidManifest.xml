@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- only to sync with your own Plenty Connect server, once you join it, and with your other device (Wi-Fi, on
+         your own network); no other address, ever. Photos are never fetched from the web inside a note -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Sync with another device: finding your paired device on the Wi-Fi -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- Take a photo for a note, and scanning a code (asked for when first needed); the shell declares CAMERA -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- App lock with a fingerprint -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- Notes shows no notifications (handover §9) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" tools:node="remove" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" tools:node="remove" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false" android:extractNativeLibs="false" android:supportsRtl="true"
+        android:appCategory="productivity">
+        <!-- the Rust library plenty-shell loads when the app isn't open (the widgets, the door, sync, backups) -->
+        <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_notes" />
+        <!-- plenty-shell's PlentyActivity: Android's NativeActivity, which also takes a shortcut or a share while the
+             app is already open (plain NativeActivity drops it); the app asks took_new_intent when it comes back -->
+        <activity android:name="org.plentysoftware.shell.PlentyActivity" android:exported="true" android:label="@string/app_home_name"
+            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_notes" />
+        </activity>
+        <!-- 0.20.4's main screen's name, kept so home-screen icons and pinned shortcuts keep working; text, photos and
+             PDFs shared from another app become a new note; a .md or .txt opened from a file app is read here first
+             (content: addresses only: file: ones are never read) -->
+        <activity-alias android:name="org.plentysoftware.notes.NotesActivity" android:exported="true"
+            android:label="@string/app_home_name" android:targetActivity="org.plentysoftware.shell.PlentyActivity">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_notes" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/*" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="text/markdown" />
+                <data android:mimeType="text/x-markdown" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+        <!-- 0.20.4's note and settings screens' names (not exported, as then): one screen now -->
+        <activity-alias android:name="org.plentysoftware.notes.NoteEditorActivity" android:exported="false"
+            android:targetActivity="org.plentysoftware.shell.PlentyActivity" />
+        <activity-alias android:name="org.plentysoftware.notes.NotesSettingsActivity" android:exported="false"
+            android:label="@string/notes_settings" android:targetActivity="org.plentysoftware.shell.PlentyActivity" />
+        <!-- Android's "App settings" button opens Settings at the main page, through 0.20.4's alias name -->
+        <activity-alias android:name="org.plentysoftware.notes.SettingsEntry" android:exported="true"
+            android:label="@string/notes_settings" android:targetActivity="org.plentysoftware.shell.PlentyActivity">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_notes" />
+            <intent-filter>
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+        <!-- Plenty Connect: the server's QR code holds a plentyconnect://join link, which the phone's camera opens
+             here; plenty-shell's PlentyOpen opens Notes afresh with the link -->
+        <activity android:name="org.plentysoftware.connect.ConnectJoinActivity" android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="plentyconnect" android:host="join" />
+            </intent-filter>
+        </activity>
+        <!-- the three widgets: 0.20.4's provider class names, so placed widgets keep working; plenty-shell's
+             PlentyWidget draws each from Rust (not exported, as 0.20.4's) -->
+        <receiver android:name="org.plentysoftware.notes.NewNoteWidget" android:exported="false" android:label="@string/wg_new_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_new_note_info" />
+        </receiver>
+        <receiver android:name="org.plentysoftware.notes.NoteWidget" android:exported="false" android:label="@string/wg_note_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_note_info" />
+        </receiver>
+        <receiver android:name="org.plentysoftware.notes.PinnedWidget" android:exported="false" android:label="@string/wg_pinned_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_pinned_info" />
+        </receiver>
+        <!-- the Pinned notes widget's rows, a row's tap, and the A note widget's "Pick a note for the widget" -->
+        <service android:name="org.plentysoftware.shell.PlentyWidgetRows" android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <activity android:name="org.plentysoftware.shell.PlentyWidgetTap" android:exported="false"
+            android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity android:name="org.plentysoftware.shell.PlentyWidgetSetup" android:exported="true"
+            android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+        </activity>
+        <!-- the Quick Settings tile "New note": 0.20.4's service name; plenty-shell's PlentyTile opens a new note -->
+        <service android:name="org.plentysoftware.notes.NewNoteTile" android:exported="true"
+            android:icon="@drawable/nt_ic_new_note" android:label="@string/notes_new"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="android.service.quicksettings.ACTIVE_TILE" android:value="false" />
+            <meta-data android:name="org.plentysoftware.tile_open" android:value="new" />
+        </service>
+    </application>
+</manifest>

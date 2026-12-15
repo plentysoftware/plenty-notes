@@ -1,1 +1,5 @@
 /target/
+
+# Rust
+/crates/app/jniLibs
+/crates/app/target

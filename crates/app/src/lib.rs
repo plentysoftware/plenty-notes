@@ -2181,6 +2181,10 @@ fn wire_start(win: &NotesWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>)
                     camera_answered(phone2.as_ref());
                     opened_again(&win, &st_life, &phone2);
                 } else {
+                    // a focused box off a note (search, a dialog's) brought the keyboard back over nothing on return
+                    if win.get_screen() != 3 {
+                        win.invoke_release_focus();
+                    }
                     note::leaving(&win, &mut s, phone2.as_ref());
                     if !win.get_lock_shown() {
                         let mut t = s.t();

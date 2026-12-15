@@ -1,15 +1,37 @@
 # screens-small-phone: success
 
-- commit: ee4c34f67d7fce7ee2fea41f4715a4d5a697194e
+- commit: fce6be403e97edcc91da8980c476c8a39e9a712b
 - ref: main
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/49489293060
-- time: 2026-12-15T08:19:01Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/49510157689
+- time: 2026-12-15T10:49:43Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+- Settings > Plenty Connect: opened a new screen
+- Settings > Plenty Connect > Scan the QR code: opened a dialog
+- Settings > Plenty Connect > About Scan the QR code: opened a dialog
+- Settings > Plenty Connect > Paste a join link: opened a dialog
+- Settings > Other ways to sync: opened a new screen
+- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
+- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
+- Settings > Other ways to sync > About Sync through a folder: opened a dialog
+- Settings > Your data: opened a new screen
+- Settings > Your data > Choose what to export: opened a dialog
+- Settings > Your data > About Choose what to export: opened a dialog
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+- Settings > Your data > About Choose what to import: opened a dialog
+- Settings > Your data > Move to a new phone: opened a new screen
+- Settings > Your data > About Move to a new phone: opened a dialog
+- Settings > Your data > Bring in notes: opened another app (com.google.android.documentsui)
+- Settings > Your data > About Bring in notes: opened a dialog
+- Settings > Your data > What's stored: opened a dialog
+- Settings > Your data > About What's stored: opened a dialog
+- Settings > Backups: opened a new screen
+- Settings > Backups > Back up now, Never: changed something on the page
 - Settings > Backups > About Back up now: opened a dialog
 - Settings > Backups > Back up every day: changed something on the page
 - Settings > Backups > About Back up every day: opened a dialog
@@ -49,24 +71,7 @@
 - Settings > Make it yours > New note, Add: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Make it yours > About New note: opened a dialog
 - Settings > Make it yours > A note, Add: opened another app (com.google.android.apps.nexuslauncher)
-- Settings > Accessibility: opened a new screen
-- Settings > Accessibility > Bold text: changed something on the page
-- Settings > Accessibility > About Bold text: opened a dialog
-- Settings > Accessibility > High contrast: changed something on the page
-- Settings > Accessibility > About High contrast: opened a dialog
-- Settings > Accessibility > Easier reading spacing: changed something on the page
-- Settings > Accessibility > About Easier reading spacing: opened a dialog
-- Settings > Accessibility > Show ticks on switches: changed something on the page
-- Settings > Accessibility > About Show ticks on switches: opened a dialog
-- Settings > Accessibility > Bigger buttons: changed something on the page
-- Settings > Accessibility > About Bigger buttons: opened a dialog
-- Settings > Accessibility > No swiping: changed something on the page
-- Settings > Accessibility > About No swiping: opened a dialog
-- Settings > Accessibility > Less motion: changed something on the page
-- Settings > Accessibility > About Less motion: opened a dialog
-- Settings > Accessibility > Messages stay longer: changed something on the page
-- Settings > Accessibility > About Messages stay longer: opened a dialog
-- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
+- Settings > Accessibility: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Language and region: opened a new screen
 - Settings > Language and region > Language, English: opened a dialog
 - Settings > Language and region > About Language: opened a dialog
@@ -94,15 +99,10 @@
 - Settings > Privacy and security > Close open locked notes: opened a dialog
 - Settings > Privacy and security > About Close open locked notes: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen
-- Settings > About > Version, 0.21.0 (22): changed something on the page
-- Settings > About > About Version: opened a dialog
-- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
-- Settings > About > Privacy: opened another app (com.android.chrome)
-- Settings > About > About Privacy: opened a dialog
-- Settings > About > What's new: opened another app (com.android.chrome)
-- Settings > About > Fossify: opened another app (com.android.chrome)
-- Settings > About > About Fossify: opened a dialog
+- Settings > #shopping, 1 notes: opened a new screen
+- Settings > #shopping, 1 notes > Sort: opened a dialog
+- Settings > #shopping, 1 notes > Settings: opened a new screen
+- Settings > #shopping, 1 notes > All: opened a new screen
 
 ## dark (true black)
 

@@ -23,20 +23,42 @@
 
 use flate2 as _;
 
+pub mod backup;
 pub mod bin;
+pub mod data;
+pub mod export;
 pub mod files;
+pub mod history;
+pub mod lock;
 pub mod made;
 pub mod names;
+pub mod phonesync;
+pub mod settings;
+pub mod shares;
 pub mod store;
+pub mod sync;
+pub mod takeover;
+pub mod templates;
 pub mod text;
+pub mod views;
 pub mod words;
 
 /// The engine's sources, so a test can check every word they ask for is there.
 #[cfg(test)]
 pub(crate) const SOURCES: &[&str] = &[
     include_str!("bin.rs"),
+    include_str!("data.rs"),
     include_str!("files.rs"),
+    include_str!("history.rs"),
+    include_str!("lock.rs"),
     include_str!("names.rs"),
+    include_str!("phonesync.rs"),
+    include_str!("shares.rs"),
     include_str!("store.rs"),
+    include_str!("sync.rs"),
+    include_str!("templates.rs"),
     include_str!("text.rs"),
+    include_str!("views.rs"),
+    include_str!("export.rs"),
+    include_str!("settings.rs"),
 ];

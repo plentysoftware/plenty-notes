@@ -650,6 +650,7 @@ dependencies = [
  "flate2",
  "jiff",
  "plenty-crypto",
+ "plenty-model",
  "plenty-store",
  "plenty-ui",
  "regex",

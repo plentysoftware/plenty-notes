@@ -7,6 +7,7 @@ license.workspace = true
 
 [dependencies]
 plenty-crypto = { path = "../../plenty-core/crates/plenty-crypto" }
+plenty-model = { path = "../../plenty-core/crates/plenty-model" }
 plenty-store = { path = "../../plenty-core/crates/plenty-store" }
 plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
 jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }

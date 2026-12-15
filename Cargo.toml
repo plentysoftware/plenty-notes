@@ -1,0 +1,37 @@
+[workspace]
+resolver = "2"
+members = ["crates/notes"]
+# the app builds for Android with the Slint fork: its own workspace, as Plenty Core's sample (part 2)
+exclude = ["crates/app", "plenty-core", "plenty-apps"]
+
+[workspace.package]
+version = "0.21.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+
+# locked notes take 100,000 rounds and more: the hashing at full speed in tests too
+[profile.dev.package.sha2]
+opt-level = 3
+[profile.dev.package.pbkdf2]
+opt-level = 3
+[profile.dev.package.hmac]
+opt-level = 3
+[profile.dev.package.aes-gcm]
+opt-level = 3
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

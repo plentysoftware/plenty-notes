@@ -2,31 +2,31 @@
 
 ## Version
 
-0.20.4 (beta), December 2026. Shared code: plenty-apps 3c7eaa8.
+Released: **0.20.4 (beta)**, December 2026, Kotlin on plenty-apps 3c7eaa8 (VERSION_CODE 21). In the works: **0.21.0 (beta), rewritten in Rust** on Plenty Core (branch `rust`).
 
-## What it does now
+## The Rust rewrite (branch `rust`)
 
-Markdown notes in a folder you pick, with folders, tags, templates, locked notes, history, and Plenty Connect or phone-to-phone sync.
+- **15 Dec:** the outline (`docs/20261215 Plenty Notes Rust outline 1.0.0.md`, also in the inbox) was written, and work went straight ahead on the family's earlier answers (Declan's "keep flowing when the answers exist"), without waiting for a go.
+- **Part 1 (15 Dec, in progress):** the engine (`crates/notes`), Plenty Core's pieces (branch `notes-core`), the app logic (`crates/logic`).
+- **Next:** part 2 (the app crate, `android/`, workflows, GitHub's APK), part 3 (the Pixel 9a check), then 0.21.0 once Plenty Core is released with Notes' pieces.
+- `docs/REWRITE.md` is the inventory (handover §9) with ticks.
 
-## In 0.20.1
+## Decisions made for Declan
 
-- The server's reasons in plain words, per note.
-- Phone-to-phone sync sends a few notes at a time; a note too big to send stays here and the page says which one.
-- "Keep a copy on Plenty Connect" travels with settings; this phone's own settings stay here.
+- 15 Dec: workspace as Warranty's (0.21.0, family answer 73; GPL-3.0-or-later; `crates/notes`; Plenty Core as a submodule at `notes-core`). The Kotlin app stays at the root until part 2, as Warranty's did.
 
 ## Held (waiting for Declan's go)
 
-- Nothing.
+- None yet.
 
-## Known issues
+## Open questions
 
-- None known. See the latest screens report for checker noise.
+- None.
 
-## Click-test first
+## For the Plenty Core chat
 
-- Sync with your other phone with one very big note.
-- Move to a new phone over Wi-Fi.
+- Branch `notes-core` (from main 0.16.1, with 0.17.0 merged in): see Plenty Core's STATUS.
 
 ## For the Plenty Connect chat
 
-- Nothing.
+- Handover §11 (Standard notes): Notes' backups follow answer 21 (no size limit where the server lists `backup-any-size`); "Move to a new phone" → "Transfer between devices" in the listing; Old versions screen and Find for `apps.py` when 0.21.0 is released.

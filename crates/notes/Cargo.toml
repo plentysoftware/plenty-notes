@@ -1,0 +1,25 @@
+[package]
+name = "notes"
+description = "Plenty Notes' engine: the notes folder (notes, folders, pins, tags, search), photos and files, the bin, templates, old versions, made dates, locked notes, sharing, Plenty Connect's and Sync with another device's records, import and export, the takeover of 0.20.4, and the words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+plenty-crypto = { path = "../../plenty-core/crates/plenty-crypto" }
+plenty-store = { path = "../../plenty-core/crates/plenty-store" }
+plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+# the pure-Rust deflate for zip (as Plenty Core's plenty-crypto)
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+regex = { version = "1", default-features = false, features = ["std", "unicode-perl", "unicode-case"] }
+sha2 = "0.10"
+base64 = "0.22"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

@@ -1,0 +1,10 @@
+{
+  "about": "Words of 0.20.4 the design handover 1.1.0 (§4 #13, #15, §5.1, §5.4) and the family's answers (backups keep 7, answer 20; 'device', Plenty Core's replaces) reword on purpose, each replacing the 0.20.4 word with its key.",
+  "words": {
+    "ns_too_big_for_phone_one": "“%1$s” is too big to sync with another device, so it stays on this phone only. Split it into smaller notes to sync it.",
+    "ns_too_big_for_phone_more": "“%1$s” and %2$d more are too big to sync with another device, so they stay on this phone only. Split them into smaller notes to sync them.",
+    "nb_folder_info": "Any folder on this phone or a cloud folder. The newest 7 backups are kept there.",
+    "nb_server_info": "Your server keeps the last 7 backups from this phone.",
+    "nt_no_pinned": "No pinned notes. Select a note and tap Pin."
+  }
+}

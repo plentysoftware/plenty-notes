@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: ee4c34f67d7fce7ee2fea41f4715a4d5a697194e
+- commit: fce6be403e97edcc91da8980c476c8a39e9a712b
 - ref: main
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/49489293149
-- time: 2026-12-15T08:31:54Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/49510157834
+- time: 2026-12-15T10:35:33Z
 
 ## Errors
 ```
@@ -126,8 +126,8 @@
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:-8lzmCqwmH5L9FvfDaEopqLM5Thnshe7pH3V1vO57irdwqUEog", "dev_ssdAxtOX.", "removed", null], ["s1:VJsg5fM6-AXDmfuGkjTwDBfvYB-qw4gYs6ELZK7FPCsktvQJJLA", "dev_Dy13bsIP.", "on", null], ["s1:I1iAUIXXkkLQdi9DCNfxLGf-YtVislVaOTHv_HUZwcF6YaTq2LwewJZUn1EEvjstpaNY2R8U", "dev_LX0A_cci.", "on", null]], "records": {"notes": {"dev_Dy13bsIP.": 1, "dev_LX0A_cci.": 6}}}
-- uninstalled and installed again: {"devices": [["s1:-8lzmCqwmH5L9FvfDaEopqLM5Thnshe7pH3V1vO57irdwqUEog", "dev_ssdAxtOX.", "removed", null], ["s1:VJsg5fM6-AXDmfuGkjTwDBfvYB-qw4gYs6ELZK7FPCsktvQJJLA", "dev_Dy13bsIP.", "on", null], ["s1:I1iAUIXXkkLQdi9DCNfxLGf-YtVislVaOTHv_HUZwcF6YaTq2LwewJZUn1EEvjstpaNY2R8U", "dev_LX0A_cci.", "removed", "dev_oVffo1QeNDk5"], ["s1:I1iAUIXXkkLQdi9DCNfxLGf-YtVislVaOTHv_HUZwcF6YaTq2LwewJZUn1EEvjstpaNY2R8U", "dev_oVffo1Qe.", "on", null]], "records": {"notes": {"dev_Dy13bsIP.": 1, "dev_oVffo1Qe.": 6}}}
-- left and joined again: {"devices": [["s1:-8lzmCqwmH5L9FvfDaEopqLM5Thnshe7pH3V1vO57irdwqUEog", "dev_ssdAxtOX.", "removed", null], ["s1:VJsg5fM6-AXDmfuGkjTwDBfvYB-qw4gYs6ELZK7FPCsktvQJJLA", "dev_Dy13bsIP.", "on", null], ["s1:I1iAUIXXkkLQdi9DCNfxLGf-YtVislVaOTHv_HUZwcF6YaTq2LwewJZUn1EEvjstpaNY2R8U", "dev_LX0A_cci.", "removed", "dev_oVffo1QeNDk5"], ["s1:I1iAUIXXkkLQdi9DCNfxLGf-YtVislVaOTHv_HUZwcF6YaTq2LwewJZUn1EEvjstpaNY2R8U", "dev_oVffo1Qe.", "on", null]], "records": {"notes": {"dev_Dy13bsIP.": 1, "dev_oVffo1Qe.": 6}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:l_O-AKlAKuayb-YoHOfszNI2QctEakavkUJKUFdsehZNGkkyfA", "dev_7Bsd6LHI.", "removed", null], ["s1:x2F5srSRFiCgm61Q0B8dGzMKtbNeAGfIDAeyBfAOzb0d9v_lnjk", "dev_uB4KsYf7.", "on", null], ["s1:ad2zHW2b0AIqDGhq1bBup58TDOd0Y6qfHOOaH5dJoCcyhbSofPJ7XRddLrsypUZwMQETdi0j", "dev_yz1v8sQT.", "on", null]], "records": {"notes": {"dev_uB4KsYf7.": 1, "dev_yz1v8sQT.": 6}}}
+- uninstalled and installed again: {"devices": [["s1:l_O-AKlAKuayb-YoHOfszNI2QctEakavkUJKUFdsehZNGkkyfA", "dev_7Bsd6LHI.", "removed", null], ["s1:x2F5srSRFiCgm61Q0B8dGzMKtbNeAGfIDAeyBfAOzb0d9v_lnjk", "dev_uB4KsYf7.", "on", null], ["s1:ad2zHW2b0AIqDGhq1bBup58TDOd0Y6qfHOOaH5dJoCcyhbSofPJ7XRddLrsypUZwMQETdi0j", "dev_yz1v8sQT.", "removed", "dev_eW1NFaWsm11I"], ["s1:ad2zHW2b0AIqDGhq1bBup58TDOd0Y6qfHOOaH5dJoCcyhbSofPJ7XRddLrsypUZwMQETdi0j", "dev_eW1NFaWs.", "on", null]], "records": {"notes": {"dev_eW1NFaWs.": 6, "dev_uB4KsYf7.": 1}}}
+- left and joined again: {"devices": [["s1:l_O-AKlAKuayb-YoHOfszNI2QctEakavkUJKUFdsehZNGkkyfA", "dev_7Bsd6LHI.", "removed", null], ["s1:x2F5srSRFiCgm61Q0B8dGzMKtbNeAGfIDAeyBfAOzb0d9v_lnjk", "dev_uB4KsYf7.", "on", null], ["s1:ad2zHW2b0AIqDGhq1bBup58TDOd0Y6qfHOOaH5dJoCcyhbSofPJ7XRddLrsypUZwMQETdi0j", "dev_yz1v8sQT.", "removed", "dev_eW1NFaWsm11I"], ["s1:ad2zHW2b0AIqDGhq1bBup58TDOd0Y6qfHOOaH5dJoCcyhbSofPJ7XRddLrsypUZwMQETdi0j", "dev_eW1NFaWs.", "on", null]], "records": {"notes": {"dev_eW1NFaWs.": 6, "dev_uB4KsYf7.": 1}}}
 0 problems
 ```

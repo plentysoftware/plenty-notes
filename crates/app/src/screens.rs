@@ -65,7 +65,7 @@ fn card(st: &Ui, phone: &dyn AppPhone, n: &Note, selected: bool) -> NCard {
     let preview = if n.locked {
         w("nl_locked_short")
     } else {
-        n.preview.clone()
+        shown_preview(&n.preview)
     };
     let ticks = views::tick_pill(n).unwrap_or_default();
     NCard {
@@ -78,6 +78,35 @@ fn card(st: &Ui, phone: &dyn AppPhone, n: &Note, selected: bool) -> NCard {
         locked: n.locked,
         selected,
     }
+}
+
+/// A preview as the screen draws it: Slint's fonts on Android have no ☐ or ☑ (they show as empty boxes), so
+/// they're □ and ✓; a link shows its words only.
+pub(crate) fn shown_preview(p: &str) -> String {
+    let p = p.replace('☐', "□").replace('☑', "✓");
+    let mut out = String::with_capacity(p.len());
+    let mut rest = p.as_str();
+    while let Some(open) = rest.find('[') {
+        let (before, from) = rest.split_at(open);
+        out.push_str(before);
+        let link = from.find("](").and_then(|mid| {
+            let words = from.get(1..mid)?;
+            let end = from.get(mid..)?.find(')')? + mid;
+            (!words.contains('[')).then_some((words, end))
+        });
+        match link {
+            Some((words, end)) => {
+                out.push_str(words);
+                rest = from.get(end + 1..).unwrap_or("");
+            }
+            None => {
+                out.push('[');
+                rest = from.get(1..).unwrap_or("");
+            }
+        }
+    }
+    out.push_str(rest);
+    out
 }
 
 fn pairs(cards: &[NCard]) -> Vec<NPair> {
@@ -795,7 +824,19 @@ pub(crate) fn wire(win: &NotesWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPh
         if !theirs {
             items.push((w("nt_share_menu"), "share".to_string(), false));
         }
-        items.push((w("notes_send_once_menu"), "send".to_string(), false));
+        // locked notes are left out of Send once: with only those, there's nothing to send
+        let locked: Vec<String> = s
+            .t()
+            .notes(phone.as_ref())
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|n| n.locked)
+            .map(|n| n.path)
+            .collect();
+        let all_locked = s.selected.iter().all(|p| locked.contains(p));
+        if !all_locked {
+            items.push((w("notes_send_once_menu"), "send".to_string(), false));
+        }
         menu(&win, &mut s, "select_more", items);
     });
     on!(win, st, phone, on_undo, || {
@@ -902,3 +943,14 @@ pub(crate) fn wire(win: &NotesWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPh
 }
 
 use crate::files;
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn previews_are_drawn_with_letters_the_phone_has() {
+        assert_eq!(
+            super::shown_preview("☐ milk · ☑ bread · see [the plants](https://example.org) [x"),
+            "□ milk · ✓ bread · see the plants [x"
+        );
+    }
+}

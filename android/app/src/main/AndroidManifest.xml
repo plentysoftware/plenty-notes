@@ -24,7 +24,7 @@
         <!-- plenty-shell's PlentyActivity: Android's NativeActivity, which also takes a shortcut or a share while the
              app is already open (plain NativeActivity drops it); the app asks took_new_intent when it comes back -->
         <activity android:name="org.plentysoftware.shell.PlentyActivity" android:exported="true" android:label="@string/app_home_name"
-            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize|stateAlwaysHidden"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
             <meta-data android:name="android.app.lib_name" android:value="plenty_notes" />
         </activity>

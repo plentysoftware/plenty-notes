@@ -109,13 +109,26 @@ pub(crate) fn shown_preview(p: &str) -> String {
     out
 }
 
+/// A grid card's preview: half as wide, so about half as long (Slint's text gives a wrapped preview its full
+/// height, past the card's three lines).
+const GRID_PREVIEW: usize = 70;
+
+fn grid_card(mut c: NCard) -> NCard {
+    if c.preview.chars().count() > GRID_PREVIEW {
+        let cut: String = c.preview.chars().take(GRID_PREVIEW).collect();
+        let cut = cut.rsplit_once(' ').map(|(a, _)| a).unwrap_or(&cut);
+        c.preview = format!("{}…", cut.trim_end()).into();
+    }
+    c
+}
+
 fn pairs(cards: &[NCard]) -> Vec<NPair> {
     cards
         .chunks(2)
         .enumerate()
         .map(|(i, c)| {
-            let left = c.first().cloned().unwrap_or_default();
-            let right = c.get(1).cloned();
+            let left = c.first().cloned().map(grid_card).unwrap_or_default();
+            let right = c.get(1).cloned().map(grid_card);
             NPair {
                 left,
                 two: right.is_some(),
@@ -952,5 +965,16 @@ mod tests {
             super::shown_preview("☐ milk · ☑ bread · see [the plants](https://example.org) [x"),
             "□ milk · ✓ bread · see the plants [x"
         );
+    }
+
+    #[test]
+    fn grid_cards_have_shorter_previews() {
+        let c = super::NCard {
+            preview: "word ".repeat(30).into(),
+            ..Default::default()
+        };
+        let g = super::grid_card(c);
+        assert!(g.preview.chars().count() <= super::GRID_PREVIEW + 1);
+        assert!(g.preview.ends_with("word…"));
     }
 }

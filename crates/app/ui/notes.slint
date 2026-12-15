@@ -100,7 +100,7 @@ component NoteCard inherits Holdable {
             Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/lock.svg"); colorize: PlentyTheme.quiet; width: 20px; height: 20px; accessible-role: none; }
             Text { text: root.card.preview; color: PlentyTheme.quiet; font-size: 1.071rem; accessible-role: none; }
         }
-        if !root.compact && !root.card.locked && root.card.preview != "": Text { text: root.card.preview; color: PlentyTheme.quiet; font-size: 1.071rem; wrap: word-wrap; min-height: 0px; max-height: 4.6rem; overflow: elide; accessible-role: none; }
+        if !root.compact && !root.card.locked && root.card.preview != "": Text { text: root.card.preview; color: PlentyTheme.quiet; font-size: 1.071rem; wrap: word-wrap; max-height: 4.6rem; overflow: elide; accessible-role: none; }
         if !root.compact: HorizontalLayout {
             spacing: 6px;
             alignment: start;
@@ -161,6 +161,8 @@ export component NotesWindow inherits PlentyWindow {
     changed tab => { self.take-back-focus(); }
     // the lock card's password box, the editor or a dialog's text box going away left the focus nowhere, and Back
     // closed the app (the Pixel check: Back after unlocking a note)
+    // for Rust: the base window's function isn't reachable from the generated code
+    public function release-focus() { self.take-back-focus(); }
     changed n-locked => { self.take-back-focus(); }
     changed n-formatted => { self.take-back-focus(); }
     changed dialog => { if self.dialog == 0 { self.take-back-focus(); } }

@@ -186,6 +186,10 @@ pub trait AppPhone: Phone {
     fn handed_text(&self) -> Option<String> {
         None
     }
+    /// The subject another app gave with what it shared (a shared note's title, as 0.20.4).
+    fn handed_subject(&self) -> Option<String> {
+        None
+    }
     /// The backup password is set.
     fn has_backup_password(&self) -> bool {
         false
@@ -1161,6 +1165,13 @@ fn open_at(win: &NotesWindow, st: &mut Ui, phone: &dyn AppPhone, place: &str) {
         SEARCH => {
             screens::go_tab(win, st, phone, 0);
             win.set_main_search(SharedString::new());
+            // once the Notes screen is drawn, the cursor goes into its search box (the keyboard comes up)
+            let weak = win.as_weak();
+            slint::Timer::single_shot(std::time::Duration::from_millis(300), move || {
+                if let Some(win) = weak.upgrade() {
+                    win.set_main_search_focus(win.get_main_search_focus() + 1);
+                }
+            });
         }
         HANDED_PLACE => note::handed(win, st, phone),
         SETTINGS_PLACE => {

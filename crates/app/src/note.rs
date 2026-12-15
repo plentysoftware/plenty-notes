@@ -64,7 +64,12 @@ pub(crate) fn blocks_of(st: &Ui, phone: &dyn AppPhone, path: &str, text: &str) -
                 Block::Heading { level, inline } => {
                     m.kind = 0;
                     m.level = i32::from(*level);
-                    m.text = styled(inline);
+                    // headings in bold, as the design (StyledText has no weight of its own)
+                    m.text = if inline.trim().is_empty() {
+                        styled(inline)
+                    } else {
+                        styled(&format!("**{}**", inline.trim()))
+                    };
                     m.plain = markdown::unmark(inline).into();
                 }
                 Block::Paragraph { inline } => {
@@ -194,15 +199,17 @@ fn tiles(st: &Ui, phone: &dyn AppPhone, path: &str, text: &str) -> (Vec<String>,
 fn show(win: &NotesWindow, st: &mut Ui, phone: &dyn AppPhone) {
     let Some(o) = st.note.clone() else { return };
     win.set_n_folder_line(folder_line(st, phone, &o).into());
+    let taps = !o.view_only && !o.template && o.outside.is_none() && !o.locked;
+    // "Tap to move the note" only where a tap moves it (not a template, a view-only note or a locked one)
     win.set_n_folder_spoken(
-        if o.path.is_empty() {
+        if o.path.is_empty() || !taps {
             folder_line(st, phone, &o)
         } else {
             fill("notes_move_from", &[&folder_line(st, phone, &o)])
         }
         .into(),
     );
-    win.set_n_folder_taps(!o.view_only && !o.template && o.outside.is_none() && !o.locked);
+    win.set_n_folder_taps(taps);
     win.set_n_pinned(!o.path.is_empty() && st.t().pinned(&o.path));
     win.set_n_has_pin(!o.template && o.outside.is_none() && !o.path.is_empty());
     win.set_n_has_menu(o.outside.is_none());
@@ -330,6 +337,10 @@ pub(crate) fn save_now(win: &NotesWindow, st: &mut Ui, phone: &dyn AppPhone) {
         match made {
             Ok(p) => {
                 o.title = title_of(&p).to_string();
+                // a name already taken gets " 2": the box says so, or each save renamed it again (the Pixel check)
+                if !title.is_empty() && o.title != title {
+                    win.set_n_title(o.title.as_str().into());
+                }
                 o.path = p;
                 o.saved = text;
                 o.new = false;
@@ -362,6 +373,9 @@ pub(crate) fn save_now(win: &NotesWindow, st: &mut Ui, phone: &dyn AppPhone) {
         if let Ok(p) = r {
             o.title = title_of(&p).to_string();
             o.path = p;
+            if o.title != title {
+                win.set_n_title(o.title.as_str().into());
+            }
         }
     }
     o.new = false;
@@ -468,6 +482,11 @@ pub(crate) fn handed(win: &NotesWindow, st: &mut Ui, phone: &dyn AppPhone) {
     }
     screens::go_tab(win, st, phone, 0);
     new_note(win, st, phone, "", text);
+    // the subject it came with is the title, as 0.20.4 (a title can't hold `/`)
+    if let Some(subject) = phone.handed_subject() {
+        win.set_n_title(subject.replace('/', "-").into());
+        win.set_n_dirty(true);
+    }
     if !files.is_empty() {
         save_now_forced(win, st, phone);
         add_files(win, st, phone, files);
@@ -557,6 +576,21 @@ fn attach_menu(win: &NotesWindow, st: &mut Ui) {
             (w("nf_file"), "file".into(), false),
         ],
     );
+}
+
+/// Who made an old version, as the design: "You, on Pixel 9a" for this phone's own copies, a capital first.
+fn who_line(phone: &dyn AppPhone, v: &notes::history::Version, my_name: Option<&str>) -> String {
+    let device = phone.device_name();
+    let line = if !v.from_server && !device.trim().is_empty() {
+        fill("nh_you_on", &[&device])
+    } else {
+        notes::history::who(v, my_name)
+    };
+    let mut c = line.chars();
+    match c.next() {
+        Some(f) => f.to_uppercase().chain(c).collect(),
+        None => line,
+    }
 }
 
 /// The note's ⋮ in groups (§5.7): items hide where they don't apply.
@@ -1281,12 +1315,12 @@ fn show_versions(win: &NotesWindow, st: &mut Ui, phone: &dyn AppPhone) {
             let preview = if notelock::is_locked(&v.text) {
                 w("nl_locked_short")
             } else {
-                notes::text::preview(&v.text)
+                screens::shown_preview(&notes::text::preview(&v.text))
             };
             NVersion {
                 heading: shown.into(),
                 time: time_of(st, phone, v.at).into(),
-                who: notes::history::who(v, my_name.as_deref()).into(),
+                who: who_line(phone, v, my_name.as_deref()).into(),
                 kept: version_kept(v).into(),
                 preview: preview.into(),
             }
@@ -1388,7 +1422,7 @@ fn open_version(win: &NotesWindow, st: &mut Ui, phone: &dyn AppPhone, i: usize) 
             win.set_o_who(
                 format!(
                     "{} · {}",
-                    notes::history::who(&v, my_name.as_deref()),
+                    who_line(phone, &v, my_name.as_deref()),
                     version_kept(&v)
                 )
                 .into(),

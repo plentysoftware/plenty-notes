@@ -332,6 +332,9 @@ impl crate::AppPhone for Android<'static> {
     fn handed_text(&self) -> Option<String> {
         plenty_shell::widget::opened_text(self.0)
     }
+    fn handed_subject(&self) -> Option<String> {
+        plenty_shell::widget::opened_subject(self.0)
+    }
     fn has_backup_password(&self) -> bool {
         plenty_shell::secret::has_backup_password(self.0)
     }
@@ -449,6 +452,8 @@ impl crate::AppPhone for Android<'static> {
     }
     fn widget_set(&self, _widget: i32) {
         let _ = plenty_shell::widget::refresh_all(self.0);
+        // back to the home screen with the new widget, as 0.20.4's picker closed
+        plenty_shell::widget::done_setting_up(self.0);
     }
 }
 

@@ -59,7 +59,7 @@ component Pill inherits Rectangle {
     pl := HorizontalLayout {
         x: 8px;
         spacing: 4px;
-        if root.tick: Text { text: "✓"; color: PlentyTheme.text-accent; font-size: 0.857rem; font-weight: 700; vertical-alignment: center; accessible-role: none; }
+        if root.tick: Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/check.svg"); colorize: PlentyTheme.text-accent; width: 14px; height: 14px; accessible-role: none; }
         Text { text: root.text; color: PlentyTheme.text; font-size: 0.857rem; font-weight: 700; vertical-alignment: center; accessible-role: none; }
     }
 }
@@ -83,6 +83,7 @@ component NoteCard inherits Holdable {
     VerticalLayout {
         padding: root.compact ? 12px : 16px;
         spacing: 6px;
+        alignment: start;
         HorizontalLayout {
             spacing: 8px;
             Text { text: root.card.title; color: PlentyTheme.text; font-size: 1.214rem; font-weight: 700; horizontal-stretch: 1; wrap: word-wrap; accessible-role: none; }
@@ -99,7 +100,7 @@ component NoteCard inherits Holdable {
             Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/lock.svg"); colorize: PlentyTheme.quiet; width: 20px; height: 20px; accessible-role: none; }
             Text { text: root.card.preview; color: PlentyTheme.quiet; font-size: 1.071rem; accessible-role: none; }
         }
-        if !root.compact && !root.card.locked && root.card.preview != "": Text { text: root.card.preview; color: PlentyTheme.quiet; font-size: 1.071rem; wrap: word-wrap; max-height: 4.6rem; overflow: elide; accessible-role: none; }
+        if !root.compact && !root.card.locked && root.card.preview != "": Text { text: root.card.preview; color: PlentyTheme.quiet; font-size: 1.071rem; wrap: word-wrap; min-height: 0px; max-height: 4.6rem; overflow: elide; accessible-role: none; }
         if !root.compact: HorizontalLayout {
             spacing: 6px;
             alignment: start;
@@ -158,6 +159,11 @@ export component NotesWindow inherits PlentyWindow {
     }
     changed screen => { self.take-back-focus(); }
     changed tab => { self.take-back-focus(); }
+    // the lock card's password box, the editor or a dialog's text box going away left the focus nowhere, and Back
+    // closed the app (the Pixel check: Back after unlocking a note)
+    changed n-locked => { self.take-back-focus(); }
+    changed n-formatted => { self.take-back-focus(); }
+    changed dialog => { if self.dialog == 0 { self.take-back-focus(); } }
     // 0 the tabs, 1 settings, 2 first open, 3 a note, 4 old versions, 5 the bin, 6 one old version, 7 joining,
     // 8 use Plenty Connect?, 9 blocked for privacy
     in-out property <int> screen: 2;
@@ -218,6 +224,8 @@ export component NotesWindow inherits PlentyWindow {
     in property <bool> select-can-change;
     in property <string> problem;
     callback main-searched(string);
+    // raised by one: the cursor goes into the search box (the Search shortcut)
+    in-out property <int> main-search-focus;
     callback chip-chosen(int);
     callback open-settings();
     callback sort-tapped();
@@ -562,6 +570,7 @@ export component NotesWindow inherits PlentyWindow {
                 searchable: true;
                 search-hint: root.search-hint;
                 search <=> root.main-search;
+                search-focus: root.main-search-focus;
                 searched(t) => { root.main-searched(t); }
                 chips: root.tab == 0 ? root.chips : [];
                 chip <=> root.chip;
@@ -677,7 +686,7 @@ export component NotesWindow inherits PlentyWindow {
             }
             BottomBar {
                 tabs: root.tabs;
-                current: root.tab;
+                current <=> root.tab;
                 labels-always: root.tab-labels;
                 chosen(i) => { root.tab = i; root.tab-chosen(i); }
             }
@@ -741,10 +750,14 @@ export component NotesWindow inherits PlentyWindow {
                 padding-right: 20px;
                 padding-top: 12px;
                 spacing: 6px;
+                vertical-stretch: 0;
+                // as tall as the title's lines (it stretched, leaving a gap under a short title: the Pixel check)
                 Rectangle {
-                    min-height: 44px;
+                    vertical-stretch: 0;
+                    height: max(44px, tit.preferred-height);
                     tit := TextInput {
                         width: parent.width;
+                        height: parent.height;
                         text <=> root.n-title;
                         read-only: root.n-read-only || root.n-locked;
                         color: PlentyTheme.text;
@@ -755,10 +768,11 @@ export component NotesWindow inherits PlentyWindow {
                         accessible-label: root.n-title-hint;
                         edited => { root.n-dirty = true; root.n-edited(); }
                     }
-                    if root.n-title == "": Text { x: 0; width: parent.width; text: root.n-title-hint; color: PlentyTheme.quiet; font-size: 1.857rem; font-weight: 700; accessible-role: none; }
+                    if root.n-title == "": Text { x: 0; y: 0; width: parent.width; height: tit.preferred-height; vertical-alignment: top; text: root.n-title-hint; color: PlentyTheme.quiet; font-size: 1.857rem; font-weight: 700; accessible-role: none; }
                 }
                 Rectangle {
                     min-height: PlentyTheme.touch;
+                    vertical-stretch: 0;
                     accessible-role: button;
                     accessible-label: root.n-folder-spoken;
                     accessible-action-default => { if root.n-folder-taps { root.n-folder-tapped(); } }
@@ -767,12 +781,14 @@ export component NotesWindow inherits PlentyWindow {
                         alignment: start;
                         Image { source: @image-url("icons/tab-folders.svg"); colorize: PlentyTheme.quiet; width: 20px; height: 20px; y: (parent.height - self.height) / 2; accessible-role: none; }
                         Text { text: root.n-folder-line; color: PlentyTheme.quiet; font-size: 1.0rem; vertical-alignment: center; wrap: word-wrap; accessible-role: none; }
-                        if root.n-folder-taps: Text { text: "⏷"; color: PlentyTheme.quiet; font-size: 1.0rem; vertical-alignment: center; accessible-role: none; }
+                        // Core's chevron turned to point down (the ⏷ letter isn't in the phone's fonts)
+                        if root.n-folder-taps: Image { source: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/chevron.svg"); transform-rotation: 90deg; colorize: PlentyTheme.quiet; width: 18px; height: 18px; y: (parent.height - self.height) / 2; accessible-role: none; }
                     }
                     if root.n-folder-taps: TouchArea { clicked => { root.n-folder-tapped(); } }
                 }
                 if root.n-start-from.length > 0 && root.n-text == "": VerticalLayout {
                     spacing: 4px;
+                    vertical-stretch: 0;
                     Text { text: root.n-start-label; color: PlentyTheme.quiet; font-size: 0.929rem; accessible-role: AccessibleRole.text; }
                     Flickable {
                         height: PlentyTheme.touch;

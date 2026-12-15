@@ -1,15 +1,16 @@
 # screens-sideways: success
 
-- commit: ee4c34f67d7fce7ee2fea41f4715a4d5a697194e
+- commit: fce6be403e97edcc91da8980c476c8a39e9a712b
 - ref: main
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/49489293060
-- time: 2026-12-15T08:24:22Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/49510157689
+- time: 2026-12-15T11:28:00Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+- Settings > Backups > Back up every day: changed something on the page
 - Settings > Backups > About Back up every day: opened a dialog
 - Settings > Backups > Password for backups: opened a dialog
 - Settings > Backups > About Password for backups: opened a dialog
@@ -45,12 +46,11 @@
 - Settings > Make it yours > About Spacing: opened a dialog
 - Settings > Make it yours > Names under the tabs, Always: opened a dialog
 - Settings > Make it yours > About Names under the tabs: opened a dialog
-- Settings > Make it yours > New note, Add: **nothing happened**
+- Settings > Make it yours > New note, Add: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Make it yours > About New note: opened a dialog
 - Settings > Make it yours > A note, Add: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Make it yours > About A note: opened a dialog
-- Settings > Make it yours > Pinned notes, Add: **nothing happened**
-- Settings > Make it yours > About Pinned notes: opened a dialog
+- Settings > Make it yours > Pinned notes, Add: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Accessibility: opened a new screen
 - Settings > Accessibility > Bold text: changed something on the page
 - Settings > Accessibility > About Bold text: opened a dialog
@@ -102,7 +102,7 @@
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > Privacy: opened another app (com.android.chrome)
 - Settings > About > About Privacy: opened a dialog
-- Settings > About > What's new: opened another app (com.android.chrome)
+- Settings > About > What's new: opened a web page in the browser
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
 
@@ -129,5 +129,5 @@
 
 ## The icon on the home screen
 
-3 problems
+1 problems
 ```

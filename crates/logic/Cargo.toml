@@ -1,6 +1,6 @@
 [package]
 name = "notes-logic"
-description = "Plenty Notes' app logic without screens: the notes folder chosen (inside the app or picked), what's kept beside it, the takeover of 0.20.4, the changes people make (saving with old versions and made dates, moving with pins, sharing and locks following, the bin with Undo), locked notes closing by themselves, all testable on a computer through the Phone trait"
+description = "Plenty Notes' app logic without screens: the notes folder chosen (inside the app or picked), what's kept beside it, the takeover of 0.20.4, the changes people make (with old versions, made dates, pins, sharing and locks following, the bin with Undo), locked notes, Plenty Connect's round, Sync with another device, Your data and Backups, Notes' Settings pages, widgets, the tile and shortcuts, printing and PDF, all testable on a computer through the Phone trait"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -10,6 +10,14 @@ notes = { path = "../notes" }
 serde_json = { version = "1", features = ["preserve_order"] }
 plenty-store = { path = "../../plenty-core/crates/plenty-store" }
 plenty-crypto = { path = "../../plenty-core/crates/plenty-crypto" }
+plenty-model = { path = "../../plenty-core/crates/plenty-model" }
+plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
+plenty-shell = { path = "../../plenty-core/crates/plenty-shell" }
+plenty-sync = { path = "../../plenty-core/crates/plenty-sync" }
+plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
+plenty-pdf = { path = "../../plenty-core/crates/plenty-pdf" }
+sha2 = "0.10"
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
 
 [dev-dependencies]
 tempfile = "3"

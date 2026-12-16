@@ -1,9 +1,10 @@
 //! Your data for Plenty Notes (0.20.4's `NotesData`): every note in one .zip laid out the same as the notes folder
 //! (folders kept, each folder's photos and files in its `.attachments`, templates in `.templates`, the bin in
-//! `.trash`), for Choose what to export, backups and Transfer between devices; one folder's .zip for Send a copy; and
-//! bringing notes in (a .zip from any of those or another notes app, a `.md` or `.txt`, a note sent with Send once).
-//! Bringing in adds next to the person's notes; a note with the same name is kept twice. Old .zip files come in, and
-//! new ones open in 0.20.4: the layout is the same.
+//! `.trash` with its notes' photos and files in `.trash/.files/<when>`), for Choose what to export, backups and
+//! Transfer between devices; one folder's .zip for Send a copy; and bringing notes in (a .zip from any of those or
+//! another notes app, a `.md` or `.txt`, a note sent with Send once). Bringing in adds next to the person's notes; a
+//! note with the same name is kept twice, but a bin photo already there isn't brought in again. Old .zip files come
+//! in, and new ones open in 0.20.4: the layout is the same.
 //!
 //! ```
 //! use notes::data::{file_entry, Part};
@@ -16,7 +17,7 @@ use std::io::{self, Read, Seek, Write};
 
 use crate::files::{self, MAX_FILE};
 use crate::made::MadeDates;
-use crate::names::{file_name, is_note, safe_path, take16, trim, TRASH};
+use crate::names::{file_name, is_note, safe_path, take16, trashed_at, trim, BIN_FILES, TRASH};
 use crate::store::{NotesFolder, MAX_NOTE};
 use crate::templates::{self, DIR as TEMPLATES};
 use crate::text::{linked, ATTACHMENTS};
@@ -170,9 +171,23 @@ pub fn zip_to<W: Write + Seek>(
         }
     }
     if parts.contains(&Part::Bin) {
+        let mut when = Vec::new();
         for e in f.tree().list(TRASH)?.into_iter().filter(|e| !e.dir) {
             let p = format!("{TRASH}/{}", e.name);
             z.copy(f, &p, &p)?;
+            if let Some(at) = trashed_at(&e.name) {
+                when.push(at);
+            }
+        }
+        // the photos and files of the notes in the bin, once each (two bin notes can share one deleted-at)
+        when.sort_unstable();
+        when.dedup();
+        for at in when {
+            let dir = format!("{BIN_FILES}/{at}");
+            for e in f.tree().list(&dir)?.into_iter().filter(|e| !e.dir) {
+                let p = format!("{dir}/{}", e.name);
+                z.copy(f, &p, &p)?;
+            }
         }
     }
     for (name, data) in extra {
@@ -230,6 +245,26 @@ pub fn file_entry(raw: &str) -> Option<String> {
     all.push(ATTACHMENTS.into());
     all.push(name);
     Some(all.join("/"))
+}
+
+/// A bin note's file in a .zip (`.trash/.files/<when>/photo.jpg`), checked safe; None when it isn't one. Its name is
+/// kept as it is, since the note in the bin links it by that name.
+///
+/// ```
+/// use notes::data::bin_file_entry;
+/// assert_eq!(bin_file_entry(".trash/.files/77/photo.jpg").as_deref(), Some(".trash/.files/77/photo.jpg"));
+/// assert_eq!(bin_file_entry(".trash/.files/77/../x.jpg"), None);
+/// assert_eq!(bin_file_entry(".trash/.files/x7/photo.jpg"), None);
+/// ```
+pub fn bin_file_entry(raw: &str) -> Option<String> {
+    let rest = raw.strip_prefix(&format!("{BIN_FILES}/"))?;
+    let (at, name) = rest.split_once('/')?;
+    let at_ok = at.parse::<i64>().ok().map(|n| n.to_string()).as_deref() == Some(at);
+    let name_ok = !name.is_empty()
+        && !name.starts_with('.')
+        && !name.contains(['/', '\\', '\0'])
+        && name.trim() == name;
+    (at_ok && name_ok).then(|| format!("{BIN_FILES}/{at}/{name}"))
 }
 
 /// What a .zip brought in.
@@ -305,6 +340,11 @@ pub fn import_zip<R: Read + Seek>(
         if raw == SETTINGS_FILE {
             if only.is_none() {
                 got.settings = Some(text());
+            }
+        } else if let Some(path) = bin_file_entry(&raw) {
+            // a photo already there (the same backup brought in again) isn't brought in twice
+            if wants(Part::Bin) && !f.exists(&path) {
+                let _ = plenty_store::tree::write_all(f.tree(), &path, &data);
             }
         } else if let Some(n) = raw.strip_prefix(&format!("{TRASH}/")) {
             if wants(Part::Bin) && !n.contains('/') && is_note(n) && !n.starts_with('.') {
@@ -472,6 +512,9 @@ mod tests {
             ("Work/.attachments/a b.png", "A"),
             ("notes.pdf", "not a note"),
             (".hidden/x.md", "x"),
+            (".trash/.files/12/../../escape.jpg", "x"),
+            (".trash/.files/not-a-time/x.jpg", "x"),
+            (".trash/.files/12/.hidden.jpg", "x"),
         ] {
             z.start_file(n, options()).unwrap();
             z.write_all(d.as_bytes()).unwrap();
@@ -488,6 +531,54 @@ mod tests {
         assert_eq!(got.words(), "Added 1 note. Settings brought in");
         assert_eq!(f.read("Work/.attachments/a-b.png"), "A");
         assert!(!f.exists("escape.md") && !f.exists(".trash/sub/x.md"));
+        assert!(!f.exists("escape.jpg") && !f.exists(".trash/.files/not-a-time/x.jpg"));
+        assert!(!f.exists(".trash/.files/12/.hidden.jpg"));
+    }
+
+    #[test]
+    fn a_binned_notes_photo_comes_back_with_it() {
+        let (_a, t) = folder();
+        let f = NotesFolder::new(&t);
+        let made = MadeDates::default();
+        let day = 24 * 3_600_000_i64;
+        f.write("Recipes/Pasta.md", "pasta ![p](.attachments/p.jpg)")
+            .unwrap();
+        f.write("Recipes/.attachments/p.jpg", "P").unwrap();
+        let binned = f.trash("Recipes/Pasta.md", 40 * day, &made).unwrap();
+        let photo = format!(".trash/.files/{}/p.jpg", 40 * day);
+        assert_eq!(f.read(&photo), "P");
+        // a backup, and Choose what to export with only the bin ticked: the photo goes too, once
+        let choices: [&[Part]; 2] = [&EVERYTHING, &[Part::Bin]];
+        for parts in choices {
+            let bytes = zip_to(&f, &made, parts, &[], Cursor::new(Vec::new()))
+                .unwrap()
+                .into_inner();
+            assert_eq!(
+                names_in(&bytes),
+                [photo.clone(), format!(".trash/{binned}")]
+            );
+            // restored into an empty store (twice: the photo isn't brought in twice)
+            let (_b, t2) = folder();
+            let g = NotesFolder::new(&t2);
+            import_zip(&g, Cursor::new(bytes.clone()), None).unwrap();
+            import_zip(&g, Cursor::new(bytes), Some(&[Part::Bin])).unwrap();
+            let dir = format!(".trash/.files/{}", 40 * day);
+            assert_eq!(g.tree().list(&dir).unwrap().len(), 1);
+            assert_eq!(g.read(&photo), "P");
+            // put back from the bin: the note shows its photo
+            assert_eq!(g.restore(&binned, &|_| true).unwrap(), "Recipes/Pasta.md");
+            assert_eq!(g.read("Recipes/Pasta.md"), "pasta ![p](.attachments/p.jpg)");
+            assert_eq!(g.read("Recipes/.attachments/p.jpg"), "P");
+            assert!(!g.exists(&photo));
+        }
+        // a .zip without the bin ticked brings no bin photos in
+        let bytes = zip_to(&f, &made, &EVERYTHING, &[], Cursor::new(Vec::new()))
+            .unwrap()
+            .into_inner();
+        let (_c, t3) = folder();
+        let h = NotesFolder::new(&t3);
+        import_zip(&h, Cursor::new(bytes), Some(&[Part::Notes, Part::Files])).unwrap();
+        assert!(!h.exists(&photo));
     }
 
     #[test]

@@ -1,0 +1,99 @@
+# Screens check: org.plentysoftware.notes.debug
+
+## Problems
+
+None.
+
+## large-text
+
+- `001.png` large-text: main screen
+- `002.png` large-text: Settings
+- `003.png` large-text: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+  - Scan the QR code: opened another app or Android's own screen
+- `004.png` large-text: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `005.png` large-text: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `006.png` large-text: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `007.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `008.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `009.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `010.png` large-text: Settings › Your data
+  - Your data: opened Your data
+- `011.png` large-text: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
+  - Choose what to import: opened another app or Android's own screen
+- `012.png` large-text: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `013.png` large-text: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog
+- `014.png` large-text: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog
+- `015.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - Scan another device's code: opened another app or Android's own screen
+  - Bring in notes: opened another app or Android's own screen
+- `016.png` large-text: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `017.png` large-text: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `018.png` large-text: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `019.png` large-text: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `020.png` large-text: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `021.png` large-text: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `022.png` large-text: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `023.png` large-text: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `024.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `025.png` large-text: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `026.png` large-text: Settings › Notes folder
+  - Notes folder: opened Notes folder
+  - Pick a folder: opened another app or Android's own screen
+- `027.png` large-text: Settings › Templates
+  - Templates: opened Templates
+- `028.png` large-text: Settings › Templates › New template (over the page)
+  - New template: opened a dialog
+- `029.png` large-text: Settings › Permissions
+  - Permissions: opened Permissions
+  - Camera, Not allowed. Take a photo for a note, and scan a code to join Plenty Connect or for Transfer between devices.: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `030.png` large-text: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the New note widget: opened another app or Android's own screen
+  - Add the A note widget: opened another app or Android's own screen
+  - Add the Pinned notes widget: opened another app or Android's own screen
+- `031.png` large-text: Settings › Make it yours › Add the Quick Settings tile (over the page)
+  - Add the Quick Settings tile: changed the page
+- `032.png` large-text: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `033.png` large-text: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+- `034.png` large-text: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `035.png` large-text: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `036.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `037.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `038.png` large-text: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `039.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `040.png` large-text: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog

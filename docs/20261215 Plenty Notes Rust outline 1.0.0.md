@@ -2,7 +2,7 @@
 
 # Plenty Notes in Rust: the outline
 
-**For:** Declan. **From:** Claude Code, 15 December 2026. **Built from:** `Handovers/20261214 Plenty Notes design handover 1.1.0.md`, the Standard 3.2.0, the layout sheet 2.2.0, the family review answers 1.0.0, the Notes card, today's app (0.20.4, `main` 04b1edb) and the released Rust apps (Warranty is the closest shape: an engine, the app logic, the screens, the shell). Declan said to keep flowing through apps when the answers already exist, so work started straight after this was written, on the family's earlier answers. Anything that truly works differently and couldn't be decided is under "Held" in the repo's `docs/STATUS.md`, with the answer that was built.
+**For:** Declan. **From:** the build session, 15 December 2026. **Built from:** `Handovers/20261214 Plenty Notes design handover 1.1.0.md`, the Standard 3.2.0, the layout sheet 2.2.0, the family review answers 1.0.0, the Notes card, today's app (0.20.4, `main` 04b1edb) and the released Rust apps (Warranty is the closest shape: an engine, the app logic, the screens, the shell). Declan said to keep flowing through apps when the answers already exist, so work started straight after this was written, on the family's earlier answers. Anything that truly works differently and couldn't be decided is under "Held" in the repo's `docs/STATUS.md`, with the answer that was built.
 
 ## What gets built
 

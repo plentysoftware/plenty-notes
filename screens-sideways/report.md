@@ -3,6 +3,7 @@
 ## Problems
 
 - Nothing happened after tapping **Settings > Backups > Back up now**
+- Nothing happened after tapping **Settings > Make it yours > New note, Add**
 Screen: sideways, 2400x1080, text 1x
 
 
@@ -325,7 +326,7 @@ Settings > Make it yours > About Names under the tabs
 
 - Settings > Make it yours > About Names under the tabs: opened a dialog
 
-- Settings > Make it yours > New note, Add: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Make it yours > New note, Add: **nothing happened**
 
 ![Settings > Make it yours > About New note](shots/065-settings-make-it-yours-about-new-note.png)  
 Settings > Make it yours > About New note
@@ -376,337 +377,149 @@ Settings > Accessibility > About Easier reading spacing
 
 - Settings > Accessibility > About Easier reading spacing: opened a dialog
 
-- Settings > Accessibility > Show ticks on switches: changed something on the page
+- Settings > Accessibility > Show ticks on switches: opened another app (com.google.android.apps.nexuslauncher)
 
-![Settings > Accessibility > Show ticks on switches (changed)](shots/074-settings-accessibility-show-ticks-on-switches-changed.png)  
-Settings > Accessibility > Show ticks on switches (changed)
+![Settings > Accessibility > Make it yours](shots/074-settings-accessibility-make-it-yours.png)  
+Settings > Accessibility > Make it yours
 
-![Settings > Accessibility > About Show ticks on switches](shots/075-settings-accessibility-about-show-ticks-on-switches.png)  
-Settings > Accessibility > About Show ticks on switches
+- Settings > Accessibility > Make it yours: opened a new screen
 
-- Settings > Accessibility > About Show ticks on switches: opened a dialog
+![Settings > Accessibility > Language and region](shots/075-settings-accessibility-language-and-region.png)  
+Settings > Accessibility > Language and region
 
-- Settings > Accessibility > Bigger buttons: changed something on the page
+- Settings > Accessibility > Language and region: opened a new screen
 
-![Settings > Accessibility > Bigger buttons (changed)](shots/076-settings-accessibility-bigger-buttons-changed.png)  
-Settings > Accessibility > Bigger buttons (changed)
+![Settings > Accessibility > Format](shots/076-settings-accessibility-format.png)  
+Settings > Accessibility > Format
 
-![Settings > Accessibility > About Bigger buttons](shots/077-settings-accessibility-about-bigger-buttons.png)  
-Settings > Accessibility > About Bigger buttons
+- Settings > Accessibility > Format: opened a new screen
 
-- Settings > Accessibility > About Bigger buttons: opened a dialog
+![Settings > Accessibility > Privacy and security](shots/077-settings-accessibility-privacy-and-security.png)  
+Settings > Accessibility > Privacy and security
 
-- Settings > Accessibility > No swiping: changed something on the page
+- Settings > Accessibility > Privacy and security: opened a new screen
 
-![Settings > Accessibility > No swiping (changed)](shots/078-settings-accessibility-no-swiping-changed.png)  
-Settings > Accessibility > No swiping (changed)
+- Settings > Accessibility > Help: opened another app (com.android.chrome)
 
-![Settings > Accessibility > About No swiping](shots/079-settings-accessibility-about-no-swiping.png)  
-Settings > Accessibility > About No swiping
+![Settings > Accessibility > About](shots/078-settings-accessibility-about.png)  
+Settings > Accessibility > About
 
-- Settings > Accessibility > About No swiping: opened a dialog
+- Settings > Accessibility > About: opened a new screen
 
-- Settings > Accessibility > Less motion: changed something on the page
 
-![Settings > Accessibility > Less motion (changed)](shots/080-settings-accessibility-less-motion-changed.png)  
-Settings > Accessibility > Less motion (changed)
+## dark (true black)
 
-![Settings > Accessibility > About Less motion](shots/081-settings-accessibility-about-less-motion.png)  
-Settings > Accessibility > About Less motion
 
-- Settings > Accessibility > About Less motion: opened a dialog
+![dark (true black): first open 1](shots/079-dark-true-black-first-open-1.png)  
+dark (true black): first open 1
 
-- Settings > Accessibility > Messages stay longer: changed something on the page
+![dark (true black): first open 2](shots/080-dark-true-black-first-open-2.png)  
+dark (true black): first open 2
 
-![Settings > Accessibility > Messages stay longer (changed)](shots/082-settings-accessibility-messages-stay-longer-changed.png)  
-Settings > Accessibility > Messages stay longer (changed)
+![dark (true black): first open 3](shots/081-dark-true-black-first-open-3.png)  
+dark (true black): first open 3
 
-![Settings > Accessibility > About Messages stay longer](shots/083-settings-accessibility-about-messages-stay-longer.png)  
-Settings > Accessibility > About Messages stay longer
+![dark (true black): first open 4](shots/082-dark-true-black-first-open-4.png)  
+dark (true black): first open 4
 
-- Settings > Accessibility > About Messages stay longer: opened a dialog
+- test data from tools/screens-seed.sh: added
 
-- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
+![dark (true black): main screen](shots/083-dark-true-black-main-screen.png)  
+dark (true black): main screen
 
-![Settings > Language and region](shots/084-settings-language-and-region.png)  
+![dark (true black): main screen: Meeting notes. Agenda · Budget · Roster for December. Work. just now](shots/084-dark-true-black-main-screen-meeting-notes-agenda-budget-rost.png)  
+dark (true black): main screen: Meeting notes. Agenda · Budget · Roster for December. Work. just now
+
+- dark (true black): main screen: opened Meeting notes. Agenda · Budget · Roster for December. Work. just now
+
+![dark (true black): main screen: Meeting notes. Agenda · Budget · Roster for December. Work. just now > Show formatted (changed)](shots/085-dark-true-black-main-screen-meeting-notes-agenda-budget-rost.png)  
+dark (true black): main screen: Meeting notes. Agenda · Budget · Roster for December. Work. just now > Show formatted (changed)
+
+![dark (true black): tab All](shots/086-dark-true-black-tab-all.png)  
+dark (true black): tab All
+
+![dark (true black): tab All: Meeting notes. Agenda · Budget · Roster for December. Work. just now](shots/087-dark-true-black-tab-all-meeting-notes-agenda-budget-roster-f.png)  
+dark (true black): tab All: Meeting notes. Agenda · Budget · Roster for December. Work. just now
+
+- dark (true black): tab All: opened Meeting notes. Agenda · Budget · Roster for December. Work. just now
+
+![dark (true black): tab All: Meeting notes. Agenda · Budget · Roster for December. Work. just now > Show formatted (changed)](shots/088-dark-true-black-tab-all-meeting-notes-agenda-budget-roster-f.png)  
+dark (true black): tab All: Meeting notes. Agenda · Budget · Roster for December. Work. just now > Show formatted (changed)
+
+![dark (true black): top bar Sort](shots/089-dark-true-black-top-bar-sort.png)  
+dark (true black): top bar Sort
+
+![dark (true black): settings](shots/090-dark-true-black-settings.png)  
+dark (true black): settings
+
+![Settings > Plenty Connect](shots/091-settings-plenty-connect.png)  
+Settings > Plenty Connect
+
+- Settings > Plenty Connect: opened a new screen
+
+![Settings > Other ways to sync](shots/092-settings-other-ways-to-sync.png)  
+Settings > Other ways to sync
+
+- Settings > Other ways to sync: opened a new screen
+
+![Settings > Your data](shots/093-settings-your-data.png)  
+Settings > Your data
+
+- Settings > Your data: opened a new screen
+
+![Settings > Backups](shots/094-settings-backups.png)  
+Settings > Backups
+
+- Settings > Backups: opened a new screen
+
+![Settings > Recycle bin](shots/095-settings-recycle-bin.png)  
+Settings > Recycle bin
+
+- Settings > Recycle bin: opened a dialog
+
+![Settings > Notes folder](shots/096-settings-notes-folder.png)  
+Settings > Notes folder
+
+- Settings > Notes folder: opened a new screen
+
+![Settings > Templates](shots/097-settings-templates.png)  
+Settings > Templates
+
+- Settings > Templates: opened a dialog
+
+![Settings > Permissions](shots/098-settings-permissions.png)  
+Settings > Permissions
+
+- Settings > Permissions: opened a new screen
+
+![Settings > Make it yours](shots/099-settings-make-it-yours.png)  
+Settings > Make it yours
+
+- Settings > Make it yours: opened a new screen
+
+![Settings > Accessibility](shots/100-settings-accessibility.png)  
+Settings > Accessibility
+
+- Settings > Accessibility: opened a new screen
+
+![Settings > Language and region](shots/101-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen
 
-![Settings > Language and region > Language, English](shots/085-settings-language-and-region-language-english.png)  
-Settings > Language and region > Language, English
-
-- Settings > Language and region > Language, English: opened a dialog
-
-![Settings > Language and region > About Language](shots/086-settings-language-and-region-about-language.png)  
-Settings > Language and region > About Language
-
-- Settings > Language and region > About Language: opened a dialog
-
-![Settings > Language and region > Region, As the phone: United States](shots/087-settings-language-and-region-region-as-the-phone-united-stat.png)  
-Settings > Language and region > Region, As the phone: United States
-
-- Settings > Language and region > Region, As the phone: United States: opened a dialog
-
-![Settings > Language and region > About Region](shots/088-settings-language-and-region-about-region.png)  
-Settings > Language and region > About Region
-
-- Settings > Language and region > About Region: opened a dialog
-
-![Settings > Language and region > Format](shots/089-settings-language-and-region-format.png)  
-Settings > Language and region > Format
-
-- Settings > Language and region > Format: opened a new screen
-
-![Settings > Format](shots/090-settings-format.png)  
+![Settings > Format](shots/102-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen
-
-![Settings > Format > Units, Region default: Imperial](shots/091-settings-format-units-region-default-imperial.png)  
-Settings > Format > Units, Region default: Imperial
-
-- Settings > Format > Units, Region default: Imperial: opened a dialog
-
-![Settings > Format > About Units](shots/092-settings-format-about-units.png)  
-Settings > Format > About Units
-
-- Settings > Format > About Units: opened a dialog
-
-![Settings > Format > Temperature, Region default: Fahrenheit (°F)](shots/093-settings-format-temperature-region-default-fahrenheit-f.png)  
-Settings > Format > Temperature, Region default: Fahrenheit (°F)
-
-- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
-
-![Settings > Format > About Temperature](shots/094-settings-format-about-temperature.png)  
-Settings > Format > About Temperature
-
-- Settings > Format > About Temperature: opened a dialog
-
-![Settings > Format > Currency, Region default: US Dollar (USD)](shots/095-settings-format-currency-region-default-us-dollar-usd.png)  
-Settings > Format > Currency, Region default: US Dollar (USD)
-
-- Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
-
-![Settings > Format > About Currency](shots/096-settings-format-about-currency.png)  
-Settings > Format > About Currency
-
-- Settings > Format > About Currency: opened a dialog
-
-![Settings > Format > Date format, Region default: 12/15/2026](shots/097-settings-format-date-format-region-default-12-15-2026.png)  
-Settings > Format > Date format, Region default: 12/15/2026
-
-- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
-
-![Settings > Format > About Date format](shots/098-settings-format-about-date-format.png)  
-Settings > Format > About Date format
-
-- Settings > Format > About Date format: opened a dialog
-
-![Settings > Format > Time format, Region default: 12-hour](shots/099-settings-format-time-format-region-default-12-hour.png)  
-Settings > Format > Time format, Region default: 12-hour
-
-- Settings > Format > Time format, Region default: 12-hour: opened a dialog
-
-![Settings > Format > About Time format](shots/100-settings-format-about-time-format.png)  
-Settings > Format > About Time format
-
-- Settings > Format > About Time format: opened a dialog
-
-![Settings > Format > First day of the week, Region default: Sunday](shots/101-settings-format-first-day-of-the-week-region-default-sunday.png)  
-Settings > Format > First day of the week, Region default: Sunday
-
-- Settings > Format > First day of the week, Region default: Sunday: opened a dialog
-
-![Settings > Format > About First day of the week](shots/102-settings-format-about-first-day-of-the-week.png)  
-Settings > Format > About First day of the week
-
-- Settings > Format > About First day of the week: opened a dialog
 
 ![Settings > Privacy and security](shots/103-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
-![Settings > Privacy and security > App lock, Off](shots/104-settings-privacy-and-security-app-lock-off.png)  
-Settings > Privacy and security > App lock, Off
-
-- Settings > Privacy and security > App lock, Off: opened a dialog
-
-![Settings > Privacy and security > About App lock](shots/105-settings-privacy-and-security-about-app-lock.png)  
-Settings > Privacy and security > About App lock
-
-- Settings > Privacy and security > About App lock: opened a dialog
-
-- Settings > Privacy and security > Hide from screenshots: changed something on the page
-
-![Settings > Privacy and security > Hide from screenshots (changed)](shots/106-settings-privacy-and-security-hide-from-screenshots-changed.png)  
-Settings > Privacy and security > Hide from screenshots (changed)
-
-![Settings > Privacy and security > About Hide from screenshots](shots/107-settings-privacy-and-security-about-hide-from-screenshots.png)  
-Settings > Privacy and security > About Hide from screenshots
-
-- Settings > Privacy and security > About Hide from screenshots: opened a dialog
-
-![Settings > Privacy and security > Close open locked notes](shots/108-settings-privacy-and-security-close-open-locked-notes.png)  
-Settings > Privacy and security > Close open locked notes
-
-- Settings > Privacy and security > Close open locked notes: opened a dialog
-
-![Settings > Privacy and security > About Close open locked notes](shots/109-settings-privacy-and-security-about-close-open-locked-notes.png)  
-Settings > Privacy and security > About Close open locked notes
-
-- Settings > Privacy and security > About Close open locked notes: opened a dialog
-
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/110-settings-about.png)  
-Settings > About
-
-- Settings > About: opened a new screen
-
-- Settings > About > Version, 0.21.0 (22): changed something on the page
-
-![Settings > About > Version, 0.21.0 (22) (changed)](shots/111-settings-about-version-0-21-0-22-changed.png)  
-Settings > About > Version, 0.21.0 (22) (changed)
-
-![Settings > About > About Version](shots/112-settings-about-about-version.png)  
-Settings > About > About Version
-
-- Settings > About > About Version: opened a dialog
-
-- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
-
-- Settings > About > Privacy: opened another app (com.android.chrome)
-
-![Settings > About > About Privacy](shots/113-settings-about-about-privacy.png)  
-Settings > About > About Privacy
-
-- Settings > About > About Privacy: opened a dialog
-
-- Settings > About > What's new: opened a web page in the browser
-
-- Settings > About > Fossify: opened another app (com.android.chrome)
-
-![Settings > About > About Fossify](shots/114-settings-about-about-fossify.png)  
-Settings > About > About Fossify
-
-- Settings > About > About Fossify: opened a dialog
-
-
-## dark (true black)
-
-
-![dark (true black): first open 1](shots/115-dark-true-black-first-open-1.png)  
-dark (true black): first open 1
-
-![dark (true black): first open 2](shots/116-dark-true-black-first-open-2.png)  
-dark (true black): first open 2
-
-![dark (true black): first open 3](shots/117-dark-true-black-first-open-3.png)  
-dark (true black): first open 3
-
-![dark (true black): first open 4](shots/118-dark-true-black-first-open-4.png)  
-dark (true black): first open 4
-
-- test data from tools/screens-seed.sh: added
-
-![dark (true black): main screen](shots/119-dark-true-black-main-screen.png)  
-dark (true black): main screen
-
-![dark (true black): main screen: Meeting notes. Agenda · Budget · Roster for December. Work. just now](shots/120-dark-true-black-main-screen-meeting-notes-agenda-budget-rost.png)  
-dark (true black): main screen: Meeting notes. Agenda · Budget · Roster for December. Work. just now
-
-- dark (true black): main screen: opened Meeting notes. Agenda · Budget · Roster for December. Work. just now
-
-![dark (true black): main screen: Meeting notes. Agenda · Budget · Roster for December. Work. just now > Show formatted (changed)](shots/121-dark-true-black-main-screen-meeting-notes-agenda-budget-rost.png)  
-dark (true black): main screen: Meeting notes. Agenda · Budget · Roster for December. Work. just now > Show formatted (changed)
-
-![dark (true black): tab All](shots/122-dark-true-black-tab-all.png)  
-dark (true black): tab All
-
-![dark (true black): tab All: Meeting notes. Agenda · Budget · Roster for December. Work. just now](shots/123-dark-true-black-tab-all-meeting-notes-agenda-budget-roster-f.png)  
-dark (true black): tab All: Meeting notes. Agenda · Budget · Roster for December. Work. just now
-
-- dark (true black): tab All: opened Meeting notes. Agenda · Budget · Roster for December. Work. just now
-
-![dark (true black): tab All: Meeting notes. Agenda · Budget · Roster for December. Work. just now > Show formatted (changed)](shots/124-dark-true-black-tab-all-meeting-notes-agenda-budget-roster-f.png)  
-dark (true black): tab All: Meeting notes. Agenda · Budget · Roster for December. Work. just now > Show formatted (changed)
-
-![dark (true black): top bar Sort](shots/125-dark-true-black-top-bar-sort.png)  
-dark (true black): top bar Sort
-
-![dark (true black): settings](shots/126-dark-true-black-settings.png)  
-dark (true black): settings
-
-![Settings > Plenty Connect](shots/127-settings-plenty-connect.png)  
-Settings > Plenty Connect
-
-- Settings > Plenty Connect: opened a new screen
-
-![Settings > Other ways to sync](shots/128-settings-other-ways-to-sync.png)  
-Settings > Other ways to sync
-
-- Settings > Other ways to sync: opened a new screen
-
-![Settings > Your data](shots/129-settings-your-data.png)  
-Settings > Your data
-
-- Settings > Your data: opened a new screen
-
-![Settings > Backups](shots/130-settings-backups.png)  
-Settings > Backups
-
-- Settings > Backups: opened a new screen
-
-![Settings > Recycle bin](shots/131-settings-recycle-bin.png)  
-Settings > Recycle bin
-
-- Settings > Recycle bin: opened a dialog
-
-![Settings > Notes folder](shots/132-settings-notes-folder.png)  
-Settings > Notes folder
-
-- Settings > Notes folder: opened a new screen
-
-![Settings > Templates](shots/133-settings-templates.png)  
-Settings > Templates
-
-- Settings > Templates: opened a dialog
-
-![Settings > Permissions](shots/134-settings-permissions.png)  
-Settings > Permissions
-
-- Settings > Permissions: opened a new screen
-
-![Settings > Make it yours](shots/135-settings-make-it-yours.png)  
-Settings > Make it yours
-
-- Settings > Make it yours: opened a new screen
-
-![Settings > Accessibility](shots/136-settings-accessibility.png)  
-Settings > Accessibility
-
-- Settings > Accessibility: opened a new screen
-
-![Settings > Language and region](shots/137-settings-language-and-region.png)  
-Settings > Language and region
-
-- Settings > Language and region: opened a new screen
-
-![Settings > Format](shots/138-settings-format.png)  
-Settings > Format
-
-- Settings > Format: opened a new screen
-
-![Settings > Privacy and security](shots/139-settings-privacy-and-security.png)  
-Settings > Privacy and security
-
-- Settings > Privacy and security: opened a new screen
-
-- Settings > Help: opened another app (com.android.chrome)
-
-![Settings > About](shots/140-settings-about.png)  
+![Settings > About](shots/104-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen
@@ -715,5 +528,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/141-app-drawer.png)  
+![app drawer](shots/105-app-drawer.png)  
 app drawer

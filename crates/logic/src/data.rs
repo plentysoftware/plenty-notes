@@ -312,7 +312,7 @@ mod tests {
         let mut s = Session::open(&phone);
         s.new_note(&phone, "", "Kept", "kept").unwrap();
         let old = s.new_note(&phone, "", "Old", "old").unwrap();
-        let gone = s.delete(&phone, &[old.clone()]).unwrap();
+        let gone = s.delete(&phone, std::slice::from_ref(&old)).unwrap();
         assert_eq!(s.bin(&phone).len(), 1);
         let at = jiff::civil::date(2026, 12, 15).at(9, 30, 0, 0);
         let (name, bytes) = backup(&s, &phone, at).unwrap();

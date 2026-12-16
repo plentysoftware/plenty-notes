@@ -2,14 +2,14 @@
 
 ## Version
 
-Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026), on `main` and `rust`, VERSION_CODE 22 (APKs 221, 222, 223), on **Plenty Core 0.18.0** (da60e6b, Notes' pieces released). Before it: 0.20.4 (beta), Kotlin (VERSION_CODE 21).
+Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at ee4c34f`), on `main` and `rust`, VERSION_CODE 22 (APKs 221, 222, 223), on **Plenty Core 0.18.0** (da60e6b, Notes' pieces released). Before it: 0.20.4 (beta), Kotlin (VERSION_CODE 21).
 
 ## The Rust rewrite (branch `rust`)
 
 - **Part 1 (15 Dec, done):** the outline, the engine (`crates/notes`), Plenty Core's pieces (`notes-core`), the logic started.
 - **Part 2 (15 Dec, done):** the logic finished (`crates/logic`: Plenty Connect's round, Sync with another device and through a folder, Your data and Backups, the Notes folder and Templates pages, widgets, tile, shortcuts, a note's PDF, locked notes, old versions); the app (`crates/app`: every screen of handover §5 and §7); `android/` with 0.20.4's names; Build and Release as Budget's. Plenty Core gained `markdown::tick` (a box ticked in the formatted view). Checked here: `cargo ndk check` and clippy for Android; GitHub builds the APKs.
 - **Part 3 (15 Dec, the Pixel 9a check, done):** GitHub's debug APK on the Pixel with made-up data; 16 things fixed on `rust` and 5 on Plenty Core's `notes-core` (037402e, Check green; the submodule points at it). Screenshots: `/srv/plenty-inbox/4-Apps/Notes/20261215 Notes 0.21.0 Pixel screenshots/`.
-- **Next:** Declan's click-test; Plenty Core released with Notes' pieces and the submodule moved to it; then 0.21.0.
+- **Done:** Declan's click-test; `notes-core` merged and released as Plenty Core 0.18.0, the submodule moved to it, then 0.21.0 released.
 
 ## Checked on the Pixel 9a (15 Dec, part 3)
 

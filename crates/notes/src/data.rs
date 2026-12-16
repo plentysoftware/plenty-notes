@@ -82,8 +82,8 @@ impl Part {
 
 /// The parts Choose what to export offers (the family adds Settings and Plenty Connect details).
 pub const CHOOSABLE: [Part; 4] = [Part::Notes, Part::Files, Part::Templates, Part::Bin];
-/// What a backup and Transfer between devices hold.
-pub const EVERYTHING: [Part; 3] = [Part::Notes, Part::Files, Part::Templates];
+/// What a backup and Transfer between devices hold (the bin too, as `.trash`).
+pub const EVERYTHING: [Part; 4] = [Part::Notes, Part::Files, Part::Templates, Part::Bin];
 
 fn zerr(e: zip::result::ZipError) -> io::Error {
     io::Error::other(e.to_string())

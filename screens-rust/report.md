@@ -1,0 +1,152 @@
+# Screens check: org.plentysoftware.notes.debug
+
+## Problems
+
+None.
+
+## normal
+
+- `001.png` normal: main screen
+- `002.png` normal: Settings
+- `003.png` normal: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+  - Scan the QR code: opened another app or Android's own screen
+- `004.png` normal: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `005.png` normal: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `006.png` normal: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `007.png` normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `008.png` normal: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `009.png` normal: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `010.png` normal: Settings › Your data
+  - Your data: opened Your data
+- `011.png` normal: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
+  - Choose what to import: opened another app or Android's own screen
+- `012.png` normal: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `013.png` normal: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog
+- `014.png` normal: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog
+- `015.png` normal: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - Scan another device's code: opened another app or Android's own screen
+  - Bring in notes: opened another app or Android's own screen
+- `016.png` normal: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `017.png` normal: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `018.png` normal: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `019.png` normal: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `020.png` normal: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `021.png` normal: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `022.png` normal: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `023.png` normal: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `024.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `025.png` normal: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `026.png` normal: Settings › Notes folder
+  - Notes folder: opened Notes folder
+  - Pick a folder: opened another app or Android's own screen
+- `027.png` normal: Settings › Templates
+  - Templates: opened Templates
+- `028.png` normal: Settings › Templates › New template (over the page)
+  - New template: opened a dialog
+- `029.png` normal: Settings › Permissions
+  - Permissions: opened Permissions
+  - Camera, Not allowed. Take a photo for a note, and scan a code to join Plenty Connect or for Transfer between devices.: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `030.png` normal: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the New note widget: opened another app or Android's own screen
+  - Add the A note widget: opened another app or Android's own screen
+  - Add the Pinned notes widget: opened another app or Android's own screen
+- `031.png` normal: Settings › Make it yours › Add the Quick Settings tile (over the page)
+  - Add the Quick Settings tile: changed the page
+- `032.png` normal: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `033.png` normal: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+- `034.png` normal: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `035.png` normal: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `036.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `037.png` normal: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `038.png` normal: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `039.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `040.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `041.png` normal: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `042.png` normal: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `043.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `044.png` normal: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `045.png` normal: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `046.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `047.png` normal: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `048.png` normal: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `049.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `050.png` normal: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `051.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `052.png` normal: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `053.png` normal: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `054.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `055.png` normal: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `056.png` normal: Settings › Language and region
+  - Language and region: opened Language and region
+- `057.png` normal: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `058.png` normal: Settings › Language and region › Region, As the phone: United States (a list of 9)
+  - Region, As the phone: United States: opened a list of 9 choices
+- `059.png` normal: Settings › Language and region › Format
+  - Format: opened Format
+- `060.png` normal: Settings › Language and region › Format › Units, Region default: Imperial (over the page)
+  - Units, Region default: Imperial: opened a dialog
+- `061.png` normal: Settings › Language and region › Format › Temperature, Region default: Fahrenheit (°F) (over the page)
+  - Temperature, Region default: Fahrenheit (°F): opened a dialog
+- `062.png` normal: Settings › Language and region › Format › Currency, Region default: USD (a list of 9)
+  - Currency, Region default: USD: opened a list of 9 choices
+- `063.png` normal: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `064.png` normal: Settings › Language and region › Format › Date format, Region default: 12/16/2026 (a list of 9)
+  - Date format, Region default: 12/16/2026: opened a list of 9 choices
+- `065.png` normal: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `066.png` normal: Settings › Language and region › Format › First day of the week, Region default: Sunday (over the page)
+  - First day of the week, Region default: Sunday: opened a dialog

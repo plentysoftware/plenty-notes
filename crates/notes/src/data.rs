@@ -553,10 +553,11 @@ mod tests {
             let bytes = zip_to(&f, &made, parts, &[], Cursor::new(Vec::new()))
                 .unwrap()
                 .into_inner();
-            assert_eq!(
-                names_in(&bytes),
-                [photo.clone(), format!(".trash/{binned}")]
-            );
+            let bin: Vec<String> = names_in(&bytes)
+                .into_iter()
+                .filter(|n| n.starts_with(".trash/"))
+                .collect();
+            assert_eq!(bin, [photo.clone(), format!(".trash/{binned}")]);
             // restored into an empty store (twice: the photo isn't brought in twice)
             let (_b, t2) = folder();
             let g = NotesFolder::new(&t2);

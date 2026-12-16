@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/plentysoftware/plenty-notes/releases/latest"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
+  <a href="https://github.com/plentysoftware/plenty-notes/releases"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
   <a href="https://plentysoftware.org/apps/notes/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="docs/badge-fdroid.svg" height="54"></a>
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/plentysoftware/plenty-notes"><img alt="Get it on Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="62"></a>
 </p>
@@ -76,7 +76,7 @@ Every note in Plenty Notes is a plain Markdown (.md) file in a folder you choose
 |---|---|
 | **F-Droid** (recommended) | Add the Plenty Apps repo: on your phone, open [https://plentysoftware.org/apps/notes/](https://plentysoftware.org/apps/notes/) and tap **Add the Plenty Apps repo**, or in F-Droid go to Settings → Repositories → + and paste the link below. Then search for Plenty Notes. |
 | **Obtainium** | [Add Plenty Notes to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/plentysoftware/plenty-notes), or add `https://github.com/plentysoftware/plenty-notes`. |
-| **APK** | Download it from [Releases](https://github.com/plentysoftware/plenty-notes/releases/latest). |
+| **APK** | Download it from [Releases](https://github.com/plentysoftware/plenty-notes/releases). |
 
 ```
 https://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87
@@ -426,14 +426,14 @@ cargo test --workspace
 
 ## Credits
 
-Built on [ideas from Joplin and FUTO Notes (the code is new)](https://joplinapp.org/). Thank you to everyone who made them.
+With thanks to [ideas from Joplin and FUTO Notes (the code is new)](https://joplinapp.org/), and everyone who worked on them.
 
 | Also uses | Licence |
 |---|---|
 | [Plenty Core](https://github.com/plentysoftware/plenty-core) | GPL-3.0 |
 | [Slint](https://slint.dev/) | GPL-3.0 |
 
-And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://plentysoftware.org/apps/credits/).
+Every library it uses, with its licence: [the credits page](https://plentysoftware.org/apps/credits/).
 
 ## Privacy
 

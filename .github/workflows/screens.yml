@@ -4,6 +4,8 @@ name: Screens
 # phone, a tablet, the phone sideways, and dim dark. Screenshots and a report go to the ci-results branch ("screens",
 # "screens-<variant>"; on a work branch "screens-<branch>..."). Runs on every push to main and to the round's work
 # branches (p2-..., p3-...), or start it by hand.
+# From 0.21.0 the app is the Rust one: android/'s :app:checkDebug (and :app:checkRelease) builds the Rust library for
+# the emulator first (tools/build-rust.sh), so the shared check's one Gradle task builds the Rust app.
 on:
   workflow_dispatch:
   push:
@@ -17,8 +19,10 @@ jobs:
   screens:
     uses: plentysoftware/plenty-apps/.github/workflows/screens.yml@main
     with:
-      build: ':app:assembleFossDebug'
-      apk: 'app/build/outputs/apk/foss/debug'
+      build: '-p android :app:checkDebug'
+      apk: 'android/app/build/outputs/apk/debug'
+      release-build: '-p android :app:checkRelease'
+      release-apk: 'android/app/build/outputs/apk/release'
       dir: '.'
       variants: '["normal", "large-text", "small-phone", "tablet", "sideways", "dim-dark"]'
       seed: 'tools/screens-seed.sh'

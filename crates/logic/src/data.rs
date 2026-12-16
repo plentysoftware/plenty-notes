@@ -90,7 +90,7 @@ pub fn export(
         .map_err(|_| w("nx_cant_make"))
 }
 
-/// Everything (notes, their photos and files, templates, settings), for Backups and Transfer between devices:
+/// Everything (notes, their photos and files, templates, the bin, settings), for Backups and Transfer between devices:
 /// (name, bytes).
 pub fn backup(
     s: &Session,
@@ -303,5 +303,27 @@ mod tests {
         ));
         assert!(s.kept.0.settings.daily);
         assert!(due(&s.kept, true, 10 * 86_400_000));
+    }
+
+    #[test]
+    fn the_bin_goes_in_the_backup_and_comes_back_to_the_bin() {
+        let d = tempfile::tempdir().unwrap();
+        let phone = Fake::new(1_000, d.path().to_path_buf());
+        let mut s = Session::open(&phone);
+        s.new_note(&phone, "", "Kept", "kept").unwrap();
+        let old = s.new_note(&phone, "", "Old", "old").unwrap();
+        let gone = s.delete(&phone, &[old.clone()]).unwrap();
+        assert_eq!(s.bin(&phone).len(), 1);
+        let at = jiff::civil::date(2026, 12, 15).at(9, 30, 0, 0);
+        let (name, bytes) = backup(&s, &phone, at).unwrap();
+        let d2 = tempfile::tempdir().unwrap();
+        let phone2 = Fake::new(2_000, d2.path().to_path_buf());
+        let mut s2 = Session::open(&phone2);
+        bring_in(&mut s2, &phone2, &name, &bytes, None).unwrap();
+        let bin = s2.bin(&phone2);
+        assert_eq!(bin.len(), 1, "the binned note is back in the bin");
+        assert_eq!(bin[0].0, gone[0]);
+        assert!(s2.exists(&phone2, "Kept.md"));
+        assert!(!s2.exists(&phone2, &old), "and not among the notes");
     }
 }

@@ -1,15 +1,16 @@
-# screens-rust-large-text: success
+# screens-rust-large-text: cancelled
 
-- commit: 8ed2f3ea5406a1c5d1013020b79e04799bd1fea6
+- commit: e9197a2abea1a9f7c8c2799a2725753c2223f084
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/49885736695
-- time: 2026-12-16T19:56:30Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50252785283
+- time: 2026-12-18T09:02:50Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+     Copying libraries to /home/runner/work/plenty-notes/plenty-notes/crates/app/jniLibs
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 > Task :app:preBuild UP-TO-DATE
@@ -23,35 +24,35 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugNavigationResources
 > Task :shell:generateDebugResources
 > Task :shell:packageDebugResources
-> Task :shell:javaPreCompileDebug
+> Task :app:javaPreCompileDebug
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :shell:generateDebugAssets UP-TO-DATE
-> Task :app:javaPreCompileDebug
-> Task :shell:mergeDebugAssets
+> Task :shell:javaPreCompileDebug
 > Task :shell:parseDebugLocalResources
 > Task :app:parseDebugLocalResources
-> Task :app:mergeDebugAssets
-> Task :app:compressDebugAssets
+> Task :shell:mergeDebugAssets
 > Task :shell:generateDebugRFile
 > Task :app:generateDebugRFile
-> Task :app:generateDebugGlobalSynthetics
+> Task :app:mergeDebugAssets
 > Task :shell:compileDebugKotlin NO-SOURCE
 
 > Task :shell:compileDebugJavaWithJavac
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
-> Task :shell:compressDebugJavaRes NO-SOURCE
+> Task :app:compressDebugAssets
 > Task :shell:bundleLibCompileToJarDebug
+> Task :app:generateDebugGlobalSynthetics
 > Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:checkDebugDuplicateClasses
 > Task :app:compileDebugJavaWithJavac
 > Task :app:compressDebugJavaRes NO-SOURCE
-> Task :app:desugarDebugFileDependencies
+> Task :shell:compressDebugJavaRes NO-SOURCE
 > Task :app:mergeDebugJavaResource
+> Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
 > Task :shell:writeDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
 > Task :shell:bundleLibRuntimeToDirDebug
+> Task :app:mapDebugSourceSetPaths
 > Task :app:checkDebugAarMetadata
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
@@ -59,11 +60,10 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :shell:extractDeepLinksDebug
 
 > Task :shell:processDebugManifest
-/home/runner/work/plenty-notes/plenty-notes/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:79:9-80:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:79 to replace other declarations but no other declaration present
+/home/runner/work/plenty-notes/plenty-notes/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
+	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
 
 > Task :app:mergeDebugResources
-> Task :app:mergeLibDexDebug
 
 > Task :app:processDebugMainManifest
 /home/runner/work/plenty-notes/plenty-notes/android/app/src/main/AndroidManifest.xml:20:37-70 Warning:
@@ -76,6 +76,7 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 /home/runner/work/plenty-notes/plenty-notes/android/app/src/debug/AndroidManifest.xml Warning:
 	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
+> Task :app:mergeLibDexDebug
 > Task :app:processDebugManifest
 > Task :shell:mapDebugSourceSetPaths
 > Task :shell:compileDebugLibraryResources
@@ -86,10 +87,10 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :app:mergeExtDexDebug
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :shell:checkDebugAarMetadata
 > Task :app:processDebugManifestForPackage
 > Task :app:mergeDebugNativeLibs
+> Task :app:writeDebugSigningConfigVersions
+> Task :shell:checkDebugAarMetadata
 > Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
 
@@ -103,8 +104,8 @@ Unable to strip the following libraries, packaging them as they are: libplenty_n
 > Task :shell:mergeDebugGeneratedProguardFiles
 > Task :shell:mergeDebugConsumerProguardFiles
 > Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
 > Task :app:mergeProjectDexDebug
+> Task :shell:prepareLintJarForPublish
 > Task :shell:mergeDebugJavaResource
 > Task :shell:syncDebugLibJars
 > Task :shell:bundleDebugAar
@@ -116,7 +117,7 @@ There are no .so files available to package in the APK for armeabi-v7a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797449927870.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797582307229.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-notes/plenty-notes/android/build/reports/problems/problems-report.html
 
@@ -126,8 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 18s
+BUILD SUCCESSFUL in 59s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-40 screenshots, 0 problems: out/report.md
 ```

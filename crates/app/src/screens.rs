@@ -790,7 +790,7 @@ pub(crate) fn wire(win: &NotesWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPh
             }
         }
         note::open(&win, &mut s, phone.as_ref(), &path, 0);
-        win.invoke_take_back_focus();
+        win.invoke_back_focus();
     });
     on!(win, st, phone, on_card_held, |pinned, i| {
         let mut s = st.borrow_mut();

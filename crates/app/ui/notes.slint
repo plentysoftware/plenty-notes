@@ -231,6 +231,8 @@ export component NotesWindow inherits PlentyWindow {
     // note is open on the right
     property <bool> wide: root.width >= 840px || (root.width >= 600px && root.width > root.height);
     property <length> list-w: clamp(root.width * 0.38, 300px, 420px);
+    // the window's own way to give Back the focus (PlentyWindow's take-back-focus isn't reachable from Rust)
+    public function back-focus() { root.take-back-focus(); }
     property <bool> two-col: root.wide && root.screen == 3 && root.tab == 0;
     in property <bool> tab-labels: true;
     callback tab-chosen(int);

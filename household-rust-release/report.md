@@ -2,41 +2,23 @@
 
 ## Problems
 
-- The screenshot for **light: first open 1** came out empty
-- The screenshot for **light: first open 2** came out empty
-- The screenshot for **light: main screen** came out empty
-- The screenshot for **light: tab Add a photo or file** came out empty
-- The screenshot for **light: tab Heading** came out empty
-- The screenshot for **light: tab Bold** came out empty
-- The screenshot for **light: tab Italic** came out empty
-- The screenshot for **light: tab Strikethrough** came out empty
-- The screenshot for **light: tab Bullet list** came out empty
-- The screenshot for **light: tab Checkbox** came out empty
-- The screenshot for **light: tab Numbered list** came out empty
-- The screenshot for **light: tab Table** came out empty
-- The screenshot for **light: settings** came out empty
 - Nothing happened after tapping **Settings > Plenty Connect**
 - Nothing happened after tapping **Settings > Other ways to sync**
 - Nothing happened after tapping **Settings > Your data**
 - Nothing happened after tapping **Settings > Backups**
-- The screenshot for **Settings > Cancel (changed)** came out empty
 - Fresh install: 1 things from Declan's old phone didn't come back (still on the old phone's name: the app doesn't take them over with ConnectRestore yet)
-- The screenshot for **reinstalled: first open 1** came out empty
-- The screenshot for **reinstalled: after Use Plenty Connect** came out empty
-- The screenshot for **reinstalled: first open 2** came out empty
-- The screenshot for **reinstalled: first open 3** came out empty
 - Reinstall: 5 things are still on the old install's name (not taken back)
-- The screenshot for **reinstalled: main screen** came out empty
-- The screenshot for **Plenty Connect page** came out empty
-- The screenshot for **left Plenty Connect** came out empty
-- The screenshot for **join screen** came out empty
 - Leave and join again: the app got a new device instead of its own back (its things aren't its own any more)
 - Leave and join again: Declan's things went from {'notes': 7} to {'notes': 17} (lost or doubled)
+- screenshots allowed in org.plentysoftware.notes before its first start (su)
+
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 
 ## Plenty Connect app first
 
+
+- screenshots allowed in org.plentysoftware.connect before its first start (su)
 
 ![Plenty Connect app: joined](shots/001-plenty-connect-app-joined.png)  
 Plenty Connect app: joined
@@ -103,7 +85,9 @@ Settings > Cancel (changed)
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:ulClPrcFA1xyJr-l6zMZ0eH97vCWrSXB1MfgR8149BdWH1vhkQ", "dev_hqR2jSNU.", "removed", null], ["s1:i9m4vnL2cNr1pl1pLGBT9TucGsKXdsth8JrCOb-u9HEeHEblPFA", "dev_tCKFIGat.", "on", null], ["s1:Rx55uu3dkds38Kvh5kwvzYTLdb9sdbr13SJ7xjBNH9xmI7R4IGPhKBu_dpSDM0ZjYCEoR0A3", "dev_BGd6KRks.", "on", null]], "records": {"notes": {"dev_BGd6KRks.": 5, "dev_hqR2jSNU.": 1, "dev_tCKFIGat.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:CzigwyEGh5m68Q_jBcL8cn_oGEQ8YKGNqV2V6QrPduKdkjyt6Q", "dev_YMHmjJ2o.", "removed", null], ["s1:_Tc5aZ8vRsk0KvpTta4rP3_M_Op4BL4WK0wO3KQjiY0O69B9Vf0", "dev_QqLaX6Rz.", "on", null], ["s1:k_pshi4sbhNVD5DQc2Yk1FAo2vX6Mik0FW-mjiyHsbI43u3jtAgCL8Dfzof7ZjK9zXuNUWVP", "dev_36ZkQFrq.", "on", null]], "records": {"notes": {"dev_36ZkQFrq.": 5, "dev_QqLaX6Rz.": 1, "dev_YMHmjJ2o.": 1}}}
+
+- screenshots allowed in org.plentysoftware.notes before its first start (su)
 
 ![reinstalled: first open 1](shots/016-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -117,7 +101,7 @@ reinstalled: first open 2
 ![reinstalled: first open 3](shots/019-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-- uninstalled and installed again: {"devices": [["s1:ulClPrcFA1xyJr-l6zMZ0eH97vCWrSXB1MfgR8149BdWH1vhkQ", "dev_hqR2jSNU.", "removed", null], ["s1:i9m4vnL2cNr1pl1pLGBT9TucGsKXdsth8JrCOb-u9HEeHEblPFA", "dev_tCKFIGat.", "on", null], ["s1:Rx55uu3dkds38Kvh5kwvzYTLdb9sdbr13SJ7xjBNH9xmI7R4IGPhKBu_dpSDM0ZjYCEoR0A3", "dev_BGd6KRks.", "removed", "dev_RQ3sU1RfJSHk"], ["s1:Rx55uu3dkds38Kvh5kwvzYTLdb9sdbr13SJ7xjBNH9xmI7R4IGPhKBu_dpSDM0ZjYCEoR0A3", "dev_RQ3sU1Rf.", "on", null]], "records": {"notes": {"dev_BGd6KRks.": 5, "dev_hqR2jSNU.": 1, "dev_tCKFIGat.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:CzigwyEGh5m68Q_jBcL8cn_oGEQ8YKGNqV2V6QrPduKdkjyt6Q", "dev_YMHmjJ2o.", "removed", null], ["s1:_Tc5aZ8vRsk0KvpTta4rP3_M_Op4BL4WK0wO3KQjiY0O69B9Vf0", "dev_QqLaX6Rz.", "on", null], ["s1:k_pshi4sbhNVD5DQc2Yk1FAo2vX6Mik0FW-mjiyHsbI43u3jtAgCL8Dfzof7ZjK9zXuNUWVP", "dev_36ZkQFrq.", "removed", "dev_xqNQSjqwunLC"], ["s1:k_pshi4sbhNVD5DQc2Yk1FAo2vX6Mik0FW-mjiyHsbI43u3jtAgCL8Dfzof7ZjK9zXuNUWVP", "dev_xqNQSjqw.", "on", null]], "records": {"notes": {"dev_36ZkQFrq.": 5, "dev_QqLaX6Rz.": 1, "dev_YMHmjJ2o.": 1}}}
 
 ![reinstalled: main screen](shots/020-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -131,7 +115,7 @@ left Plenty Connect
 ![join screen](shots/023-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:ulClPrcFA1xyJr-l6zMZ0eH97vCWrSXB1MfgR8149BdWH1vhkQ", "dev_hqR2jSNU.", "removed", null], ["s1:i9m4vnL2cNr1pl1pLGBT9TucGsKXdsth8JrCOb-u9HEeHEblPFA", "dev_tCKFIGat.", "on", null], ["s1:Rx55uu3dkds38Kvh5kwvzYTLdb9sdbr13SJ7xjBNH9xmI7R4IGPhKBu_dpSDM0ZjYCEoR0A3", "dev_BGd6KRks.", "removed", "dev_RQ3sU1RfJSHk"], ["s1:Rx55uu3dkds38Kvh5kwvzYTLdb9sdbr13SJ7xjBNH9xmI7R4IGPhKBu_dpSDM0ZjYCEoR0A3", "dev_RQ3sU1Rf.", "on", null], ["s1:Rx55uu3dkds38Kvh5kwvzYTLdb9sdbr13SJ7xjBNH9xmI7R4IGPhKBu_dpSDM0ZjYCEoR0A3", "dev_uC2Z9Cnx.", "on", null]], "records": {"notes": {"dev_BGd6KRks.": 5, "dev_RQ3sU1Rf.": 5, "dev_hqR2jSNU.": 1, "dev_tCKFIGat.": 1, "dev_uC2Z9Cnx.": 5}}}
+- left and joined again: {"devices": [["s1:CzigwyEGh5m68Q_jBcL8cn_oGEQ8YKGNqV2V6QrPduKdkjyt6Q", "dev_YMHmjJ2o.", "removed", null], ["s1:_Tc5aZ8vRsk0KvpTta4rP3_M_Op4BL4WK0wO3KQjiY0O69B9Vf0", "dev_QqLaX6Rz.", "on", null], ["s1:k_pshi4sbhNVD5DQc2Yk1FAo2vX6Mik0FW-mjiyHsbI43u3jtAgCL8Dfzof7ZjK9zXuNUWVP", "dev_36ZkQFrq.", "removed", "dev_xqNQSjqwunLC"], ["s1:k_pshi4sbhNVD5DQc2Yk1FAo2vX6Mik0FW-mjiyHsbI43u3jtAgCL8Dfzof7ZjK9zXuNUWVP", "dev_xqNQSjqw.", "on", null], ["s1:k_pshi4sbhNVD5DQc2Yk1FAo2vX6Mik0FW-mjiyHsbI43u3jtAgCL8Dfzof7ZjK9zXuNUWVP", "dev_7sraXm13.", "on", null]], "records": {"notes": {"dev_36ZkQFrq.": 5, "dev_7sraXm13.": 5, "dev_QqLaX6Rz.": 1, "dev_YMHmjJ2o.": 1, "dev_xqNQSjqw.": 5}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -149,5 +133,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.33.0 on port 8787, data in /tmp/household-yJvOj6
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-NmMFbM
 ```

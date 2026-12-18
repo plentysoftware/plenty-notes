@@ -1,5 +1,34 @@
 # Plenty Notes: status
 
+## Alignment round (18 Dec): 0.22.0 ready on `rust` (not released)
+
+**0.22.0 ready:** on Plenty Core 0.32.0 (Core `main` 43bf3ad), `VERSION_CODE` 23, release note `.github/release-note.md`. Runs on `rust`: Build 50252785492 green at e9197a2 (`android/gradle.properties` gives Gradle 4 GB: packaging ran out of memory). **Paused (18 Dec, the laptop's drive at 58°C).** Screens and Household were running at e9197a2; they need Core v0.32.0 with the screens check's dialog fix (Plenty Clock's STATUS), then the submodule moves to v0.32.0..
+
+- **Core 0.32.0 (from 0.18.0):** Transfer between devices' six buttons and What's stored through `Tapped::Move` (Notes already answered each); Help, Plenty Software and the privacy policy through `Tapped::Open`; Format's Region default names Monday for Australia (Core 0.29.0; alignment part 1, Notes 1); photos through Android's photo picker (`Pick::Image`, one at a time: see Left); licence `GPL-3.0-only`; Slint from `plenty-core/tools/slint.sh` (Build, Release, Screens, `tools/build-rust.sh`); Household on `rust` too; Screens with 180 minutes a screen. With the move come Plenty Core's fixes for every app: About shows the Core version and Privacy is last; wrapped rows no longer drawn over the next; scrolling shared pages keep clear of the gesture bar; tap to type (a swipe over a text box no longer opens the keyboard); first open's buttons scroll with the words at large text; bottom-bar labels keep their room; the screens walk reaches Settings' end and reports one that stops early.
+- **The New note button for screen readers:** Core's `MainAction` inside Notes' hold-for-templates button had no `clicked`, so a screen reader's double tap made nothing. It makes a new note now. (The phone check's "two identical New note buttons" were most likely that button and its tap area read twice: check at the next phone round.)
+- **Settings' header** says "how Notes looks" (it said Plenty Notes; alignment 5).
+
+### Feature parity (0.22.0)
+
+Against 0.20.4 and everything agreed since; REWRITE.md has each line's marks.
+
+- [x] Three tabs (Notes, Folders, Tags); your folder anywhere (Nextcloud, Syncthing, Dropbox) or inside the app; folders in folders, pins, #tags, search every word
+- [x] Sort and views (list, compact, grid); the formatting row (13 tools) and the formatted view; tables
+- [x] Find in note; details and word count; photos and files (take a photo, choose photos, choose a file)
+- [x] Locked notes (AES-256), old versions (this phone and Plenty Connect), templates, export (Markdown, text, PDF), print
+- [x] Widgets (New note, A note, Pinned notes), the tile and shortcuts (placing them on the home screen not tried: off limits)
+- [x] Plenty Connect, Sync with another device and through a folder (not tried with a server or a second phone)
+- [x] Your data, Backups (the bin and its photos in backups, 17 Dec), the recycle bin, App lock
+- [~] **Choose photos picks one photo at a time** (it picked several through the file picker). Plenty Core 0.32.0 asks for the photo picker only, and its `Pick::Image` gives one photo; a several-photos pick in the shell is a Core item (reported).
+- Held, waiting for Declan's go (not in 0.20.4): recording inside a note; reading the words in a photo; letters outside Western European in a PDF.
+
+### Left, and why
+
+- Several photos at once: Core (above).
+- The phone check's "no visible Folders tab": the bottom bar has Notes, Folders and Tags (`crates/app/src/lib.rs`); Plenty Core 0.32.0's walk now pictures every tab, so the next Screens run shows it.
+- The fields moving when the keyboard opens (finding 2) is Slint's Android window resize, the same in every form: for the Plenty Core list.
+- The Welcome's Join (scan only): left for Core 0.33.0's one Join Plenty Connect flow.
+
 ## Version
 
 Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at ee4c34f`), on `main` and `rust`, VERSION_CODE 22 (APKs 221, 222, 223), on **Plenty Core 0.18.0** (da60e6b, Notes' pieces released). Before it: 0.20.4 (beta), Kotlin (VERSION_CODE 21).

@@ -1,9 +1,9 @@
 # screens-rust-large-text: cancelled
 
-- commit: e9197a2abea1a9f7c8c2799a2725753c2223f084
+- commit: 7c2f3c07656bd5f7f26725beb3311be35dcc635a
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50252785283
-- time: 2026-12-18T09:02:50Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50262226933
+- time: 2026-12-18T09:22:13Z
 
 ## Errors
 ```
@@ -31,8 +31,8 @@ Daemon will be stopped at the end of the build
 > Task :shell:parseDebugLocalResources
 > Task :app:parseDebugLocalResources
 > Task :shell:mergeDebugAssets
-> Task :shell:generateDebugRFile
 > Task :app:generateDebugRFile
+> Task :shell:generateDebugRFile
 > Task :app:mergeDebugAssets
 > Task :shell:compileDebugKotlin NO-SOURCE
 
@@ -52,8 +52,8 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:checkDebugDuplicateClasses
 > Task :shell:writeDebugAarMetadata
 > Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:mapDebugSourceSetPaths
 > Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
@@ -76,20 +76,23 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 /home/runner/work/plenty-notes/plenty-notes/android/app/src/debug/AndroidManifest.xml Warning:
 	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
-> Task :app:mergeLibDexDebug
 > Task :app:processDebugManifest
 > Task :shell:mapDebugSourceSetPaths
 > Task :shell:compileDebugLibraryResources
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeLibDexDebug
 > Task :app:mergeDebugJniLibFolders
 > Task :shell:mergeDebugJniLibFolders
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectOnly
+> Task :app:processDebugResources
 > Task :app:mergeExtDexDebug
 > Task :app:validateSigningDebug
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
 > Task :app:writeDebugAppMetadata
-> Task :app:processDebugManifestForPackage
-> Task :app:mergeDebugNativeLibs
 > Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeDebugNativeLibs
 > Task :shell:checkDebugAarMetadata
 > Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
@@ -97,14 +100,11 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libplenty_notes.so. Run with --info option to learn more.
 
-> Task :app:processDebugResources
 > Task :shell:extractDebugAnnotations
-> Task :app:dexBuilderDebug
 > Task :shell:extractDeepLinksForAarDebug
 > Task :shell:mergeDebugGeneratedProguardFiles
 > Task :shell:mergeDebugConsumerProguardFiles
 > Task :shell:prepareDebugArtProfile
-> Task :app:mergeProjectDexDebug
 > Task :shell:prepareLintJarForPublish
 > Task :shell:mergeDebugJavaResource
 > Task :shell:syncDebugLibJars
@@ -112,12 +112,12 @@ Unable to strip the following libraries, packaging them as they are: libplenty_n
 > Task :shell:assembleDebug
 
 > Task :app:packageDebug
-There are no .so files available to package in the APK for arm64-v8a.
 There are no .so files available to package in the APK for armeabi-v7a.
+There are no .so files available to package in the APK for arm64-v8a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797582307229.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797584797457.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-notes/plenty-notes/android/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 59s
+BUILD SUCCESSFUL in 57s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```

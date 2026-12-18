@@ -57,6 +57,8 @@ pub fn app() -> App {
             make::note(&w("wg_settings_note")),
         ],
         bottom_bar: true,
+        // Notes' file can be locked with a password and carries the Plenty Connect details
+        export: Default::default(),
     }
 }
 

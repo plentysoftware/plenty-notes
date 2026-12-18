@@ -1,15 +1,35 @@
-# household-rust: success
+# household-rust: cancelled
 
-- commit: bbac7daefa35659d4235dcc525216294f192059a
+- commit: 262e67c1bf031f10f084dc0407d08d6d2b272dca
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/49876710090
-- time: 2026-12-16T19:13:03Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50246899951
+- time: 2026-12-18T08:00:50Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:413:72 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:417:60 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:418:59 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:418:62 'static field PROTOCOL: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:419:63 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:419:66 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1040:84 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1040:87 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1049:62 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1049:65 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1050:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1051:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1051:50 'static field PROTOCOL: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1052:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1052:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1182:50 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1342:62 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1342:65 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1343:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:50 'static field PROTOCOL: String' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
@@ -97,7 +117,7 @@ w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797447370405.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797580605792.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -107,27 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 59s
+BUILD SUCCESSFUL in 1m 52s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-Screen: normal, 1080x2400, text 1x (set up by the workflow)
-
-## Plenty Connect app first
-
-- the Plenty Connect app joined the test household
-
-## light
-
-- Settings > Plenty Connect: **nothing happened**
-- Settings > Other ways to sync: **nothing happened**
-- Settings > Your data: **nothing happened**
-- Settings > Backups: **nothing happened**
-- Settings > Cancel: changed something on the page
-
-## Scenarios (checked on the server)
-
-- first install, after the Plenty Connect app: {"devices": [["s1:mIueOdAAXIhD4BRvyk266b2o2SjOSKgnDL3aP8wYAOM6L0p68Q", "dev_-9mp4CQh.", "removed", null], ["s1:78Xfm74NJ__iRveaDa4zE-gJc2XhsLaFQpos3Ds4YjycY9fAd7A", "dev_Ulydck7L.", "on", null], ["s1:w4fWAbSfkrbN5cRFSYlTd7nOz9iizp9MnZ5S9ETHqDJ_IYYypnESQCVO-jah5Ik3o691m0h-", "dev_hVHxJNey.", "on", null]], "records": {"notes": {"dev_-9mp4CQh.": 1, "dev_Ulydck7L.": 1, "dev_hVHxJNey.": 5}}}
-- uninstalled and installed again: {"devices": [["s1:mIueOdAAXIhD4BRvyk266b2o2SjOSKgnDL3aP8wYAOM6L0p68Q", "dev_-9mp4CQh.", "removed", null], ["s1:78Xfm74NJ__iRveaDa4zE-gJc2XhsLaFQpos3Ds4YjycY9fAd7A", "dev_Ulydck7L.", "on", null], ["s1:w4fWAbSfkrbN5cRFSYlTd7nOz9iizp9MnZ5S9ETHqDJ_IYYypnESQCVO-jah5Ik3o691m0h-", "dev_hVHxJNey.", "removed", "dev_schaEcePl-Kn"], ["s1:w4fWAbSfkrbN5cRFSYlTd7nOz9iizp9MnZ5S9ETHqDJ_IYYypnESQCVO-jah5Ik3o691m0h-", "dev_schaEceP.", "on", null]], "records": {"notes": {"dev_-9mp4CQh.": 1, "dev_Ulydck7L.": 1, "dev_hVHxJNey.": 5}}}
-- left and joined again: {"devices": [["s1:mIueOdAAXIhD4BRvyk266b2o2SjOSKgnDL3aP8wYAOM6L0p68Q", "dev_-9mp4CQh.", "removed", null], ["s1:78Xfm74NJ__iRveaDa4zE-gJc2XhsLaFQpos3Ds4YjycY9fAd7A", "dev_Ulydck7L.", "on", null], ["s1:w4fWAbSfkrbN5cRFSYlTd7nOz9iizp9MnZ5S9ETHqDJ_IYYypnESQCVO-jah5Ik3o691m0h-", "dev_hVHxJNey.", "removed", "dev_schaEcePl-Kn"], ["s1:w4fWAbSfkrbN5cRFSYlTd7nOz9iizp9MnZ5S9ETHqDJ_IYYypnESQCVO-jah5Ik3o691m0h-", "dev_schaEceP.", "on", null], ["s1:w4fWAbSfkrbN5cRFSYlTd7nOz9iizp9MnZ5S9ETHqDJ_IYYypnESQCVO-jah5Ik3o691m0h-", "dev__At00qOu.", "on", null]], "records": {"notes": {"dev_-9mp4CQh.": 1, "dev_Ulydck7L.": 1, "dev__At00qOu.": 5, "dev_hVHxJNey.": 5, "dev_schaEceP.": 5}}}
-30 problems
 ```

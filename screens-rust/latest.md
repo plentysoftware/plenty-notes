@@ -1,137 +1,133 @@
-# screens-rust: failure
+# screens-rust: success
 
-- commit: b0b58917ad09b783b9769533bef1d591e749e5d4
+- commit: b138750804e70525e7e5dc0a556833b58c2fc0fe
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50378741644
-- time: 2026-12-18T20:16:55Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50380488192
+- time: 2026-12-18T21:26:15Z
 
 ## Errors
 ```
-error: could not compile `plenty-notes` (lib) due to 1 previous error
-note: If the build failed due to a missing target, you can run this command:
-note: 
-note:     rustup target install x86_64-linux-android
 ```
 ## End of the log
 ```
-   Compiling arc-swap v1.9.5
-   Compiling encoding_rs v0.8.44
-   Compiling nom v8.0.0
-   Compiling vtable-macro v0.5.2 (/home/runner/work/plenty-notes/slint/helper_crates/vtable/macro)
-   Compiling proc-macro-error-attr3 v3.1.1
-   Compiling alloc-no-stdlib v2.0.4
-   Compiling zip v9.9.0
-   Compiling alloc-stdlib v0.2.4
-   Compiling hpke v0.15.3
-   Compiling android-activity v0.6.1
-   Compiling proc-macro-error3 v3.1.1
-   Compiling vtable v0.5.2 (/home/runner/work/plenty-notes/slint/helper_crates/vtable)
-   Compiling i18n-embed v0.16.0
-   Compiling chrono v0.4.46
-   Compiling cookie-factory v0.3.3
-   Compiling parley v0.13.0
-   Compiling lyon_algorithms v1.0.22
-   Compiling lyon_extra v1.1.0
-   Compiling rand v0.10.5
-   Compiling i-slint-renderer-skia v1.20.0 (/home/runner/work/plenty-notes/slint/internal/renderers/skia)
-   Compiling pbkdf2 v0.13.0
-   Compiling unicode-normalization v0.1.26
-   Compiling salsa20 v0.11.0
-   Compiling i-slint-core-macros v1.20.0 (/home/runner/work/plenty-notes/slint/internal/core-macros)
-   Compiling secrecy v0.10.3
-   Compiling io_tee v0.1.1
-   Compiling strsim v0.11.1
-   Compiling multiversion_no_op v1.0.0
-   Compiling extended v0.1.0
-   Compiling bech32 v0.12.0
-   Compiling core_detect v1.0.0
-   Compiling unicode-properties v0.1.5
-   Compiling stringprep v0.1.5
-   Compiling age-core v0.13.0
-   Compiling i-slint-core v1.20.0 (/home/runner/work/plenty-notes/slint/internal/core)
-   Compiling i-slint-backend-android-activity v1.20.0 (/home/runner/work/plenty-notes/slint/internal/backends/android-activity)
-   Compiling i18n-embed-fl v0.10.1
-   Compiling symphonia-format-riff v0.6.1
-   Compiling scrypt v0.12.0
-   Compiling rustls v0.23.49
-   Compiling brotli-decompressor v5.0.3
-   Compiling plenty-pdf v0.33.0 (/home/runner/work/plenty-notes/plenty-notes/plenty-core/crates/plenty-pdf)
-   Compiling symphonia-bundle-flac v0.6.1
-   Compiling symphonia-format-isomp4 v0.6.1
-   Compiling symphonia-codec-aac v0.6.1
-   Compiling symphonia-bundle-mp3 v0.6.1
-   Compiling symphonia-codec-pcm v0.6.1
-   Compiling cbc v0.2.1
-   Compiling aes v0.9.4
-   Compiling ecb v0.2.1
-   Compiling md-5 v0.11.0
-   Compiling weezl v0.2.1
-   Compiling rangemap v1.9.0
-   Compiling ureq v3.6.0
-   Compiling plenty-ui v0.33.0 (/home/runner/work/plenty-notes/plenty-notes/plenty-core/crates/plenty-ui)
-   Compiling lopdf v0.48.0
-   Compiling symphonia v0.6.1
-   Compiling accesskit_android v0.9.1 (/home/runner/work/plenty-notes/plenty-notes/plenty-core/vendor/accesskit_android-0.9.1)
-   Compiling age v0.13.0
-   Compiling plenty-store v0.33.0 (/home/runner/work/plenty-notes/plenty-notes/plenty-core/crates/plenty-store)
-   Compiling i-slint-backend-selector v1.20.0 (/home/runner/work/plenty-notes/slint/internal/backends/selector)
-   Compiling plenty-protocol v0.33.0 (/home/runner/work/plenty-notes/plenty-notes/plenty-core/crates/plenty-protocol)
-   Compiling md-5 v0.10.6
-   Compiling plenty-photo v0.33.0 (/home/runner/work/plenty-notes/plenty-notes/plenty-core/crates/plenty-photo)
-   Compiling plenty-privacy v0.33.0 (/home/runner/work/plenty-notes/plenty-notes/plenty-core/crates/plenty-privacy)
-   Compiling plenty-audio v0.33.0 (/home/runner/work/plenty-notes/plenty-notes/plenty-core/crates/plenty-audio)
-   Compiling plenty-sync v0.33.0 (/home/runner/work/plenty-notes/plenty-notes/plenty-core/crates/plenty-sync)
-   Compiling slint-build v1.20.0 (/home/runner/work/plenty-notes/slint/api/rs/build)
-   Compiling plenty-backup v0.33.0 (/home/runner/work/plenty-notes/plenty-notes/plenty-core/crates/plenty-backup)
-   Compiling plenty-shell v0.33.0 (/home/runner/work/plenty-notes/plenty-notes/plenty-core/crates/plenty-shell)
-warning: i-slint-backend-android-activity@1.20.0: ANDROID_BUILD_TOOLS_VERSION environment variable is not set, using '37.0.0'.
-   Compiling plenty-notes v0.22.0 (/home/runner/work/plenty-notes/plenty-notes/crates/app)
-   Compiling notes v0.22.0 (/home/runner/work/plenty-notes/plenty-notes/crates/notes)
-   Compiling slint-macros v1.20.0 (/home/runner/work/plenty-notes/slint/api/rs/macros)
-   Compiling slint v1.20.0 (/home/runner/work/plenty-notes/slint/api/rs/slint)
-   Compiling notes-logic v0.22.0 (/home/runner/work/plenty-notes/plenty-notes/crates/logic)
-warning: plenty-notes@0.22.0: The property 'rotation-angle' has been deprecated: Please use 'transform-rotation' instead
-warning: plenty-notes@0.22.0:     --> /home/runner/work/plenty-notes/plenty-notes/plenty-core/crates/plenty-ui/ui/plenty.slint:6304:175
-warning: plenty-notes@0.22.0:      |
-warning: plenty-notes@0.22.0: 6304 | ...px; height: 16px; y: (parent.height - self.height) / 2; rotation-angle: 90deg; accessible-role: none; }
-warning: plenty-notes@0.22.0:      |                                                            ^^^^^^^^^^^^^^
-warning: plenty-notes@0.22.0:      |
-warning: plenty-notes@0.22.0: The property 'viewport-height' has been deprecated: Please use 'content-height' instead
-warning: plenty-notes@0.22.0:     --> /home/runner/work/plenty-notes/plenty-notes/plenty-core/crates/plenty-ui/ui/plenty.slint:6377:13
-warning: plenty-notes@0.22.0:      |
-warning: plenty-notes@0.22.0: 6377 |             viewport-height: rows.preferred-height;
-warning: plenty-notes@0.22.0:      |             ^^^^^^^^^^^^^^^
-error[E0599]: no method named `invoke_take_back_focus` found for struct `slint_generatedNotesWindow::NotesWindow` in the current scope
-      --> src/screens.rs:793:13
-       |
-   793 |         win.invoke_take_back_focus();
-       |             ^^^^^^^^^^^^^^^^^^^^^^
-       |
-      ::: /home/runner/work/plenty-notes/plenty-notes/crates/app/target/x86_64-linux-android/release/build/plenty-notes/d8d6beb957a04fea/out/notes.rs:174945:6
-       |
-174945 |      pub struct r#NotesWindow (sp :: VRc < sp :: ItemTreeVTable , InnerNotesWindow >) ;
-       |      ------------------------ method `invoke_take_back_focus` not found for this struct
-       |
-help: there is a method `invoke_release_focus` with a similar name
-       |
-   793 -         win.invoke_take_back_focus();
-   793 +         win.invoke_release_focus();
-       |
+> Task :app:mergeDebugNativeLibs
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :shell:checkDebugAarMetadata
+> Task :shell:stripDebugDebugSymbols NO-SOURCE
+> Task :shell:copyDebugJniLibsProjectAndLocalJars
 
-For more information about this error, try `rustc --explain E0599`.
-warning: plenty-notes@0.22.0: The property 'rotation-angle' has been deprecated: Please use 'transform-rotation' instead
-warning: plenty-notes@0.22.0:     --> /home/runner/work/plenty-notes/plenty-notes/plenty-core/crates/plenty-ui/ui/plenty.slint:6304:175
-warning: plenty-notes@0.22.0:      |
-warning: plenty-notes@0.22.0: 6304 | ...px; height: 16px; y: (parent.height - self.height) / 2; rotation-angle: 90deg; accessible-role: none; }
-warning: plenty-notes@0.22.0:      |                                                            ^^^^^^^^^^^^^^
-warning: plenty-notes@0.22.0:      |
-warning: plenty-notes@0.22.0: The property 'viewport-height' has been deprecated: Please use 'content-height' instead
-warning: plenty-notes@0.22.0:     --> /home/runner/work/plenty-notes/plenty-notes/plenty-core/crates/plenty-ui/ui/plenty.slint:6377:13
-warning: plenty-notes@0.22.0:      |
-warning: plenty-notes@0.22.0: 6377 |             viewport-height: rows.preferred-height;
-warning: plenty-notes@0.22.0:      |             ^^^^^^^^^^^^^^^
-error: could not compile `plenty-notes` (lib) due to 1 previous error
-note: If the build failed due to a missing target, you can run this command:
-note: 
-note:     rustup target install x86_64-linux-android
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libplenty_notes.so. Run with --info option to learn more.
+
+> Task :app:processDebugResources
+> Task :app:mergeExtDexDebug
+> Task :shell:extractDebugAnnotations
+> Task :app:dexBuilderDebug
+> Task :shell:extractDeepLinksForAarDebug
+> Task :shell:mergeDebugGeneratedProguardFiles
+> Task :app:mergeProjectDexDebug
+> Task :shell:mergeDebugConsumerProguardFiles
+> Task :shell:prepareDebugArtProfile
+> Task :shell:prepareLintJarForPublish
+> Task :shell:mergeDebugJavaResource
+> Task :shell:syncDebugLibJars
+> Task :shell:bundleDebugAar
+> Task :shell:assembleDebug
+
+> Task :app:packageDebug
+There are no .so files available to package in the APK for arm64-v8a.
+There are no .so files available to package in the APK for armeabi-v7a.
+
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797626795661.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-notes/plenty-notes/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 9s
+63 actionable tasks: 63 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+walk: normal: Settings › Plenty Connect
+walk: normal: Settings › Plenty Connect › Join Plenty Connect
+walk: normal: Settings › Other ways to sync
+walk: normal: Settings › Other ways to sync › Sync with another device, Off
+walk: normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+walk: normal: Settings › Other ways to sync › Sync through a folder, Off
+walk: normal: Settings › Other ways to sync › Sync through a folder, Off › Choose folder, None
+walk: normal: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password
+walk: normal: Settings › Your data
+walk: normal: Settings › Your data › Choose what to export
+walk: normal: Settings › Your data › Choose what to import
+walk: normal: Settings › Your data › Transfer between devices
+walk: normal: Settings › Your data › Transfer between devices › Save to a folder
+walk: normal: Settings › Your data › Transfer between devices › Share
+walk: normal: Settings › Your data › Transfer between devices › Send to a device nearby
+walk: normal: Settings › Your data › Transfer between devices › From a file
+walk: normal: Settings › Your data › Bring in notes
+walk: normal: Settings › Your data › What's stored
+walk: normal: Settings › Backups
+walk: normal: Settings › Backups › Backup folder, Not chosen
+walk: normal: Settings › Backups › How often, Off
+walk: normal: Settings › Backups › Keep, The newest 7
+walk: normal: Settings › Backups › Password for backups
+walk: normal: Settings › Backups › Cancel
+walk: normal: Settings › Backups › Back up now, Never
+walk: normal: Settings › Recycle bin
+walk: normal: Settings › Recycle bin › Use the recycle bin
+walk: normal: Settings › Recycle bin › Cancel
+walk: normal: Settings › Notes folder
+walk: normal: Settings › Notes folder › Pick a folder
+walk: normal: Settings › Templates
+walk: normal: Settings › Templates › New template
+walk: normal: Settings › Permissions
+walk: normal: Settings › Permissions › Camera, Not allowed. Take a photo for a note, and scan a code to join Plenty Connect or for Transfer between devices.
+walk: normal: Settings › Permissions › App permissions
+walk: normal: Settings › Make it yours
+walk: normal: Settings › Accessibility
+walk: normal: Settings › Accessibility › Text size, Normal
+walk: normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: normal: Settings › Accessibility › Bold text
+walk: normal: Settings › Accessibility › High contrast
+walk: normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: normal: Settings › Accessibility › Easier reading spacing
+walk: normal: Settings › Accessibility › Show ticks on switches
+walk: normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: normal: Settings › Accessibility › Bigger buttons
+walk: normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: normal: Settings › Accessibility › No swiping
+walk: normal: Settings › Accessibility › Less motion
+walk: normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: normal: Settings › Accessibility › Messages stay longer
+walk: normal: Settings › Accessibility › Phone's accessibility settings
+walk: normal: Settings › Language and region
+walk: normal: Settings › Language and region › Language, English
+walk: normal: Settings › Language and region › Region, As the phone: Australia
+walk: normal: Settings › Language and region › Format
+walk: normal: Settings › Language and region › Format › Units, Region default: Metric
+walk: normal: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: normal: Settings › Language and region › Format › Currency, Region default: AUD
+walk: normal: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: normal: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: normal: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: normal: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: normal: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: normal: Settings › Format
+walk: normal: Settings › Privacy and security
+walk: normal: Settings › Help
+walk: normal: Settings › About
+walk: normal: Settings › About › App version, 0.22.0
+walk: normal: Settings › About › Core version, 0.33.0
+walk: normal: Settings › About › Made by, Plenty Software
+walk: normal: Settings › About › What's new
+walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: normal: Settings › About › Privacy
+walk: normal: Settings › Plenty Software
+66 screenshots, 0 problems: out/report.md
 ```

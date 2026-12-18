@@ -1311,7 +1311,7 @@ pub fn run(win: &NotesWindow, phone: Rc<dyn AppPhone>, opened_at: Option<String>
         let app = move || st2.borrow().ctx().app;
         let p2 = phone.clone();
         let open_link = move |u: &str| {
-            let _ = p2.open_link(u);
+            p2.open_link(u);
         };
         help::wire(win, app, open_link, |w: &NotesWindow, t: String| {
             say(w, Some(t))

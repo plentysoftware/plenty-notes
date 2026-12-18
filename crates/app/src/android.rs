@@ -196,13 +196,7 @@ impl crate::AppPhone for Android<'static> {
         join: Box<dyn Fn(plenty_sync::link::JoinLink, bool) -> Result<(), String>>,
         syncs: Vec<String>,
     ) -> Option<Rc<dyn plenty_ui::join_start::Host>> {
-        let host = plenty_shell::join::ShellJoin::new(
-            self.0,
-            app,
-            move || joined(),
-            move |l, now| join(l, now),
-        )
-        .with_syncs(syncs);
+        let host = plenty_shell::join::ShellJoin::new(self.0, app, joined, join).with_syncs(syncs);
         Some(Rc::new(host))
     }
     fn genuine(&self) -> Option<bool> {
@@ -278,16 +272,15 @@ impl crate::AppPhone for Android<'static> {
         let p = self.0;
         let mime_image = mime.starts_with("image/");
         // photos only through Android's photo picker (Plenty Core 0.32.0), never the file picker, whose Recents shows
-        // people's own file names; the photo picker gives one photo at a time
-        let pick = if mime_image {
-            plenty_shell::files::Pick::Image
-        } else if many {
-            plenty_shell::files::Pick::OpenMany(mime.into())
-        } else {
-            plenty_shell::files::Pick::Open(mime.into())
+        // people's own file names; several at once (up to 20) as 0.20.4 chose them (Plenty Core 0.33.0)
+        let pick = match (mime_image, many) {
+            (true, true) => plenty_shell::files::Pick::Images(20),
+            (true, false) => plenty_shell::files::Pick::Image,
+            (false, true) => plenty_shell::files::Pick::OpenMany(mime.into()),
+            (false, false) => plenty_shell::files::Pick::Open(mime.into()),
         };
         let _ = plenty_shell::files::pick(p, &pick, move |got| {
-            let addresses = if many && !mime_image {
+            let addresses = if many {
                 plenty_shell::files::many(got.as_deref())
             } else {
                 got.into_iter().collect()

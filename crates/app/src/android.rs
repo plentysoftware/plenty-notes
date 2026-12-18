@@ -189,12 +189,24 @@ fn write_shared(p: &ShellPhone, name: &str, bytes: &[u8]) -> Result<PathBuf, Str
 }
 
 impl crate::AppPhone for Android<'static> {
+    fn join_host(
+        &self,
+        app: &str,
+        joined: Box<dyn Fn() -> bool>,
+        join: Box<dyn Fn(plenty_sync::link::JoinLink, bool) -> Result<(), String>>,
+        syncs: Vec<String>,
+    ) -> Option<Rc<dyn plenty_ui::join_start::Host>> {
+        let host = plenty_shell::join::ShellJoin::new(
+            self.0,
+            app,
+            move || joined(),
+            move |l, now| join(l, now),
+        )
+        .with_syncs(syncs);
+        Some(Rc::new(host))
+    }
     fn genuine(&self) -> Option<bool> {
-        match plenty_privacy::genuine::verdict(&plenty_shell::signer::digests(self.0)) {
-            plenty_privacy::genuine::Genuine::Yes => Some(true),
-            plenty_privacy::genuine::Genuine::NotOurs => Some(false),
-            plenty_privacy::genuine::Genuine::Unknown => None,
-        }
+        plenty_shell::privacy_round::genuine(self.0)
     }
     fn open_link(&self, url: &str) {
         let _ = plenty_shell::files::open_link(self.0, url);
@@ -234,7 +246,7 @@ impl crate::AppPhone for Android<'static> {
         for (name, mime, bytes) in files {
             paths.push((write_shared(self.0, name, bytes)?, mime.clone()));
         }
-        plenty_shell::files::share_files(self.0, &private_copies(self.0, paths), "Plenty Notes")
+        plenty_shell::files::share_files(self.0, &paths, "Plenty Notes")
     }
     fn open_file(&self, name: &str, mime: &str, bytes: &[u8]) -> Result<(), String> {
         let path = write_shared(self.0, name, bytes)?;
@@ -539,8 +551,8 @@ fn backup_if_due(p: &ShellPhone, k: &Arc<std::sync::Mutex<notes_logic::session::
 /// due, and drawing the widgets.
 fn background_hook(job: &str, p: &ShellPhone) -> bool {
     // offline mode, the proxy and What this app sent hold for a job run without the app open too
-    crate::sent_dir(p.files());
-    let _ = crate::apply_outside(&kept::lock(&kept::kept(&Hook(p))).kept.1.shared);
+    plenty_shell::privacy_round::start(p.files(), crate::privacy_pieces());
+    let _ = plenty_shell::privacy_round::apply(&kept::lock(&kept::kept(&Hook(p))).kept.1.shared);
     let phone = Hook(p);
     let k = kept::kept(&phone);
     if job == jobs::WIDGETS {
@@ -743,7 +755,7 @@ fn android_main(app: slint::android::AndroidApp) {
     let Ok(phone) = ShellPhone::kept(&app2) else {
         return;
     };
-    crate::sent_dir(phone.files());
+    plenty_shell::privacy_round::start(phone.files(), crate::privacy_pieces());
     // open locked notes close when the screen turns off
     let _ = plenty_shell::screen::listen_off(phone);
     let opened = opened_place(phone);
@@ -761,49 +773,4 @@ plenty_shell::app_hooks! {
     door: door_hook,
     notification: notification_hook,
     widget: widget_hook,
-}
-
-/// Share privately and plain file names (Privacy and security, both on to start): each file goes out as a copy with
-/// the location and hidden details taken out, named plainly ("photo-1.jpg"). A file that can't be cleaned goes as it
-/// is. With both off, the files go as they are.
-fn private_copies(
-    p: &ShellPhone,
-    files: Vec<(std::path::PathBuf, String)>,
-) -> Vec<(std::path::PathBuf, String)> {
-    let (strip, plain) = crate::share_switches();
-    if !strip && !plain {
-        return files;
-    }
-    files
-        .into_iter()
-        .enumerate()
-        .map(|(i, (path, mime))| {
-            let original = path
-                .file_name()
-                .map(|n| n.to_string_lossy().to_string())
-                .unwrap_or_default();
-            let n = u32::try_from(i + 1).unwrap_or(1);
-            let name = plenty_privacy::names::shared_name(plain, &original, n);
-            let Some(to) = plenty_shell::files::shared_file(p, &name) else {
-                return (path, mime);
-            };
-            let done = if to == path {
-                // already the shared copy: cleaned where it is
-                !strip
-                    || std::fs::read(&path)
-                        .ok()
-                        .and_then(|b| plenty_privacy::strip::strip_bytes(&b, &original).ok())
-                        .is_some_and(|(clean, _)| std::fs::write(&path, clean).is_ok())
-            } else if strip {
-                plenty_privacy::strip::strip_file(&path, &to, &original).is_ok()
-            } else {
-                std::fs::copy(&path, &to).is_ok()
-            };
-            if done {
-                (to, mime)
-            } else {
-                (path, mime)
-            }
-        })
-        .collect()
 }

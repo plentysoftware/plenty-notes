@@ -47,7 +47,7 @@ pub const APP: &str = "notes";
 /// The app's ID.
 pub const APP_ID: &str = "org.plentysoftware.notes";
 /// The version.
-pub const VERSION: &str = "0.21.0";
+pub const VERSION: &str = "0.22.0";
 
 /// A word: Notes' own (the engine's words), else Plenty Core's.
 pub fn w(key: &str) -> String {

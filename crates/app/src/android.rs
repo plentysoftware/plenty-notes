@@ -257,13 +257,18 @@ impl crate::AppPhone for Android<'static> {
     }
     fn pick_files(&self, mime: &str, many: bool, then: crate::GotFiles) {
         let p = self.0;
-        let pick = if many {
+        let mime_image = mime.starts_with("image/");
+        // photos only through Android's photo picker (Plenty Core 0.32.0), never the file picker, whose Recents shows
+        // people's own file names; the photo picker gives one photo at a time
+        let pick = if mime_image {
+            plenty_shell::files::Pick::Image
+        } else if many {
             plenty_shell::files::Pick::OpenMany(mime.into())
         } else {
             plenty_shell::files::Pick::Open(mime.into())
         };
         let _ = plenty_shell::files::pick(p, &pick, move |got| {
-            let addresses = if many {
+            let addresses = if many && !mime_image {
                 plenty_shell::files::many(got.as_deref())
             } else {
                 got.into_iter().collect()

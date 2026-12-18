@@ -434,13 +434,14 @@ impl Ui {
             accent: ACCENT,
             phone_country: self.country.clone(),
             today: today(),
-            licence: "GPL-3.0".into(),
+            licence: "GPL-3.0-only".into(),
             credits: pages::credits(),
             internet: true,
             your_data: pages::your_data(&size),
             lock: (k.kept.1.lock.on, k.kept.1.lock.after_ms),
             online: pages::online(),
             phone_first_day: self.first_day.get(),
+            privacy: Default::default(),
         }
     }
 }
@@ -1919,6 +1920,10 @@ fn wire_settings(win: &NotesWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhon
                     open_colour(&win, &title, key, &palette, chosen);
                 }
             }
+            // Transfer between devices' buttons and What's stored (Plenty Core 0.32.0): Notes' own answers
+            Tapped::Move(m) => settings_action(&win, &mut s, phone.as_ref(), m.id(), sec as usize),
+            // Help and About's links (Plenty Software, Help, the privacy policy)
+            Tapped::Open(url) => phone.open_link(&url),
             Tapped::Nothing => {}
         }
         if win.get_screen() == 1 {

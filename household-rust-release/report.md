@@ -85,7 +85,7 @@ Settings > Cancel (changed)
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:QTiAPa9GaiofYJe0lA6Gfw-pxWkboJGKlMzdRaPdHfw42L5lDg", "dev_mb5ugUBg.", "removed", null], ["s1:3QOmoeKgziztQKe9bOdoTNuSTkO1JpDPGtv7VhGFVuRO6rcsD1o", "dev_hvZfOOGE.", "on", null], ["s1:OILv9Rpyb3UlXYIvCNqYYFzzrOjJSkMuLPsQeB3ptCSWYrfssorZRIpffB8TErlREoGFxZLV", "dev_PbZ7PtGC.", "on", null]], "records": {"notes": {"dev_PbZ7PtGC.": 5, "dev_hvZfOOGE.": 1, "dev_mb5ugUBg.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:g6cIJwjwz_jifJDi4EUICFUHUaflwcXSKcuh5GdUIcpHhbIJnQ", "dev_9YPVufKE.", "removed", null], ["s1:IpiIrnhqAkFy9aVLWBRqEpuHJZgbg0Fu5xt5MJt5yaBJjiFc9RY", "dev_R5tdy-VU.", "on", null], ["s1:OTkoMFSLcTqEqRYojOUMCRISd3WT48oFQOcN00XHQt1z-up0bHptNR8yl34EfjSZuIFoCAuo", "dev_ZunfDNPX.", "on", null]], "records": {"notes": {"dev_9YPVufKE.": 1, "dev_R5tdy-VU.": 1, "dev_ZunfDNPX.": 5}}}
 
 - screenshots allowed in org.plentysoftware.notes before its first start (su)
 
@@ -101,7 +101,7 @@ reinstalled: first open 2
 ![reinstalled: first open 3](shots/019-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-- uninstalled and installed again: {"devices": [["s1:QTiAPa9GaiofYJe0lA6Gfw-pxWkboJGKlMzdRaPdHfw42L5lDg", "dev_mb5ugUBg.", "removed", null], ["s1:3QOmoeKgziztQKe9bOdoTNuSTkO1JpDPGtv7VhGFVuRO6rcsD1o", "dev_hvZfOOGE.", "on", null], ["s1:OILv9Rpyb3UlXYIvCNqYYFzzrOjJSkMuLPsQeB3ptCSWYrfssorZRIpffB8TErlREoGFxZLV", "dev_PbZ7PtGC.", "removed", "dev_MncIIPJ6ap59"], ["s1:OILv9Rpyb3UlXYIvCNqYYFzzrOjJSkMuLPsQeB3ptCSWYrfssorZRIpffB8TErlREoGFxZLV", "dev_MncIIPJ6.", "on", null]], "records": {"notes": {"dev_PbZ7PtGC.": 5, "dev_hvZfOOGE.": 1, "dev_mb5ugUBg.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:g6cIJwjwz_jifJDi4EUICFUHUaflwcXSKcuh5GdUIcpHhbIJnQ", "dev_9YPVufKE.", "removed", null], ["s1:IpiIrnhqAkFy9aVLWBRqEpuHJZgbg0Fu5xt5MJt5yaBJjiFc9RY", "dev_R5tdy-VU.", "on", null], ["s1:OTkoMFSLcTqEqRYojOUMCRISd3WT48oFQOcN00XHQt1z-up0bHptNR8yl34EfjSZuIFoCAuo", "dev_ZunfDNPX.", "removed", "dev_Iq22YgliS5WD"], ["s1:OTkoMFSLcTqEqRYojOUMCRISd3WT48oFQOcN00XHQt1z-up0bHptNR8yl34EfjSZuIFoCAuo", "dev_Iq22Ygli.", "on", null]], "records": {"notes": {"dev_9YPVufKE.": 1, "dev_R5tdy-VU.": 1, "dev_ZunfDNPX.": 5}}}
 
 ![reinstalled: main screen](shots/020-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -115,7 +115,7 @@ left Plenty Connect
 ![join screen](shots/023-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:QTiAPa9GaiofYJe0lA6Gfw-pxWkboJGKlMzdRaPdHfw42L5lDg", "dev_mb5ugUBg.", "removed", null], ["s1:3QOmoeKgziztQKe9bOdoTNuSTkO1JpDPGtv7VhGFVuRO6rcsD1o", "dev_hvZfOOGE.", "on", null], ["s1:OILv9Rpyb3UlXYIvCNqYYFzzrOjJSkMuLPsQeB3ptCSWYrfssorZRIpffB8TErlREoGFxZLV", "dev_PbZ7PtGC.", "removed", "dev_MncIIPJ6ap59"], ["s1:OILv9Rpyb3UlXYIvCNqYYFzzrOjJSkMuLPsQeB3ptCSWYrfssorZRIpffB8TErlREoGFxZLV", "dev_MncIIPJ6.", "on", null], ["s1:OILv9Rpyb3UlXYIvCNqYYFzzrOjJSkMuLPsQeB3ptCSWYrfssorZRIpffB8TErlREoGFxZLV", "dev_0chc6ON4.", "on", null]], "records": {"notes": {"dev_0chc6ON4.": 5, "dev_MncIIPJ6.": 5, "dev_PbZ7PtGC.": 5, "dev_hvZfOOGE.": 1, "dev_mb5ugUBg.": 1}}}
+- left and joined again: {"devices": [["s1:g6cIJwjwz_jifJDi4EUICFUHUaflwcXSKcuh5GdUIcpHhbIJnQ", "dev_9YPVufKE.", "removed", null], ["s1:IpiIrnhqAkFy9aVLWBRqEpuHJZgbg0Fu5xt5MJt5yaBJjiFc9RY", "dev_R5tdy-VU.", "on", null], ["s1:OTkoMFSLcTqEqRYojOUMCRISd3WT48oFQOcN00XHQt1z-up0bHptNR8yl34EfjSZuIFoCAuo", "dev_ZunfDNPX.", "removed", "dev_Iq22YgliS5WD"], ["s1:OTkoMFSLcTqEqRYojOUMCRISd3WT48oFQOcN00XHQt1z-up0bHptNR8yl34EfjSZuIFoCAuo", "dev_Iq22Ygli.", "on", null], ["s1:OTkoMFSLcTqEqRYojOUMCRISd3WT48oFQOcN00XHQt1z-up0bHptNR8yl34EfjSZuIFoCAuo", "dev_9DDdwRz_.", "on", null]], "records": {"notes": {"dev_9DDdwRz_.": 5, "dev_9YPVufKE.": 1, "dev_Iq22Ygli.": 5, "dev_R5tdy-VU.": 1, "dev_ZunfDNPX.": 5}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -133,5 +133,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-aJKTrE
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-iDP8ns
 ```

@@ -227,6 +227,11 @@ export component NotesWindow inherits PlentyWindow {
     // ---------------------------------------------------------------- the tabs
     in property <[Tab]> tabs;
     in-out property <int> tab;
+    // two columns on a tablet or sideways (Plenty Core 0.33.0's ListDetail sizes): the notes stay on the left while a
+    // note is open on the right
+    property <bool> wide: root.width >= 840px || (root.width >= 600px && root.width > root.height);
+    property <length> list-w: clamp(root.width * 0.38, 300px, 420px);
+    property <bool> two-col: root.wide && root.screen == 3 && root.tab == 0;
     in property <bool> tab-labels: true;
     callback tab-chosen(int);
     in property <string> main-title;
@@ -581,7 +586,9 @@ export component NotesWindow inherits PlentyWindow {
     callback file-in(string);
 
     // ---------------------------------------------------------------- the tabs
-    if root.screen == 0: Rectangle {
+    if root.screen == 0 || root.two-col: Rectangle {
+        x: 0px;
+        width: root.two-col ? root.list-w : parent.width;
         background: PlentyTheme.page;
         VerticalLayout {
             if !root.selecting: TopBar {
@@ -732,7 +739,14 @@ export component NotesWindow inherits PlentyWindow {
     }
 
     // ---------------------------------------------------------------- a note
+    if root.two-col: Rectangle {
+        x: root.list-w;
+        width: 1px;
+        background: PlentyTheme.card;
+    }
     if root.screen == 3: Rectangle {
+        x: root.two-col ? root.list-w + 1px : 0px;
+        width: root.two-col ? parent.width - root.list-w - 1px : parent.width;
         background: PlentyTheme.page;
         VerticalLayout {
             if !root.n-finding: TopBar {

@@ -14,7 +14,7 @@ Fixed:
 
 Changed:
 
-- **Choose photos** opens Android's photo picker, so only the photos you choose are shared with Notes and your file names stay private. It adds one photo at a time.
+- **Choose photos** opens Android's photo picker, so only the photos you choose are shared with Notes and your file names stay private. You can still choose several at once.
 
 New:
 

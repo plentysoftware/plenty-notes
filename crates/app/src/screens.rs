@@ -782,7 +782,15 @@ pub(crate) fn wire(win: &NotesWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPh
             show_main(&win, &mut s, phone.as_ref());
             return;
         }
+        // two columns: the note open beside the list is put away first (saved, as Back does)
+        if win.get_screen() == 3 {
+            note::back(&win, &mut s, phone.as_ref());
+            if win.get_screen() == 3 {
+                return;
+            }
+        }
         note::open(&win, &mut s, phone.as_ref(), &path, 0);
+        win.invoke_take_back_focus();
     });
     on!(win, st, phone, on_card_held, |pinned, i| {
         let mut s = st.borrow_mut();

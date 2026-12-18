@@ -121,7 +121,8 @@ component AddButton inherits Rectangle {
     property <bool> was-held;
     width: 64px;
     height: 64px;
-    MainAction { label: root.label; icon: root.icon; }
+    // the screen reader's button (a tap lands on the TouchArea over it): its action makes a new note too
+    MainAction { label: root.label; icon: root.icon; clicked => { root.clicked(); } }
     ta := TouchArea {
         clicked => {
             if (!root.was-held) { root.clicked(); }

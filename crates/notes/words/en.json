@@ -190,7 +190,7 @@
     "notes_write_first": "Write something first",
     "ns_credit_commonmark": "commonmark-java (BSD-2-Clause), which reads Markdown",
     "ns_credit_markwon": "Markwon (Apache-2.0), which shows notes formatted",
-    "ns_desc": "Where your notes are kept, syncing, backups and how Plenty Notes looks.",
+    "ns_desc": "Where your notes are kept, syncing, backups and how Notes looks.",
     "ns_folder": "Notes folder",
     "ns_folder_desc": "Your notes are plain .md files in a folder, so any app or computer can open them.",
     "ns_folder_note": "Folders inside it are your note folders. Syncthing or Nextcloud can keep a folder like this in step with a computer.",

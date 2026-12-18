@@ -1,9 +1,9 @@
 # household-rust: cancelled
 
-- commit: 262e67c1bf031f10f084dc0407d08d6d2b272dca
+- commit: e9197a2abea1a9f7c8c2799a2725753c2223f084
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50246899951
-- time: 2026-12-18T08:00:50Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50252785973
+- time: 2026-12-18T09:02:49Z
 
 ## Errors
 ```
@@ -117,7 +117,7 @@ w: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797580605792.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797584017463.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 52s
+BUILD SUCCESSFUL in 2m 35s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```

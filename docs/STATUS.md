@@ -1,5 +1,13 @@
 # Plenty Notes: status
 
+## 0.22.0 released (19 Dec 2026)
+
+- **Released:** https://github.com/plentysoftware/plenty-notes/releases/tag/v0.22.0 (pre-release, beta), from `main` 5f6e2b2, Release run 50434534931.
+- **Signing:** all three APKs (arm64, armv7, x86_64) checked with `apksigner verify --print-certs`: SHA-256 `1a5e1a45d5a311f2806e65d273ced968aea737f7d70c9c5c8eb4bfe62a45d83b`, the family key.
+- **F-Droid:** plenty-fdroid repo.yml 50436263675 green; https://apps.plentysoftware.org/repo/index-v1.json lists 0.22.0.
+- **Website:** plentysoftware.org deploy.yml 50438771366 green; plentysoftware.org/apps/notes/ shows 0.22.0.
+- **Old releases:** 0.20.4 deleted; 0.21.0 kept as the fallback. Tags kept.
+
 ## Alignment round (18 Dec): 0.22.0 ready on `rust` (not released)
 
 **0.22.0 ready:** on Plenty Core v0.33.0 (the submodule at the tag, b75dbcd), `VERSION_CODE` 23, release note `.github/release-note.md`. **All green on `rust` b138750 (19 Dec):** Build 50380488150, Screens 50380488192 (all six screens), Household 50380488653. `android/gradle.properties` gives Gradle 4 GB (packaging ran out of memory before).

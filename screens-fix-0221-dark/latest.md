@@ -1,0 +1,133 @@
+# screens-fix-0221-dark: success
+
+- commit: 0cdfc9b0959004d2270cf57f8cc36031da0d74bb
+- ref: fix-0221
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50563466532
+- time: 2026-12-20T01:50:30Z
+
+## Errors
+```
+```
+## End of the log
+```
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :shell:checkDebugAarMetadata
+> Task :shell:stripDebugDebugSymbols NO-SOURCE
+> Task :app:mergeDebugNativeLibs
+> Task :shell:copyDebugJniLibsProjectAndLocalJars
+> Task :app:processDebugResources
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libplenty_notes.so. Run with --info option to learn more.
+
+> Task :shell:extractDebugAnnotations
+> Task :app:dexBuilderDebug
+> Task :shell:extractDeepLinksForAarDebug
+> Task :shell:mergeDebugGeneratedProguardFiles
+> Task :app:mergeProjectDexDebug
+> Task :shell:mergeDebugConsumerProguardFiles
+> Task :shell:prepareDebugArtProfile
+> Task :shell:prepareLintJarForPublish
+> Task :shell:mergeDebugJavaResource
+> Task :shell:syncDebugLibJars
+> Task :shell:bundleDebugAar
+> Task :shell:assembleDebug
+
+> Task :app:packageDebug
+There are no .so files available to package in the APK for armeabi-v7a.
+There are no .so files available to package in the APK for arm64-v8a.
+
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797729467480.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-notes/plenty-notes/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 26s
+63 actionable tasks: 63 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+walk: dark: Settings › Plenty Connect
+walk: dark: Settings › Plenty Connect › Join Plenty Connect
+walk: dark: Settings › Other ways to sync
+walk: dark: Settings › Other ways to sync › Sync with another device, Off
+walk: dark: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+walk: dark: Settings › Other ways to sync › Sync through a folder, Off
+walk: dark: Settings › Other ways to sync › Sync through a folder, Off › Choose folder, None
+walk: dark: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password
+walk: dark: Settings › Your data
+walk: dark: Settings › Your data › Choose what to export
+walk: dark: Settings › Your data › Choose what to import
+walk: dark: Settings › Your data › Transfer between devices
+walk: dark: Settings › Your data › Transfer between devices › Save to a folder
+walk: dark: Settings › Your data › Transfer between devices › Share
+walk: dark: Settings › Your data › Transfer between devices › Send to a device nearby
+walk: dark: Settings › Your data › Transfer between devices › From a file
+walk: dark: Settings › Your data › Bring in notes
+walk: dark: Settings › Your data › What's stored
+walk: dark: Settings › Backups
+walk: dark: Settings › Backups › Backup folder, Not chosen
+walk: dark: Settings › Backups › How often, Off
+walk: dark: Settings › Backups › Keep, The newest 7
+walk: dark: Settings › Backups › Password for backups
+walk: dark: Settings › Backups › Cancel
+walk: dark: Settings › Backups › Back up now, Never
+walk: dark: Settings › Recycle bin
+walk: dark: Settings › Recycle bin › Use the recycle bin
+walk: dark: Settings › Recycle bin › Cancel
+walk: dark: Settings › Notes folder
+walk: dark: Settings › Notes folder › Pick a folder
+walk: dark: Settings › Templates
+walk: dark: Settings › Templates › New template
+walk: dark: Settings › Permissions
+walk: dark: Settings › Permissions › Camera, Not allowed. Take a photo for a note, and scan a code to join Plenty Connect or for Transfer between devices.
+walk: dark: Settings › Permissions › App permissions
+walk: dark: Settings › Make it yours
+walk: dark: Settings › Accessibility
+walk: dark: Settings › Accessibility › Text size, Normal
+walk: dark: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: dark: Settings › Accessibility › Bold text
+walk: dark: Settings › Accessibility › High contrast
+walk: dark: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: dark: Settings › Accessibility › Easier reading spacing
+walk: dark: Settings › Accessibility › Show ticks on switches
+walk: dark: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: dark: Settings › Accessibility › Bigger buttons
+walk: dark: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: dark: Settings › Accessibility › No swiping
+walk: dark: Settings › Accessibility › Less motion
+walk: dark: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: dark: Settings › Accessibility › Messages stay longer
+walk: dark: Settings › Accessibility › Phone's accessibility settings
+walk: dark: Settings › Language and region
+walk: dark: Settings › Language and region › Language, English
+walk: dark: Settings › Language and region › Region, As the phone: Australia
+walk: dark: Settings › Language and region › Format
+walk: dark: Settings › Language and region › Format › Units, Region default: Metric
+walk: dark: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: dark: Settings › Language and region › Format › Currency, Region default: AUD
+walk: dark: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: dark: Settings › Language and region › Format › Date format, Region default: 20/12/2026
+walk: dark: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: dark: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: dark: Settings › Format
+walk: dark: Settings › Privacy and security
+walk: dark: Settings › Help
+walk: dark: Settings › About
+walk: dark: Settings › About › App version, 0.22.1
+walk: dark: Settings › About › Core version, 0.33.0
+walk: dark: Settings › About › Made by, Plenty Software
+walk: dark: Settings › About › What's new
+walk: dark: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: dark: Settings › About › Privacy
+walk: dark: Settings › Plenty Software
+66 screenshots, 0 problems: out/report.md
+```

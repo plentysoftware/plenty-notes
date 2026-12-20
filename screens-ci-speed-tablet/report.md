@@ -4,7 +4,7 @@
 
 None.
 
-# Shard 1 of 2
+# Shard 1 of 3
 ## tablet
 
 - `001.png` tablet: Join Plenty Connect
@@ -18,109 +18,71 @@ None.
 - `006.png` tablet: the Tags tab
   - Tags tab: pictured
 - `007.png` tablet: Settings
-  - (shard 1 of 2: walks Plenty Connect, Your data, Recycle bin, Templates, Make it yours, Language and region, Privacy and security, About of Settings' 16 rows)
+  - (shard 1 of 3: walks Plenty Connect, Backups, Templates, Accessibility, Privacy and security, Plenty Software of Settings' 16 rows)
 - `008.png` tablet: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
 - `009.png` tablet: Settings › Plenty Connect › Join Plenty Connect
   - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
-- `010.png` tablet: Settings › Your data
-  - Your data: opened Your data
-- `011.png` tablet: Settings › Your data › Choose what to export (over the page)
-  - Choose what to export: opened a dialog
-  - Choose what to import: opened another app or Android's own screen
-- `012.png` tablet: Settings › Your data › Transfer between devices
-  - Transfer between devices: opened Move your data
-- `013.png` tablet: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog asking for a password: No password
-  - No password: opened another app or Android's own screen
-- `014.png` tablet: Settings › Your data › Transfer between devices › Share (over the page)
-  - Share: opened a dialog asking for a password: No password
-  - No password: opened another app or Android's own screen
-- `015.png` tablet: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
-  - Send to a device nearby: opened a dialog
-  - From a file: opened another app or Android's own screen
-  - Bring in notes: opened another app or Android's own screen
-- `016.png` tablet: Settings › Your data › What's stored (over the page)
-  - What's stored: opened a dialog
-- `017.png` tablet: Settings › Recycle bin
-  - Recycle bin: opened Recycle bin
-- `018.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
-  - Use the recycle bin: switched on, then back
-- `019.png` tablet: Settings › Recycle bin › Cancel (over the page)
+- `010.png` tablet: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `011.png` tablet: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `012.png` tablet: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `013.png` tablet: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `014.png` tablet: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `020.png` tablet: Settings › Templates
+- `015.png` tablet: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `016.png` tablet: Settings › Templates
   - Templates: opened Templates
-- `021.png` tablet: Settings › Templates › New template (over the page)
+- `017.png` tablet: Settings › Templates › New template (over the page)
   - New template: opened a dialog
-- `022.png` tablet: Settings › Make it yours
-  - Make it yours: opened Make it yours
-  - Add the New note widget: opened another app or Android's own screen
-  - Add the A note widget: opened another app or Android's own screen
-  - Add the Pinned notes widget: opened another app or Android's own screen
-- `023.png` tablet: Settings › Make it yours › Add the Quick Settings tile (over the page)
-  - Add the Quick Settings tile: changed the page
-- `024.png` tablet: Settings › Make it yours › Widget style, Match the app (over the page)
-  - Widget style, Match the app: opened a dialog
-- `025.png` tablet: Settings › Make it yours › Theme, Follow phone (over the page)
-  - Theme, Follow phone: opened a dialog
-- `026.png` tablet: Settings › Make it yours › App colour (a list of 10)
-  - App colour: opened a list of 10 choices
-- `027.png` tablet: Settings › Make it yours › Accent (a list of 10)
-  - Accent: opened a list of 10 choices
-- `028.png` tablet: Settings › Make it yours › Same colours in every Plenty app (switched)
-  - Same colours in every Plenty app: switched on, then back
-- `029.png` tablet: Settings › Make it yours › Style, Plenty (over the page)
-  - Style, Plenty: opened a dialog
-- `030.png` tablet: Settings › Make it yours › Corners, Round (over the page)
-  - Corners, Round: opened a dialog
-- `031.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
-  - Spacing, Normal: opened a dialog
-- `032.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
-  - Names under the tabs, Always: opened a dialog
-- `033.png` tablet: Settings › Language and region
-  - Language and region: opened Language and region
-- `034.png` tablet: Settings › Language and region › Language, English (over the page)
-  - Language, English: opened a dialog
-- `035.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 14)
-  - Region, As the phone: Australia: opened a list of 14 choices
-- `036.png` tablet: Settings › Language and region › Format
-  - Format: opened Format
-- `037.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
-  - Units, Region default: Metric: opened a dialog
-- `038.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
-  - Temperature, Region default: Celsius (°C): opened a dialog
-- `039.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 14)
-  - Currency, Region default: AUD: opened a list of 14 choices
-- `040.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
-  - Thousands marks, $1,234.00: opened a dialog
-- `041.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
-  - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `042.png` tablet: Settings › Language and region › Format › Date format, Region default: 20/12/2026 (a list of 10)
-  - Date format, Region default: 20/12/2026: opened a list of 10 choices
-- `043.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
-  - Time format, Region default: 12-hour: opened a dialog
-- `044.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
-  - First day of the week, Region default: Monday: opened a dialog
-- `045.png` tablet: Settings › Privacy and security
+- `018.png` tablet: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `019.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `020.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `021.png` tablet: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `022.png` tablet: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `023.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `024.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `025.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `026.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `027.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `028.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `029.png` tablet: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `030.png` tablet: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `031.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `032.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `033.png` tablet: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `046.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+- `034.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `047.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+- `035.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `048.png` tablet: Settings › Privacy and security › Close open locked notes (over the page)
+- `036.png` tablet: Settings › Privacy and security › Close open locked notes (over the page)
   - Close open locked notes: changed the page
-- `049.png` tablet: Settings › About
-  - About: opened About
-- `050.png` tablet: Settings › About › App version, 0.22.1 (over the page)
-  - App version, 0.22.1: changed the page
-- `051.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
-  - Core version, 0.33.0: changed the page
-  - Made by, Plenty Software: opened another app or Android's own screen
-  - What's new: opened another app or Android's own screen
-  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
-  - Privacy: opened another app or Android's own screen
+  - (Plenty Software did nothing: the list scrolled up, and it's tapped again)
+  - Plenty Software: opened another app or Android's own screen
 
-# Shard 2 of 2
+# Shard 2 of 3
 ## tablet
 
 - `001.png` tablet: Join Plenty Connect
@@ -134,7 +96,7 @@ None.
 - `006.png` tablet: the Tags tab
   - Tags tab: pictured
 - `007.png` tablet: Settings
-  - (shard 2 of 2: walks Other ways to sync, Backups, Notes folder, Permissions, Accessibility, Format, Help, Plenty Software of Settings' 16 rows)
+  - (shard 2 of 3: walks Other ways to sync, Recycle bin, Permissions, Language and region, Help of Settings' 16 rows)
 - `008.png` tablet: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
 - `009.png` tablet: Settings › Other ways to sync › Sync with another device, Off
@@ -146,96 +108,151 @@ None.
   - Choose folder, None: opened another app or Android's own screen
 - `012.png` tablet: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
   - Lock the sync files, With the backup password: opened a dialog
-- `013.png` tablet: Settings › Backups
-  - Backups: opened Backups
-  - Backup folder, Not chosen: opened another app or Android's own screen
-- `014.png` tablet: Settings › Backups › How often, Off (over the page)
-  - How often, Off: opened a dialog
-- `015.png` tablet: Settings › Backups › Keep, The newest 7 (a list of 9)
-  - Keep, The newest 7: opened a list of 9 choices
-- `016.png` tablet: Settings › Backups › Password for backups (switched)
-  - Password for backups: switched on, then back
-- `017.png` tablet: Settings › Backups › Cancel (over the page)
+- `013.png` tablet: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `014.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `015.png` tablet: Settings › Recycle bin › Cancel (over the page)
   - Cancel: changed the page
-- `018.png` tablet: Settings › Backups › Back up now, Never (over the page)
-  - Back up now, Never: changed the page
-- `019.png` tablet: Settings › Notes folder
-  - Notes folder: opened Notes folder
-  - Pick a folder: opened another app or Android's own screen
-- `020.png` tablet: Settings › Permissions
+- `016.png` tablet: Settings › Permissions
   - Permissions: opened Permissions
   - Camera, Not allowed. Take a photo for a note, and scan a code to join Plenty Connect or for Transfer between devices.: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `021.png` tablet: Settings › Accessibility
-  - Accessibility: opened Accessibility
-- `022.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
-  - Text size, Normal: opened a dialog
-- `023.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
-  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `024.png` tablet: Settings › Accessibility › Bold text (switched)
-  - Bold text: switched on, then back
-- `025.png` tablet: Settings › Accessibility › High contrast (switched)
-  - High contrast: switched on, then back
-- `026.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
-  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `027.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
-  - Easier reading spacing: switched on, then back
-- `028.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
-  - Show ticks on switches: switched on, then back
-- `029.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
-  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `030.png` tablet: Settings › Accessibility › Bigger buttons (switched)
-  - Bigger buttons: switched on, then back
-- `031.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
-  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `032.png` tablet: Settings › Accessibility › No swiping (switched)
-  - No swiping: switched on, then back
-- `033.png` tablet: Settings › Accessibility › Less motion (switched)
-  - Less motion: switched on, then back
-- `034.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
-  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `035.png` tablet: Settings › Accessibility › Messages stay longer (switched)
-  - Messages stay longer: switched on, then back
-  - Phone's accessibility settings: opened another app or Android's own screen
-- `036.png` tablet: Settings › Format
+- `017.png` tablet: Settings › Language and region
+  - Language and region: opened Language and region
+- `018.png` tablet: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `019.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 14)
+  - Region, As the phone: Australia: opened a list of 14 choices
+- `020.png` tablet: Settings › Language and region › Format
   - Format: opened Format
-- `037.png` tablet: Settings › Format › Units, Region default: Metric (over the page)
+- `021.png` tablet: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `038.png` tablet: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `022.png` tablet: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `039.png` tablet: Settings › Format › Currency, Region default: AUD (a list of 14)
+- `023.png` tablet: Settings › Language and region › Format › Currency, Region default: AUD (a list of 14)
   - Currency, Region default: AUD: opened a list of 14 choices
-- `040.png` tablet: Settings › Format › Thousands marks, $1,234.00 (over the page)
+- `024.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `041.png` tablet: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `025.png` tablet: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `042.png` tablet: Settings › Format › Date format, Region default: 20/12/2026 (a list of 10)
+- `026.png` tablet: Settings › Language and region › Format › Date format, Region default: 20/12/2026 (a list of 10)
   - Date format, Region default: 20/12/2026: opened a list of 10 choices
-- `043.png` tablet: Settings › Format › Time format, Region default: 12-hour (over the page)
+- `027.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `044.png` tablet: Settings › Format › First day of the week, Region default: Monday (over the page)
+- `028.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `045.png` tablet: Settings › Help (over the page)
+- `029.png` tablet: Settings › Help (over the page)
   - Help: opened a dialog
-  - Plenty Software: opened another app or Android's own screen
+
+# Shard 3 of 3
+## tablet
+
+- `001.png` tablet: Join Plenty Connect
+- `002.png` tablet: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` tablet: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` tablet: main screen
+- `005.png` tablet: the Folders tab
+  - Folders tab: pictured
+- `006.png` tablet: the Tags tab
+  - Tags tab: pictured
+- `007.png` tablet: Settings
+  - (shard 3 of 3: walks Your data, Notes folder, Make it yours, Format, About of Settings' 16 rows)
+- `008.png` tablet: Settings › Your data
+  - Your data: opened Your data
+- `009.png` tablet: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
+  - Choose what to import: opened another app or Android's own screen
+- `010.png` tablet: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `011.png` tablet: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `012.png` tablet: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `013.png` tablet: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - Bring in notes: opened another app or Android's own screen
+- `014.png` tablet: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `015.png` tablet: Settings › Notes folder
+  - Notes folder: opened Notes folder
+  - Pick a folder: opened another app or Android's own screen
+- `016.png` tablet: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the New note widget: opened another app or Android's own screen
+  - Add the A note widget: opened another app or Android's own screen
+  - Add the Pinned notes widget: opened another app or Android's own screen
+- `017.png` tablet: Settings › Make it yours › Add the Quick Settings tile (over the page)
+  - Add the Quick Settings tile: changed the page
+- `018.png` tablet: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `019.png` tablet: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+- `020.png` tablet: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `021.png` tablet: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `022.png` tablet: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `023.png` tablet: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `024.png` tablet: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `025.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `026.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `027.png` tablet: Settings › Format
+  - Format: opened Format
+- `028.png` tablet: Settings › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `029.png` tablet: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `030.png` tablet: Settings › Format › Currency, Region default: AUD (a list of 14)
+  - Currency, Region default: AUD: opened a list of 14 choices
+- `031.png` tablet: Settings › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `032.png` tablet: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `033.png` tablet: Settings › Format › Date format, Region default: 20/12/2026 (a list of 10)
+  - Date format, Region default: 20/12/2026: opened a list of 10 choices
+- `034.png` tablet: Settings › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `035.png` tablet: Settings › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `036.png` tablet: Settings › About
+  - About: opened About
+- `037.png` tablet: Settings › About › App version, 0.22.1 (over the page)
+  - App version, 0.22.1: changed the page
+- `038.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
 
 # Coverage
 
-16 top-level Settings rows, walked by 2 shards:
+16 top-level Settings rows, walked by 3 shards:
 
 - Plenty Connect: shard 1
 - Other ways to sync: shard 2
-- Your data: shard 1
-- Backups: shard 2
-- Recycle bin: shard 1
-- Notes folder: shard 2
+- Your data: shard 3
+- Backups: shard 1
+- Recycle bin: shard 2
+- Notes folder: shard 3
 - Templates: shard 1
 - Permissions: shard 2
-- Make it yours: shard 1
-- Accessibility: shard 2
-- Language and region: shard 1
-- Format: shard 2
+- Make it yours: shard 3
+- Accessibility: shard 1
+- Language and region: shard 2
+- Format: shard 3
 - Privacy and security: shard 1
 - Help: shard 2
-- About: shard 1
-- Plenty Software: shard 2
+- About: shard 3
+- Plenty Software: shard 1

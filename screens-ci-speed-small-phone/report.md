@@ -71,6 +71,7 @@ None.
 - `032.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
+  - (Privacy and security did nothing: the list scrolled up, and it's tapped again)
 - `033.png` small-phone: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
 - `034.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
@@ -185,7 +186,8 @@ None.
 - `016.png` small-phone: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the New note widget: opened another app or Android's own screen
-  - Add the A note widget: did nothing on screen
+  - (Add the A note widget did nothing: the list scrolled up, and it's tapped again)
+  - Add the A note widget: opened another app or Android's own screen
   - Add the Pinned notes widget: opened another app or Android's own screen
 - `017.png` small-phone: Settings › Make it yours › Add the Quick Settings tile (over the page)
   - Add the Quick Settings tile: changed the page
@@ -198,7 +200,7 @@ None.
 - `021.png` small-phone: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
 - `022.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
-  - Same colours in every Plenty app: switched on, then back
+  - Same colours in every Plenty app: switched (no change shown), then back
 - `023.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
 - `024.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
@@ -225,6 +227,7 @@ None.
   - Time format, Region default: 12-hour: opened a dialog
 - `035.png` small-phone: Settings › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
+  - (About did nothing: the list scrolled up, and it's tapped again)
 - `036.png` small-phone: Settings › About
   - About: opened About
 - `037.png` small-phone: Settings › About › App version, 0.22.1 (over the page)
@@ -233,6 +236,7 @@ None.
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
+  - (This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure. did nothing: the list scrolled up, and it's tapped again)
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
   - Privacy: opened another app or Android's own screen
 

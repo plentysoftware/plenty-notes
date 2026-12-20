@@ -1,15 +1,17 @@
 # screens-ci-speed-small-phone: success
 
-- commit: 4d39413fcbc2772816464e291c97eea8d13b5a4e
+- commit: c80c86807d4440ee2faf58f2d25506f036eab57e
 - ref: ci-speed
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50578991765
-- time: 2026-12-20T04:37:11Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50581974880
+- time: 2026-12-20T05:07:26Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+
+> Task :shell:processDebugManifest
 /home/runner/work/plenty-notes/plenty-notes/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:108:9-109:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:108 to replace other declarations but no other declaration present
 
@@ -35,25 +37,25 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectOnly
 > Task :app:mergeDebugNativeLibs
+> Task :app:processDebugResources
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libplenty_notes.so. Run with --info option to learn more.
 
+> Task :app:dexBuilderDebug
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
+> Task :app:mergeProjectDexDebug
 > Task :app:writeDebugSigningConfigVersions
-> Task :shell:checkDebugAarMetadata
 > Task :shell:stripDebugDebugSymbols NO-SOURCE
+> Task :shell:checkDebugAarMetadata
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
 > Task :shell:extractDebugAnnotations
 > Task :shell:extractDeepLinksForAarDebug
 > Task :shell:mergeDebugGeneratedProguardFiles
-> Task :app:processDebugResources
 > Task :shell:mergeDebugConsumerProguardFiles
-> Task :app:dexBuilderDebug
 > Task :shell:prepareDebugArtProfile
 > Task :shell:prepareLintJarForPublish
-> Task :app:mergeProjectDexDebug
 > Task :shell:mergeDebugJavaResource
 > Task :shell:syncDebugLibJars
 > Task :shell:bundleDebugAar
@@ -62,12 +64,12 @@ Unable to strip the following libraries, packaging them as they are: libplenty_n
 > Task :app:mergeLibDexDebug
 
 > Task :app:packageDebug
-There are no .so files available to package in the APK for armeabi-v7a.
 There are no .so files available to package in the APK for arm64-v8a.
+There are no .so files available to package in the APK for armeabi-v7a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1797739723402.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1797741767071.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-notes/plenty-notes/android/build/reports/problems/problems-report.html
 
@@ -77,46 +79,39 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 24s
+BUILD SUCCESSFUL in 18s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-/tmp/tmp.2MPR300U1P: 1 file pushed, 0 skipped. 3.1 MB/s (189 bytes in 0.000s)
+/tmp/tmp.ormC2POMCO: 1 file pushed, 0 skipped. 2.8 MB/s (189 bytes in 0.000s)
 screenshots allowed
 Added 5 notes
-walk: small-phone: Settings › Other ways to sync
-walk: small-phone: Settings › Other ways to sync › Sync with another device, Off
-walk: small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
-walk: small-phone: Settings › Other ways to sync › Sync through a folder, Off
-walk: small-phone: Settings › Other ways to sync › Sync through a folder, Off › Choose folder, None
-walk: small-phone: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password
-walk: small-phone: Settings › Backups
-walk: small-phone: Settings › Backups › Backup folder, Not chosen
-walk: small-phone: Settings › Backups › How often, Off
-walk: small-phone: Settings › Backups › Keep, The newest 7
-walk: small-phone: Settings › Backups › Password for backups
-walk: small-phone: Settings › Backups › Cancel
-walk: small-phone: Settings › Backups › Back up now, Never
+walk: small-phone: Settings › Your data
+walk: small-phone: Settings › Your data › Choose what to export
+walk: small-phone: Settings › Your data › Choose what to import
+walk: small-phone: Settings › Your data › Transfer between devices
+walk: small-phone: Settings › Your data › Transfer between devices › Save to a folder
+walk: small-phone: Settings › Your data › Transfer between devices › Share
+walk: small-phone: Settings › Your data › Transfer between devices › Send to a device nearby
+walk: small-phone: Settings › Your data › Transfer between devices › From a file
+walk: small-phone: Settings › Your data › Bring in notes
+walk: small-phone: Settings › Your data › What's stored
 walk: small-phone: Settings › Notes folder
 walk: small-phone: Settings › Notes folder › Pick a folder
-walk: small-phone: Settings › Permissions
-walk: small-phone: Settings › Permissions › Camera, Not allowed. Take a photo for a note, and scan a code to join Plenty Connect or for Transfer between devices.
-walk: small-phone: Settings › Permissions › App permissions
-walk: small-phone: Settings › Accessibility
-walk: small-phone: Settings › Accessibility › Text size, Normal
-walk: small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
-walk: small-phone: Settings › Accessibility › Bold text
-walk: small-phone: Settings › Accessibility › High contrast
-walk: small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
-walk: small-phone: Settings › Accessibility › Easier reading spacing
-walk: small-phone: Settings › Accessibility › Show ticks on switches
-walk: small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
-walk: small-phone: Settings › Accessibility › Bigger buttons
-walk: small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
-walk: small-phone: Settings › Accessibility › No swiping
-walk: small-phone: Settings › Accessibility › Less motion
-walk: small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
-walk: small-phone: Settings › Accessibility › Messages stay longer
-walk: small-phone: Settings › Accessibility › Phone's accessibility settings
+walk: small-phone: Settings › Make it yours
+walk: small-phone: Settings › Make it yours
+walk: small-phone: Settings › Make it yours › Add the New note widget
+walk: small-phone: Settings › Make it yours › Add the A note widget
+walk: small-phone: Settings › Make it yours › Add the Pinned notes widget
+walk: small-phone: Settings › Make it yours › Add the Quick Settings tile
+walk: small-phone: Settings › Make it yours › Widget style, Match the app
+walk: small-phone: Settings › Make it yours › Theme, Follow phone
+walk: small-phone: Settings › Make it yours › App colour
+walk: small-phone: Settings › Make it yours › Accent
+walk: small-phone: Settings › Make it yours › Same colours in every Plenty app
+walk: small-phone: Settings › Make it yours › Style, Plenty
+walk: small-phone: Settings › Make it yours › Corners, Round
+walk: small-phone: Settings › Make it yours › Spacing, Normal
+walk: small-phone: Settings › Make it yours › Names under the tabs, Always
 walk: small-phone: Settings › Format
 walk: small-phone: Settings › Format › Units, Region default: Metric
 walk: small-phone: Settings › Format › Temperature, Region default: Celsius (°C)
@@ -126,8 +121,13 @@ walk: small-phone: Settings › Format › Energy, Region default: Kilojoules (k
 walk: small-phone: Settings › Format › Date format, Region default: 20/12/2026
 walk: small-phone: Settings › Format › Time format, Region default: 12-hour
 walk: small-phone: Settings › Format › First day of the week, Region default: Monday
-walk: small-phone: Settings › Help
-walk: small-phone: Settings › Plenty Software
-looks at the screen: 411; shard 2 of 2 walked 8 of the 16 top-level Settings rows it saw
-45 screenshots, 0 problems: out/report.md
+walk: small-phone: Settings › About
+walk: small-phone: Settings › About › App version, 0.22.1
+walk: small-phone: Settings › About › Core version, 0.33.0
+walk: small-phone: Settings › About › Made by, Plenty Software
+walk: small-phone: Settings › About › What's new
+walk: small-phone: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: small-phone: Settings › About › Privacy
+looks at the screen: 483; shard 3 of 3 walked 5 of the 16 top-level Settings rows it saw
+38 screenshots, 0 problems: out/report.md
 ```

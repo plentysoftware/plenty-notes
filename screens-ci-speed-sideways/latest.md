@@ -1,49 +1,16 @@
-# screens-ci-speed-sideways: failure
+# screens-ci-speed-sideways: success
 
-- commit: 4d39413fcbc2772816464e291c97eea8d13b5a4e
+- commit: c80c86807d4440ee2faf58f2d25506f036eab57e
 - ref: ci-speed
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50578991765
-- time: 2026-12-20T04:37:23Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50581974880
+- time: 2026-12-20T05:07:38Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources
-> Task :shell:generateDebugResources
-> Task :shell:packageDebugResources
-> Task :app:javaPreCompileDebug
-> Task :shell:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :shell:mergeDebugAssets
-> Task :shell:parseDebugLocalResources
-> Task :app:mergeDebugAssets
-> Task :app:parseDebugLocalResources
-> Task :app:compressDebugAssets
-> Task :app:generateDebugRFile
-> Task :shell:generateDebugRFile
-> Task :app:generateDebugGlobalSynthetics
-> Task :shell:compileDebugKotlin NO-SOURCE
-
-> Task :shell:compileDebugJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:checkDebugDuplicateClasses
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :app:desugarDebugFileDependencies
-> Task :app:mergeDebugJavaResource
-> Task :shell:writeDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:checkDebugAarMetadata
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
@@ -75,25 +42,25 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectOnly
 > Task :app:mergeDebugNativeLibs
+> Task :app:processDebugResources
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libplenty_notes.so. Run with --info option to learn more.
 
+> Task :app:dexBuilderDebug
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
+> Task :app:mergeProjectDexDebug
 > Task :app:writeDebugSigningConfigVersions
-> Task :shell:checkDebugAarMetadata
 > Task :shell:stripDebugDebugSymbols NO-SOURCE
+> Task :shell:checkDebugAarMetadata
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
 > Task :shell:extractDebugAnnotations
 > Task :shell:extractDeepLinksForAarDebug
 > Task :shell:mergeDebugGeneratedProguardFiles
-> Task :app:processDebugResources
 > Task :shell:mergeDebugConsumerProguardFiles
-> Task :app:dexBuilderDebug
 > Task :shell:prepareDebugArtProfile
 > Task :shell:prepareLintJarForPublish
-> Task :app:mergeProjectDexDebug
 > Task :shell:mergeDebugJavaResource
 > Task :shell:syncDebugLibJars
 > Task :shell:bundleDebugAar
@@ -102,12 +69,12 @@ Unable to strip the following libraries, packaging them as they are: libplenty_n
 > Task :app:mergeLibDexDebug
 
 > Task :app:packageDebug
-There are no .so files available to package in the APK for armeabi-v7a.
 There are no .so files available to package in the APK for arm64-v8a.
+There are no .so files available to package in the APK for armeabi-v7a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1797739723402.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1797741767071.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-notes/plenty-notes/android/build/reports/problems/problems-report.html
 
@@ -117,17 +84,50 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 24s
+BUILD SUCCESSFUL in 18s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-/tmp/tmp.NQRv7nigq1: 1 file pushed, 0 skipped. 3.1 MB/s (189 bytes in 0.000s)
+/tmp/tmp.EGH0BC5nNA: 1 file pushed, 0 skipped. 2.3 MB/s (189 bytes in 0.000s)
 screenshots allowed
 Added 5 notes
-PROBLEM: sideways: shard 2 of 2: Settings didn't come back to its top (Plenty Connect not on screen) before its share was walked (picture 008.png)
-walk: sideways: Settings › Help
-walk: sideways: Settings › Plenty Software
-looks at the screen: 84; shard 2 of 2 walked 2 of the 3 top-level Settings rows it saw
-9 screenshots, 1 problems: out/report.md
-Every problem found (1, each printed as PROBLEM when found):
-  1. sideways: shard 2 of 2: Settings didn't come back to its top (Plenty Connect not on screen) before its share was walked (picture 008.png)
+walk: sideways: Settings › Your data
+walk: sideways: Settings › Your data › Choose what to export
+walk: sideways: Settings › Your data › Choose what to import
+walk: sideways: Settings › Your data › Transfer between devices
+walk: sideways: Settings › Your data › Bring in notes
+walk: sideways: Settings › Your data › What's stored
+walk: sideways: Settings › Notes folder
+walk: sideways: Settings › Notes folder › Pick a folder
+walk: sideways: Settings › Make it yours
+walk: sideways: Settings › Make it yours › Add the New note widget
+walk: sideways: Settings › Make it yours › Add the A note widget
+walk: sideways: Settings › Make it yours › Add the Pinned notes widget
+walk: sideways: Settings › Make it yours › Add the Quick Settings tile
+walk: sideways: Settings › Make it yours › Widget style, Match the app
+walk: sideways: Settings › Make it yours › Theme, Follow phone
+walk: sideways: Settings › Make it yours › App colour
+walk: sideways: Settings › Make it yours › Accent
+walk: sideways: Settings › Make it yours › Same colours in every Plenty app
+walk: sideways: Settings › Make it yours › Style, Plenty
+walk: sideways: Settings › Make it yours › Corners, Round
+walk: sideways: Settings › Make it yours › Spacing, Normal
+walk: sideways: Settings › Make it yours › Names under the tabs, Always
+walk: sideways: Settings › Format
+walk: sideways: Settings › Format › Units, Region default: Metric
+walk: sideways: Settings › Format › Temperature, Region default: Celsius (°C)
+walk: sideways: Settings › Format › Currency, Region default: AUD
+walk: sideways: Settings › Format › Thousands marks, $1,234.00
+walk: sideways: Settings › Format › Energy, Region default: Kilojoules (kJ)
+walk: sideways: Settings › Format › Date format, Region default: 20/12/2026
+walk: sideways: Settings › Format › Time format, Region default: 12-hour
+walk: sideways: Settings › Format › First day of the week, Region default: Monday
+walk: sideways: Settings › About
+walk: sideways: Settings › About › App version, 0.22.1
+walk: sideways: Settings › About › Core version, 0.33.0
+walk: sideways: Settings › About › Made by, Plenty Software
+walk: sideways: Settings › About › What's new
+walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: sideways: Settings › About › Privacy
+looks at the screen: 395; shard 3 of 3 walked 5 of the 16 top-level Settings rows it saw
+27 screenshots, 0 problems: out/report.md
 ```

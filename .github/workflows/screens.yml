@@ -21,7 +21,7 @@ permissions:
   contents: write
 jobs:
   screens:
-    uses: plentysoftware/plenty-core/.github/workflows/app-screens.yml@db7e60e8796474a4bb9b63f5b788d63be6288989
+    uses: plentysoftware/plenty-core/.github/workflows/app-screens.yml@784c7575226e584acaa41c7b1bf044713834c0ff
     with:
       apps: '[{"name": "notes", "package": "org.plentysoftware.notes.debug"}]'
       before: bash tools/screens-before.sh "$PKG" tools/screens-seed.sh

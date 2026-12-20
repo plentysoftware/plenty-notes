@@ -34,33 +34,34 @@ None.
   - Add the New note widget: opened another app or Android's own screen
   - Add the A note widget: opened another app or Android's own screen
   - Add the Pinned notes widget: opened another app or Android's own screen
-  - Add the Quick Settings tile: did nothing on screen
-  - Widget style, Match the app: did nothing on screen
-- `014.png` large-text: Settings › Make it yours › Theme, Follow phone (over the page)
+  - (Add the Quick Settings tile did nothing: the list scrolled up, and it's tapped again)
+- `014.png` large-text: Settings › Make it yours › Add the Quick Settings tile (over the page)
+  - Add the Quick Settings tile: changed the page
+- `015.png` large-text: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `016.png` large-text: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
-- `015.png` large-text: Settings › Make it yours › App colour (a list of 10)
+- `017.png` large-text: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `016.png` large-text: Settings › Make it yours › Accent (a list of 10)
+- `018.png` large-text: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `017.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `019.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched (no change shown), then back
-- `018.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
+- `020.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `019.png` large-text: Settings › Make it yours › Corners, Round (over the page)
+- `021.png` large-text: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `020.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
+- `022.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `021.png` large-text: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `023.png` large-text: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
   - (Privacy and security did nothing: the list scrolled up, and it's tapped again)
-- `022.png` large-text: Settings › Privacy and security
+- `024.png` large-text: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `023.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
+- `025.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `024.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
+- `026.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `025.png` large-text: Settings › Privacy and security › Close open locked notes (over the page)
-  - Close open locked notes: changed the page
 
 # Shard 2 of 4
 ## large-text
@@ -106,7 +107,7 @@ None.
 - `020.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
 - `021.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
-  - Show ticks on switches: switched on, then back
+  - Show ticks on switches: switched (no change shown), then back
 - `022.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
 - `023.png` large-text: Settings › Accessibility › Bigger buttons (switched)
@@ -156,9 +157,11 @@ None.
 - `013.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Bring in notes: did nothing on screen
+  - (Bring in notes did nothing: the list scrolled up, and it's tapped again)
+  - Bring in notes: opened another app or Android's own screen
 - `014.png` large-text: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
+  - (Templates did nothing: the list scrolled up, and it's tapped again)
 - `015.png` large-text: Settings › Templates
   - Templates: opened Templates
 - `016.png` large-text: Settings › Templates › New template (over the page)
@@ -195,6 +198,7 @@ None.
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
+  - (This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure. did nothing: the list scrolled up, and it's tapped again)
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
   - Privacy: opened another app or Android's own screen
 

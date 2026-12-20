@@ -199,6 +199,7 @@ None.
   - Accent: opened a list of 10 choices
 - `022.png` tablet: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
+  - (Style, Plenty did nothing: the list scrolled up, and it's tapped again)
 - `023.png` tablet: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
 - `024.png` tablet: Settings › Make it yours › Corners, Round (over the page)
@@ -225,6 +226,7 @@ None.
   - Time format, Region default: 12-hour: opened a dialog
 - `035.png` tablet: Settings › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
+  - (About did nothing: the list scrolled up, and it's tapped again)
 - `036.png` tablet: Settings › About
   - About: opened About
 - `037.png` tablet: Settings › About › App version, 0.22.1 (over the page)
@@ -233,6 +235,7 @@ None.
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
+  - (This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure. did nothing: the list scrolled up, and it's tapped again)
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
   - Privacy: opened another app or Android's own screen
 

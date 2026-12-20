@@ -1,5 +1,7 @@
 //! One round with Plenty Connect (collection `notes`, protocol v1, 0.20.4's `NotesSync`):
 //!
+//! 0. **Restore** (before the round, [`Restore`] through Plenty Core): the person's own notes, shared folders and
+//!    templates from an old install (a reinstall, a new phone) come back here first, as 0.20.4's did.
 //! 1. **Down:** what changed on the server for the person: the household's notes, everyone else's notes and
 //!    folders shared with them (a folder as "Recipes · Emily", a note on its own in "From Emily", the household's in
 //!    Household), and changes someone made to one of the person's own shared notes. A note of theirs changed here
@@ -808,6 +810,265 @@ pub fn round(
     Ok(problem)
 }
 
+/// What a restored thing is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Kind {
+    Note,
+    Folder,
+    Template,
+}
+
+/// One thing of the person's own planned to come back.
+#[derive(Debug, Clone)]
+struct Pending {
+    /// The record's id on the server before the move (an old install's).
+    from: String,
+    /// Its id here, after this install's prefix.
+    local: String,
+    kind: Kind,
+    path: String,
+    text: String,
+    data: Value,
+    share: String,
+    /// False when the same note is already here at the same place (nothing to write).
+    write: bool,
+    /// The server moved it onto this install's name.
+    moved: bool,
+}
+
+/// What the restore plans, made before anything is written.
+#[derive(Debug, Default)]
+struct Plan {
+    /// Each note's and template's text here, by path, with what's planned to come back.
+    texts: BTreeMap<String, String>,
+    pending: Vec<Pending>,
+}
+
+/// Your own notes, shared folders and templates back after a reinstall or on a new phone (0.20.4's restore step,
+/// through Plenty Core's `Client::restore`, which runs before each sync and does nothing unless there's something
+/// to take back). Each is planned here first ([`Restore::new`] looks at what's on the phone), moved on the server
+/// onto this install's name by Core, and only then written ([`Restore::apply`]). A note already here at the same
+/// place with the same text is the same note (nothing doubled); one with different text there is kept, and the
+/// server's comes back next to it ("Shopping 2"), so nothing is lost. Nothing on the phone is changed or deleted;
+/// notes kept on this phone only are left alone, and yours never go into Household or a folder someone shared.
+#[derive(Debug, Default)]
+pub struct Restore {
+    prefix: String,
+    here: std::collections::BTreeSet<String>,
+    folders: Vec<String>,
+    shared: Vec<SharedHere>,
+    shares: notes::shares::Shares,
+    plan: std::sync::Mutex<Plan>,
+}
+
+impl Restore {
+    /// The restore for what's on the phone now; `prefix` is this install's (the client's `prefix()`).
+    pub fn new(s: &mut Session, phone: &dyn Phone, prefix: &str) -> Restore {
+        let all = s.notes(phone).unwrap_or_default();
+        let templates = s.templates(phone);
+        let folders = s.folders(phone);
+        let mut here = std::collections::BTreeSet::new();
+        let mut texts = BTreeMap::new();
+        for n in &all {
+            here.insert(id_of(&n.path));
+            texts.insert(n.path.clone(), s.read(phone, &n.path));
+        }
+        for t in &templates {
+            here.insert(template_id_of(&t.path));
+            texts.insert(t.path.clone(), s.read(phone, &t.path));
+        }
+        for f in &folders {
+            here.insert(folder_id_of(f));
+        }
+        Restore {
+            prefix: prefix.to_string(),
+            here,
+            folders,
+            shared: s.kept.0.shared.clone(),
+            shares: s.kept.0.shares.clone(),
+            plan: std::sync::Mutex::new(Plan {
+                texts,
+                pending: Vec::new(),
+            }),
+        }
+    }
+
+    fn plan(&self) -> std::sync::MutexGuard<'_, Plan> {
+        self.plan.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
+    /// Where a note or template coming back goes: its own place when that's free or holds the same text, else a
+    /// free name beside it. (path, whether to write it).
+    fn place(plan: &Plan, wanted: &str, text: &str) -> (String, bool) {
+        match plan.texts.get(wanted) {
+            None => (wanted.to_string(), true),
+            Some(here) if here.trim_end() == text.trim_end() => (wanted.to_string(), false),
+            Some(_) => (
+                notes::names::unique(wanted, &|p| plan.texts.contains_key(p)),
+                true,
+            ),
+        }
+    }
+
+    /// After Core's restore: everything the server moved onto this install's name is written here (photos and
+    /// files fetched by their hash), with its pin and sharing. How many came back.
+    pub fn apply(self, s: &mut Session, phone: &dyn Phone, server: &dyn Server) -> usize {
+        let plan = self.plan.into_inner().unwrap_or_else(|e| e.into_inner());
+        let mut n = 0;
+        for p in plan.pending.into_iter().filter(|p| p.moved) {
+            if p.kind == Kind::Folder {
+                {
+                    let t = s.tree(phone);
+                    let _ = NotesFolder::new(t.as_ref()).make_folder(&p.path);
+                }
+                let key = notes::names::folder_key(&p.path);
+                if notes::shares::is_shared(Some(&p.share))
+                    && s.kept.0.shares.share_of(&key) == notes::shares::PRIVATE
+                {
+                    s.kept
+                        .0
+                        .shares
+                        .set(&key, &p.share, notes::shares::Place::Family);
+                }
+                n += 1;
+                continue;
+            }
+            if p.write {
+                let t = s.tree(phone);
+                if NotesFolder::new(t.as_ref())
+                    .write(&p.path, &p.text)
+                    .is_err()
+                {
+                    phone.log("notes: a restored note couldn't be written");
+                    continue;
+                }
+                if let Some(m) = p.data.get("modified").and_then(Value::as_i64) {
+                    let _ = t.set_modified(&p.path, m);
+                }
+            }
+            files_down(s, phone, server, &p.path, &p.data);
+            if p.kind == Kind::Note {
+                if p.data.get("pinned").and_then(Value::as_bool) == Some(true) {
+                    s.kept.0.settings.pin(&p.path, true);
+                }
+                let in_folder = p.data.get("folder").is_some_and(Value::is_string)
+                    && s.kept.0.shares.shared_folder_of(&p.path).is_some();
+                if !in_folder
+                    && notes::shares::is_shared(Some(&p.share))
+                    && s.kept.0.shares.share_of(&p.path) == notes::shares::PRIVATE
+                {
+                    s.kept
+                        .0
+                        .shares
+                        .set(&p.path, &p.share, notes::shares::Place::Family);
+                }
+            }
+            n += 1;
+        }
+        s.save_kept(phone);
+        if n > 0 {
+            phone.widgets_changed();
+        }
+        n
+    }
+}
+
+impl plenty_model::source::RestoreApp for Restore {
+    fn restore_collections(&self) -> Vec<String> {
+        vec![NOTES.to_string()]
+    }
+
+    fn is_here(&self, _record: &plenty_model::record::Record, local_id: &str) -> bool {
+        self.here.contains(local_id)
+    }
+
+    fn restore(&self, record: &plenty_model::record::Record) -> Option<String> {
+        let d = record.data.as_object()?;
+        let kind = d.get("kind").and_then(Value::as_str);
+        let mut plan = self.plan();
+        let (kind, path, text, write, local) = match kind {
+            Some("folder") => {
+                let path = notes::names::safe_path(d.get("path").and_then(Value::as_str), false)?;
+                if rules::is_theirs(&self.shared, &path) || self.shares.is_local(&path) {
+                    return None;
+                }
+                let write = !self.folders.contains(&path);
+                let local = folder_id_of(&path);
+                (Kind::Folder, path, String::new(), write, local)
+            }
+            Some("template") => {
+                let text = d.get("text").and_then(Value::as_str)?.to_string();
+                let name = d
+                    .get("path")
+                    .and_then(Value::as_str)
+                    .map(plenty_store::tree::name);
+                let name = notes::names::safe_path(name, true)?;
+                let wanted = plenty_store::tree::join(notes::templates::DIR, &name);
+                let (path, write) = Self::place(&plan, &wanted, &text);
+                let local = template_id_of(&path);
+                (Kind::Template, path, text, write, local)
+            }
+            _ => {
+                let text = d.get("text").and_then(Value::as_str)?.to_string();
+                let title = d.get("title").and_then(Value::as_str).unwrap_or("Note");
+                let mut wanted =
+                    notes::names::safe_path(d.get("path").and_then(Value::as_str), true)
+                        .unwrap_or_else(|| file_name(title));
+                // never into Household or a folder someone shared with you: yours go at the top instead
+                if rules::is_theirs(&self.shared, &wanted) {
+                    wanted = plenty_store::tree::name(&wanted).to_string();
+                }
+                if self.shares.is_local(&wanted) {
+                    return None;
+                }
+                let (path, write) = Self::place(&plan, &wanted, &text);
+                let local = id_of(&path);
+                (Kind::Note, path, text, write, local)
+            }
+        };
+        if kind != Kind::Folder {
+            plan.texts.insert(path.clone(), text.clone());
+        }
+        plan.pending.push(Pending {
+            from: record.id.clone(),
+            local: local.clone(),
+            kind,
+            path,
+            text,
+            data: record.data.clone(),
+            share: record.share.clone(),
+            write,
+            moved: false,
+        });
+        Some(local)
+    }
+
+    fn moved(&self, _collection: &str, id: &str, _rev: i64) {
+        let mut plan = self.plan();
+        if let Some(p) = plan
+            .pending
+            .iter_mut()
+            .find(|p| !p.moved && format!("{}{}", self.prefix, p.local) == id)
+        {
+            p.moved = true;
+        }
+    }
+
+    fn discard(&self, record: &plenty_model::record::Record, local_id: &str) {
+        let mut plan = self.plan();
+        if let Some(i) = plan
+            .pending
+            .iter()
+            .position(|p| !p.moved && p.from == record.id && p.local == local_id)
+        {
+            let p = plan.pending.remove(i);
+            if p.write && p.kind != Kind::Folder {
+                plan.texts.remove(&p.path);
+            }
+        }
+    }
+}
+
 /// Leaving Plenty Connect: what came from it stays as ordinary notes; what went up is forgotten, so a new server
 /// gets everything.
 pub fn left(s: &mut Session, phone: &dyn Phone) {
@@ -957,5 +1218,146 @@ mod tests {
         assert!(s.kept.1.pushed.is_empty());
         left(&mut s, &phone);
         assert!(s.kept.0.shared.is_empty());
+    }
+
+    fn record(id: &str, share: &str, data: Value) -> plenty_model::record::Record {
+        serde_json::from_value(json!({
+            "c": NOTES, "id": id, "rev": 4, "owner": "me", "share": share, "data": data
+        }))
+        .unwrap()
+    }
+
+    const NEW: &str = "dev_new00000.";
+
+    /// NOTE-01: the person's own notes from an old install (a reinstall, a new phone) come back, as 0.20.4 did.
+    #[test]
+    fn your_own_notes_from_an_old_install_come_back() {
+        use plenty_model::source::RestoreApp;
+        let d = tempfile::tempdir().unwrap();
+        let phone = Fake::new(1_000, d.path().to_path_buf());
+        let mut s = Session::open(&phone);
+        s.new_note(&phone, "", "Shopping", "milk").unwrap();
+        let diary = s.new_note(&phone, "", "Diary", "mine").unwrap();
+        s.set_share(
+            &phone,
+            &diary,
+            notes::shares::PRIVATE,
+            notes::shares::Place::Device,
+        );
+        let server = Fs::default();
+        let png = plenty_crypto::encoding::b64u(&plenty_crypto::encoding::sha256(b"PNG"));
+        server
+            .files
+            .borrow_mut()
+            .insert(png.clone(), b"PNG".to_vec());
+        let r = Restore::new(&mut s, &phone, NEW);
+        let work = record(
+            "dev_old00000.fwork",
+            "household",
+            json!({"kind": "folder", "name": "Work", "path": "Work"}),
+        );
+        let plan = record(
+            "dev_old00000.plan",
+            "household",
+            json!({"title": "Plan", "path": "Work/Plan.md", "text": "the plan ![p](.attachments/p.png)",
+                   "pinned": true, "modified": 5_000, "folder": "dev_new00000.fwork",
+                   "files": [{"name": "p.png", "hash": png, "size": 3, "type": "image/png"}]}),
+        );
+        let same = record(
+            "dev_old00000.same",
+            "private",
+            json!({"title": "Shopping", "path": "Shopping.md", "text": "milk\n"}),
+        );
+        let other = record(
+            "dev_old00000.other",
+            "private",
+            json!({"title": "Shopping", "path": "Shopping.md", "text": "eggs"}),
+        );
+        let local = record(
+            "dev_old00000.diary",
+            "private",
+            json!({"title": "Diary", "path": "Diary.md", "text": "old diary"}),
+        );
+        let house = record(
+            "dev_old00000.house",
+            "private",
+            json!({"title": "Mine", "path": "Household/Mine.md", "text": "not theirs"}),
+        );
+        let template = record(
+            "dev_old00000.tpl",
+            "private",
+            json!({"kind": "template", "name": "Week", "path": ".templates/Week.md", "text": "Mon"}),
+        );
+        let refused = record(
+            "dev_old00000.refused",
+            "private",
+            json!({"title": "Refused", "path": "Refused.md", "text": "no"}),
+        );
+        // made again here (parents first), each with the id it takes after this install's prefix
+        assert_eq!(r.restore(&work), Some(folder_id_of("Work")));
+        assert_eq!(r.restore(&plan), Some(id_of("Work/Plan.md")));
+        assert_eq!(r.restore(&same), Some(id_of("Shopping.md")));
+        assert_eq!(r.restore(&other), Some(id_of("Shopping 2.md")));
+        assert_eq!(r.restore(&local), None, "kept on this phone only");
+        assert_eq!(r.restore(&house), Some(id_of("Mine.md")));
+        assert_eq!(
+            r.restore(&template),
+            Some(template_id_of(".templates/Week.md"))
+        );
+        assert_eq!(r.restore(&refused), Some(id_of("Refused.md")));
+        // nothing is written before the server has moved it onto this install's name
+        assert!(!s.exists(&phone, "Work/Plan.md"));
+        for id in [
+            folder_id_of("Work"),
+            id_of("Work/Plan.md"),
+            id_of("Shopping.md"),
+            id_of("Shopping 2.md"),
+            id_of("Mine.md"),
+            template_id_of(".templates/Week.md"),
+        ] {
+            r.moved(NOTES, &format!("{NEW}{id}"), 9);
+        }
+        r.discard(&refused, &id_of("Refused.md"));
+        assert_eq!(r.apply(&mut s, &phone, &server), 6);
+        assert_eq!(
+            s.read(&phone, "Work/Plan.md"),
+            "the plan ![p](.attachments/p.png)"
+        );
+        assert!(s.pinned("Work/Plan.md"));
+        assert_eq!(s.kept.0.shares.effective("Work/Plan.md"), "household");
+        assert_eq!(
+            s.file(&phone, "Work/Plan.md", "p.png").as_deref(),
+            Some(&b"PNG"[..])
+        );
+        // the same note isn't doubled; a different one at its place comes back beside it
+        assert_eq!(s.read(&phone, "Shopping.md"), "milk");
+        assert_eq!(s.read(&phone, "Shopping 2.md"), "eggs");
+        // what's kept on this phone only is left alone; yours never go into Household
+        assert_eq!(s.read(&phone, "Diary.md"), "mine");
+        assert_eq!(s.read(&phone, "Mine.md"), "not theirs");
+        assert!(!s.exists(&phone, "Household/Mine.md"));
+        assert!(s.templates(&phone).iter().any(|t| t.name == "Week"));
+        // the server said no to moving it: nothing of it here
+        assert!(!s.exists(&phone, "Refused.md"));
+    }
+
+    /// NOTE-01: on the first sync after joining, what's already here counts as here (only what's missing comes back).
+    #[test]
+    fn what_is_here_already_is_known_to_the_restore() {
+        use plenty_model::source::RestoreApp;
+        let d = tempfile::tempdir().unwrap();
+        let phone = Fake::new(1_000, d.path().to_path_buf());
+        let mut s = Session::open(&phone);
+        let p = s.new_note(&phone, "", "Trip", "pack").unwrap();
+        let f = s.new_folder(&phone, "", "Work").unwrap();
+        let r = Restore::new(&mut s, &phone, NEW);
+        let any = record("dev_new00000.x", "private", json!({}));
+        assert!(r.is_here(&any, &id_of(&p)));
+        assert!(r.is_here(&any, &folder_id_of(&f)));
+        assert!(!r.is_here(&any, &id_of("Gone.md")));
+        assert_eq!(r.restore_collections(), vec![NOTES.to_string()]);
+        // nothing moved: nothing written, nothing changed
+        assert_eq!(r.apply(&mut s, &phone, &Fs::default()), 0);
+        assert_eq!(s.read(&phone, &p), "pack");
     }
 }

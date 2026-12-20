@@ -3,7 +3,7 @@
 # Actions), as Plenty Core's sample and the other released apps do, until those changes are released.
 [package]
 name = "plenty-notes"
-version = "0.22.0"
+version = "0.22.1"
 edition = "2021"
 license = "GPL-3.0-only"
 publish = false

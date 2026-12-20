@@ -108,6 +108,20 @@ pub fn sync(phone: &dyn Phone, client: &Client, k: &Arc<Mutex<Session>>) -> Opti
     }
     let result = {
         let mut s = lock(k);
+        // your own notes back after a reinstall or on a new phone, before anything is sent (0.20.4's restore step)
+        let needed = client.restore_needed(&connect::Restore::default());
+        if let Some(prefix) = client.prefix().filter(|_| needed) {
+            let r = connect::Restore::new(&mut s, phone, &prefix);
+            match client.restore(&r) {
+                Ok(got) if got.restored > 0 || got.failed > 0 => phone.log(&format!(
+                    "restore: {} back, {} not",
+                    got.restored, got.failed
+                )),
+                Ok(_) => {}
+                Err(e) => phone.log(&format!("restore: stopped ({})", e.message)),
+            }
+            r.apply(&mut s, phone, &ClientServer(client));
+        }
         connect::round(&mut s, phone, &ClientServer(client))
     };
     if result.is_ok() && lock(k).kept.1.send_settings {

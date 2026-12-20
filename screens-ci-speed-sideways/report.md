@@ -34,49 +34,51 @@ None.
   - Password for backups: switched on, then back
 - `014.png` sideways: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-  - Back up now, Never: did nothing on screen
-- `015.png` sideways: Settings › Templates
+- `015.png` sideways: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+  - (Templates did nothing: the list scrolled up, and it's tapped again)
+- `016.png` sideways: Settings › Templates
   - Templates: opened Templates
-- `016.png` sideways: Settings › Templates › New template (over the page)
+- `017.png` sideways: Settings › Templates › New template (over the page)
   - New template: opened a dialog
-- `017.png` sideways: Settings › Accessibility
+- `018.png` sideways: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `018.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
+- `019.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `019.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `020.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched (no change shown), then back
-- `020.png` sideways: Settings › Accessibility › Bold text (switched)
+- `021.png` sideways: Settings › Accessibility › Bold text (switched)
   - Bold text: switched (no change shown), then back
-- `021.png` sideways: Settings › Accessibility › High contrast (switched)
+- `022.png` sideways: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `022.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `023.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `023.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
+- `024.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `024.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
+- `025.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `025.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `026.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `026.png` sideways: Settings › Accessibility › Bigger buttons (switched)
+- `027.png` sideways: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `027.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `028.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `028.png` sideways: Settings › Accessibility › No swiping (switched)
+- `029.png` sideways: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `029.png` sideways: Settings › Accessibility › Less motion (switched)
-  - Less motion: switched on, then back
-- `030.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `030.png` sideways: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched (no change shown), then back
+- `031.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `031.png` sideways: Settings › Accessibility › Messages stay longer (switched)
+- `032.png` sideways: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `032.png` sideways: Settings › Privacy and security
+- `033.png` sideways: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `033.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+- `034.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
   - App lock, Off: opened a list of 12 choices
-- `034.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
+- `035.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `035.png` sideways: Settings › Privacy and security › Close open locked notes (over the page)
+- `036.png` sideways: Settings › Privacy and security › Close open locked notes (over the page)
   - Close open locked notes: changed the page
   - Plenty Software: opened another app or Android's own screen
 
@@ -104,39 +106,49 @@ None.
 - `011.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-  - Lock the sync files, With the backup password: did nothing on screen
-- `012.png` sideways: Settings › Recycle bin
+  - (Lock the sync files, With the backup password did nothing: the list scrolled up, and it's tapped again)
+- `012.png` sideways: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+  - (Recycle bin did nothing: the list scrolled up, and it's tapped again)
+- `013.png` sideways: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `013.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
+- `014.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `014.png` sideways: Settings › Recycle bin › Cancel (over the page)
+- `015.png` sideways: Settings › Recycle bin › Cancel (over the page)
   - Cancel: changed the page
-- `015.png` sideways: Settings › Permissions
+- `016.png` sideways: Settings › Permissions
   - Permissions: opened Permissions
   - Camera, Not allowed. Take a photo for a note, and scan a code to join Plenty Connect or for Transfer between devices.: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `016.png` sideways: Settings › Language and region
+  - (Language and region did nothing: the list scrolled up, and it's tapped again)
+- `017.png` sideways: Settings › Language and region
   - Language and region: opened Language and region
-- `017.png` sideways: Settings › Language and region › Language, English (over the page)
+- `018.png` sideways: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `018.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+- `019.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
   - Region, As the phone: Australia: opened a dialog
-- `019.png` sideways: Settings › Language and region › Format
+- `020.png` sideways: Settings › Language and region › Format
   - Format: opened Format
-- `020.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `021.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-  - Temperature, Region default: Celsius (°C): did nothing on screen
-- `021.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - (Temperature, Region default: Celsius (°C) did nothing: the list scrolled up, and it's tapped again)
+- `022.png` sideways: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `023.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `022.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `024.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-  - Energy, Region default: Kilojoules (kJ): did nothing on screen
-- `023.png` sideways: Settings › Language and region › Format › Date format, Region default: 20/12/2026 (over the page)
+  - (Energy, Region default: Kilojoules (kJ) did nothing: the list scrolled up, and it's tapped again)
+- `025.png` sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `026.png` sideways: Settings › Language and region › Format › Date format, Region default: 20/12/2026 (over the page)
   - Date format, Region default: 20/12/2026: opened a dialog
-  - Time format, Region default: 12-hour: did nothing on screen
-- `024.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - (Time format, Region default: 12-hour did nothing: the list scrolled up, and it's tapped again)
+- `027.png` sideways: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `028.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `025.png` sideways: Settings › Help (over the page)
+- `029.png` sideways: Settings › Help (over the page)
   - Help: opened a dialog
 
 # Shard 3 of 3
@@ -156,60 +168,84 @@ None.
   - (shard 3 of 3: walks Your data, Notes folder, Make it yours, Format, About of Settings' 16 rows)
 - `008.png` sideways: Settings › Your data
   - Your data: opened Your data
-  - Choose what to export: did nothing on screen
+  - (Choose what to export did nothing: the list scrolled up, and it's tapped again)
+- `009.png` sideways: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
   - Choose what to import: opened another app or Android's own screen
-  - Transfer between devices: did nothing on screen
+  - (Transfer between devices did nothing: the list scrolled up, and it's tapped again)
+- `010.png` sideways: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `011.png` sideways: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `012.png` sideways: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `013.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
   - Bring in notes: opened another app or Android's own screen
-- `009.png` sideways: Settings › Your data › What's stored (over the page)
+- `014.png` sideways: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `010.png` sideways: Settings › Notes folder
+- `015.png` sideways: Settings › Notes folder
   - Notes folder: opened Notes folder
   - Pick a folder: opened another app or Android's own screen
-- `011.png` sideways: Settings › Make it yours
+- `016.png` sideways: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the New note widget: opened another app or Android's own screen
-  - Add the A note widget: did nothing on screen
+  - Add the A note widget: opened another app or Android's own screen
   - Add the Pinned notes widget: opened another app or Android's own screen
-- `012.png` sideways: Settings › Make it yours › Add the Quick Settings tile (over the page)
+- `017.png` sideways: Settings › Make it yours › Add the Quick Settings tile (over the page)
   - Add the Quick Settings tile: changed the page
-- `013.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
+- `018.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-  - Theme, Follow phone: did nothing on screen
-- `014.png` sideways: Settings › Make it yours › App colour (a list of 10)
+- `019.png` sideways: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+- `020.png` sideways: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `015.png` sideways: Settings › Make it yours › Accent (a list of 10)
+- `021.png` sideways: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `016.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `022.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-  - Style, Plenty: did nothing on screen
-- `017.png` sideways: Settings › Make it yours › Corners, Round (over the page)
+- `023.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `024.png` sideways: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `018.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
+- `025.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-  - Names under the tabs, Always: did nothing on screen
-- `019.png` sideways: Settings › Format
+- `026.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `027.png` sideways: Settings › Format
   - Format: opened Format
-- `020.png` sideways: Settings › Format › Units, Region default: Metric (over the page)
+- `028.png` sideways: Settings › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-  - Temperature, Region default: Celsius (°C): did nothing on screen
-- `021.png` sideways: Settings › Format › Currency, Region default: AUD (over the page)
+  - (Temperature, Region default: Celsius (°C) did nothing: the list scrolled up, and it's tapped again)
+- `029.png` sideways: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `030.png` sideways: Settings › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `022.png` sideways: Settings › Format › Thousands marks, $1,234.00 (over the page)
+- `031.png` sideways: Settings › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-  - Energy, Region default: Kilojoules (kJ): did nothing on screen
-- `023.png` sideways: Settings › Format › Date format, Region default: 20/12/2026 (over the page)
+  - (Energy, Region default: Kilojoules (kJ) did nothing: the list scrolled up, and it's tapped again)
+- `032.png` sideways: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `033.png` sideways: Settings › Format › Date format, Region default: 20/12/2026 (over the page)
   - Date format, Region default: 20/12/2026: opened a dialog
-  - Time format, Region default: 12-hour: did nothing on screen
-- `024.png` sideways: Settings › Format › First day of the week, Region default: Monday (over the page)
+  - (Time format, Region default: 12-hour did nothing: the list scrolled up, and it's tapped again)
+- `034.png` sideways: Settings › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `035.png` sideways: Settings › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `025.png` sideways: Settings › About
+  - (About did nothing: the list scrolled up, and it's tapped again)
+- `036.png` sideways: Settings › About
   - About: opened About
-- `026.png` sideways: Settings › About › App version, 0.22.1 (over the page)
+- `037.png` sideways: Settings › About › App version, 0.22.1 (over the page)
   - App version, 0.22.1: changed the page
-- `027.png` sideways: Settings › About › Core version, 0.33.0 (over the page)
+- `038.png` sideways: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
+  - (This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure. did nothing: the list scrolled up, and it's tapped again)
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
   - Privacy: opened another app or Android's own screen
 

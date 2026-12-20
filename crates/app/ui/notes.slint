@@ -4,7 +4,7 @@
 // Everything is made from plenty-ui pieces in PlentyTheme's sizes and colours; nothing is drawn or coloured by the
 // app itself.
 import { PlentyJoin, JoinStart, HelpScreen, HelpItem, FeedbackScreen } from "@plenty/plenty.slint";
-import { PlentyTheme, PlentyWindow, ColourPicker, LockScreen, SwitchRow, SelectBar, BarAction, FirstOpen, TextBox, Chip, Point, SettingsList, SettingsSectionData, SettingsRowData, TopBar, BottomBar, Tab, Card, Dialog, Choice, Message, SettingsPage, IconButton, PlentyMenu, MenuItem, RecycleBin, BinItem, ScreenshotBlocked, Row, Button, MainAction, SectionTitle, EmptyScreen, SendOnceDialog, JoinScreen, QrCode, ShareSheet, SharePlace, SharePerson, FormatRow, MdBlock, MarkdownView, FindBar, GroupedItem, GroupedMenu, MarkdownEditor } from "@plenty/plenty.slint";
+import { PlentyTheme, PlentyWindow, ColourPicker, LockScreen, SwitchRow, SelectBar, BarAction, FirstOpen, TextBox, Chip, Point, SettingsList, SettingsSectionData, SettingsRowData, TopBar, BottomBar, Tab, Card, Dialog, Choice, Message, SettingsPage, IconButton, PlentyMenu, MenuItem, RecycleBin, BinItem, ScreenshotBlocked, Row, Button, MainAction, SectionTitle, EmptyScreen, SendOnceDialog, JoinScreen, QrCode, ShareSheet, SharePlace, SharePerson, MdBlock, MarkdownView, FindBar, GroupedItem, GroupedMenu, MarkdownEditor } from "@plenty/plenty.slint";
 import { ScrollView } from "std-widgets.slint";
 export { PlentyTheme, SettingsSectionData, SettingsRowData, Point, BinItem, MenuItem, Tab, SharePlace, SharePerson, MdBlock, GroupedItem }
 export { PlentyJoin, HelpItem }
@@ -21,6 +21,9 @@ export struct NTile { name: string, thumb: image, has-thumb: bool, spoken: strin
 export struct NVersion { heading: string, time: string, who: string, kept: string, preview: string }
 // A line in Details and word count.
 export struct NDetail { label: string, value: string }
+// A "Start from" template chip (its place in n-start-from), and a row of them that fits the width.
+export struct NStart { label: string, i: int }
+export struct NStartRow { chips: [NStart] }
 
 // Something held for a moment (a card, a tile, a folder): tap and hold told apart.
 component Holdable inherits Rectangle {
@@ -114,6 +117,40 @@ component NoteCard inherits Holdable {
 }
 
 // The + that also holds (New note, hold for templates).
+// The formatting row (Plenty Core's FormatRow's look and its 13 tools, markdown::Tool::ALL's order), wrapped onto
+// as many rows as the width needs, so every tool shows: Core's row scrolls sideways, and on a small phone Table was
+// cut off at the edge with nothing to say more were there (the Pixel 3a check, 20 Dec 2026).
+component ToolRows inherits Rectangle {
+    in property <[string]> labels;
+    in property <string> label;
+    callback tool(int);
+    property <[image]> icons: [
+        @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/format-attach.svg"), @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/format-heading.svg"),
+        @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/format-bold.svg"), @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/format-italic.svg"),
+        @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/format-strikethrough.svg"), @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/format-bullet-list.svg"),
+        @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/format-checkbox.svg"), @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/format-numbered-list.svg"),
+        @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/format-table.svg"), @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/format-quote.svg"),
+        @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/format-code.svg"), @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/format-dividing-line.svg"),
+        @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/format-link.svg"),
+    ];
+    property <int> across: max(1, floor((self.width - 16px) / PlentyTheme.touch));
+    property <int> rows: ceil(self.icons.length / self.across);
+    vertical-stretch: 0;
+    height: self.rows * PlentyTheme.touch + 8px;
+    background: PlentyTheme.bar;
+    border-top-left-radius: PlentyTheme.bar-corner;
+    border-top-right-radius: PlentyTheme.bar-corner;
+    accessible-role: groupbox;
+    accessible-label: root.label;
+    for icon[i] in root.icons: IconButton {
+        x: 8px + mod(i, root.across) * PlentyTheme.touch;
+        y: 4px + floor(i / root.across) * PlentyTheme.touch;
+        icon: icon;
+        label: root.labels[i];
+        clicked => { root.tool(i); }
+    }
+}
+
 component AddButton inherits Rectangle {
     in property <string> label;
     in property <image> icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/plus.svg");
@@ -302,6 +339,10 @@ export component NotesWindow inherits PlentyWindow {
     in property <string> n-banner;
     in property <string> n-banner-button;
     in property <[string]> n-start-from;
+    // the same, in rows that fit (notes_logic::chip_rows, from the room and a chip's padding, both in rem)
+    in property <[NStartRow]> n-start-rows;
+    out property <float> n-start-room: ((root.two-col ? root.width - root.list-w - 1px : root.width) - 40px) / 1rem;
+    out property <float> n-start-pad: 36px / 1rem;
     in property <string> n-start-label;
     in property <[MdBlock]> n-blocks;
     in property <[NTile]> n-tiles;
@@ -825,13 +866,11 @@ export component NotesWindow inherits PlentyWindow {
                     spacing: 4px;
                     vertical-stretch: 0;
                     Text { text: root.n-start-label; color: PlentyTheme.quiet; font-size: 0.929rem; accessible-role: AccessibleRole.text; }
-                    Flickable {
-                        height: PlentyTheme.touch;
-                        content-width: max(self.width, sf.preferred-width);
-                        sf := HorizontalLayout {
-                            spacing: 8px;
-                            for t[i] in root.n-start-from: Chip { label: t; clicked => { root.n-start(i); } }
-                        }
+                    // in rows, so none runs off the edge (the Pixel 3a check: they scrolled sideways, the last one cut off)
+                    for r in root.n-start-rows: HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        for t in r.chips: Chip { label: t.label; clicked => { root.n-start(t.i); } }
                     }
                 }
                 if root.n-banner != "": Rectangle {
@@ -931,7 +970,7 @@ export component NotesWindow inherits PlentyWindow {
             }
             if !root.n-locked && !root.n-formatted && !root.n-read-only: VerticalLayout {
                 padding-bottom: PlentyTheme.keyboard;
-                FormatRow {
+                ToolRows {
                     labels: root.n-tools;
                     label: root.n-tools-label;
                     tool(i) => { root.n-tool(i, root.n-anchor, root.n-cursor); }

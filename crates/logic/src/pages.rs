@@ -92,7 +92,7 @@ pub struct Allowed {
     pub camera: bool,
 }
 
-/// The Notes folder page (§7.2): where notes are kept, Pick a folder, Go back to the folder inside Plenty Notes.
+/// The Notes folder page (§7.2): where notes are kept, Pick a folder, Go back to the folder inside Notes.
 pub fn folder_page(k: &Kept, folder_name: Option<&str>, problem: Option<&str>) -> Page {
     let place = match (&k.0.folder, folder_name) {
         (Some(_), Some(n)) => n.to_string(),
@@ -276,6 +276,13 @@ mod tests {
     }
 
     #[test]
+    fn settings_card_is_short_and_has_no_full_stop() {
+        let d = app().description;
+        assert!(!d.trim_end().ends_with('.'), "{d}");
+        assert!(!d.contains("Plenty "), "{d}");
+    }
+
+    #[test]
     fn the_main_page_and_own_pages() {
         let main = plenty_ui::settings::main(&app());
         let t = titles(&main);
@@ -286,9 +293,7 @@ mod tests {
         let k = Kept::default();
         let f = titles(&folder_page(&k, None, None));
         assert!(f.iter().any(|x| x == "Pick a folder"));
-        assert!(!f
-            .iter()
-            .any(|x| x == "Go back to the folder inside Plenty Notes"));
+        assert!(!f.iter().any(|x| x == "Go back to the folder inside Notes"));
         let list = vec![Template {
             name: "Journal {{date}}".into(),
             path: ".templates/Journal {{date}}.md".into(),

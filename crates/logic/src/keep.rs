@@ -67,7 +67,7 @@ impl Default for Own {
             shared: Shared::default(),
             lock: Lock::default(),
             welcomed: false,
-            sync_minutes: 60,
+            sync_minutes: 15,
             last_sync: 0,
             sync_problem: None,
             send_notes: true,

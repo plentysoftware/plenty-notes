@@ -28,8 +28,6 @@ pub const NOTES: &str = "notes";
 pub const HOUSEHOLD: &str = "Household";
 /// Ids of notes put in Household or in someone's shared folder start with this (not a phone's prefix).
 pub const NEW_IN_THEIRS: &str = "note_";
-/// Plenty Connect at most this often by itself (10 minutes).
-pub const EVERY: i64 = 10 * 60 * 1000;
 /// This phone's file of things shared with the person.
 pub const SHARED_FILE: &str = "household_notes.json";
 /// This phone's file of what each of the person's own notes said when it went up.

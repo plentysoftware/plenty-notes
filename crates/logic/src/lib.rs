@@ -46,8 +46,8 @@ pub const ACCENT: u32 = 0xF2B705;
 pub const APP: &str = "notes";
 /// The app's ID.
 pub const APP_ID: &str = "org.plentysoftware.notes";
-/// The version.
-pub const VERSION: &str = "0.22.1";
+/// The version, read from the build (the workspace's, raised with Android's `VERSION_NAME`).
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// A word: Notes' own (the engine's words), else Plenty Core's.
 pub fn w(key: &str) -> String {
@@ -123,8 +123,71 @@ pub fn when_changed(at: i64, now_ms: i64, zone: &str, date_format: &str, h24: bo
     }
 }
 
+/// Chips in rows that fit `room` (both in rem): each chip about 0.664 rem a letter (Core's chip words at 1.071rem,
+/// a little wider than most letters) and `pad` for its padding and the gap. The indexes of each row's chips; a chip
+/// wider than the room has a row of its own.
+pub fn chip_rows(labels: &[String], room: f32, pad: f32) -> Vec<Vec<usize>> {
+    let mut rows: Vec<Vec<usize>> = Vec::new();
+    let mut used = 0.0f32;
+    for (i, label) in labels.iter().enumerate() {
+        let wide = label.chars().count() as f32 * 0.664 + pad;
+        if !rows.is_empty() && used + wide <= room {
+            if let Some(r) = rows.last_mut() {
+                r.push(i);
+            }
+            used += wide;
+        } else {
+            rows.push(vec![i]);
+            used = wide;
+        }
+    }
+    rows
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn start_from_chips_wrap_to_the_width() {
+        let chips: Vec<String> = [
+            "Journal (date)",
+            "Meeting (date)",
+            "Recipe",
+            "Shopping list (date)",
+            "To do",
+            "Manage templates",
+        ]
+        .iter()
+        .map(|s| s.to_string())
+        .collect();
+        // the Pixel 3a: 393 points less the page's 40, at 14 points a rem
+        let rows = super::chip_rows(&chips, 353.0 / 14.0, 36.0 / 14.0);
+        assert!(rows.len() > 1, "{rows:?}");
+        for r in &rows {
+            let wide: f32 = r
+                .iter()
+                .map(|&i| chips[i].chars().count() as f32 * 0.664 + 36.0 / 14.0)
+                .sum();
+            assert!(r.len() == 1 || wide <= 353.0 / 14.0, "{r:?}");
+        }
+        // every chip once, in order
+        let all: Vec<usize> = rows.concat();
+        assert_eq!(all, (0..chips.len()).collect::<Vec<_>>());
+        // a wide screen: one row; no room yet: one chip a row
+        assert_eq!(super::chip_rows(&chips, 200.0, 2.5).len(), 1);
+        assert_eq!(super::chip_rows(&chips, -40.0, 2.5).len(), chips.len());
+    }
+
+    #[test]
+    fn version_matches_android() {
+        let props = include_str!("../../../gradle.properties");
+        let name = props
+            .lines()
+            .find_map(|l| l.strip_prefix("VERSION_NAME="))
+            .unwrap()
+            .trim();
+        assert_eq!(super::VERSION, name);
+    }
+
     #[test]
     fn templates_and_cards_say_when() {
         // 15 December 2026, 9:05 am in Brisbane

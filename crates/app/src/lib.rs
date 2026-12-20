@@ -456,7 +456,7 @@ impl Ui {
             accent: ACCENT,
             phone_country: self.country.clone(),
             today: today(),
-            licence: "GPL-3.0-only".into(),
+            licence: "GPL-3.0-or-later".into(),
             credits: pages::credits(),
             internet: true,
             your_data: pages::your_data(&size),

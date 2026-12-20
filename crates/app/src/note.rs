@@ -16,8 +16,8 @@ use slint::{ComponentHandle, ModelRc, SharedString, StyledText, VecModel};
 
 use crate::{
     ask_text, confirm, grouped, hand_in, menu, on, picture_image, say, say_undo, screens, strings,
-    with_camera, AppPhone, GroupRow, MdBlock, NDetail, NTile, NVersion, NotesWindow, Open, Picked,
-    Ui,
+    with_camera, AppPhone, GroupRow, MdBlock, NDetail, NStart, NStartRow, NTile, NVersion,
+    NotesWindow, Open, Picked, Ui,
 };
 
 pub(crate) fn words(win: &NotesWindow) {
@@ -235,6 +235,22 @@ fn show(win: &NotesWindow, st: &mut Ui, phone: &dyn AppPhone) {
     } else {
         Vec::new()
     };
+    // in rows that fit the width (the room is read from the window, in rem, so large text is counted)
+    let rows: Vec<NStartRow> =
+        notes_logic::chip_rows(&starts, win.get_n_start_room(), win.get_n_start_pad())
+            .into_iter()
+            .map(|r| NStartRow {
+                chips: ModelRc::new(VecModel::from(
+                    r.into_iter()
+                        .map(|i| NStart {
+                            label: starts.get(i).cloned().unwrap_or_default().into(),
+                            i: i32::try_from(i).unwrap_or(0),
+                        })
+                        .collect::<Vec<_>>(),
+                )),
+            })
+            .collect();
+    win.set_n_start_rows(ModelRc::new(VecModel::from(rows)));
     win.set_n_start_from(strings(starts));
     let text = win.get_n_text().to_string();
     let (names, shown) = if o.locked {

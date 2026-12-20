@@ -1,17 +1,15 @@
 # screens-ci-speed: success
 
-- commit: c80c86807d4440ee2faf58f2d25506f036eab57e
+- commit: 4c1b8a79e186cede0fcd7d652f69df13bfc4174d
 - ref: ci-speed
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50581974880
-- time: 2026-12-20T05:07:12Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50584409179
+- time: 2026-12-20T05:51:34Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-
-> Task :shell:processDebugManifest
 /home/runner/work/plenty-notes/plenty-notes/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:108:9-109:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:108 to replace other declarations but no other declaration present
 
@@ -37,24 +35,24 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectOnly
 > Task :app:mergeDebugNativeLibs
-> Task :app:processDebugResources
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libplenty_notes.so. Run with --info option to learn more.
 
-> Task :app:dexBuilderDebug
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
-> Task :app:mergeProjectDexDebug
 > Task :app:writeDebugSigningConfigVersions
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:checkDebugAarMetadata
+> Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
+> Task :app:processDebugResources
 > Task :shell:extractDebugAnnotations
+> Task :app:dexBuilderDebug
 > Task :shell:extractDeepLinksForAarDebug
 > Task :shell:mergeDebugGeneratedProguardFiles
 > Task :shell:mergeDebugConsumerProguardFiles
 > Task :shell:prepareDebugArtProfile
+> Task :app:mergeProjectDexDebug
 > Task :shell:prepareLintJarForPublish
 > Task :shell:mergeDebugJavaResource
 > Task :shell:syncDebugLibJars
@@ -64,12 +62,12 @@ Unable to strip the following libraries, packaging them as they are: libplenty_n
 > Task :app:mergeLibDexDebug
 
 > Task :app:packageDebug
-There are no .so files available to package in the APK for arm64-v8a.
 There are no .so files available to package in the APK for armeabi-v7a.
+There are no .so files available to package in the APK for arm64-v8a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1797741767071.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1797743511585.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-notes/plenty-notes/android/build/reports/problems/problems-report.html
 
@@ -79,10 +77,10 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 18s
+BUILD SUCCESSFUL in 27s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-/tmp/tmp.YRZiZ6f7sB: 1 file pushed, 0 skipped. 3.5 MB/s (189 bytes in 0.000s)
+/tmp/tmp.D2gMHUpcBk: 1 file pushed, 0 skipped. 3.6 MB/s (189 bytes in 0.000s)
 screenshots allowed
 Added 5 notes
 walk: normal: Settings › Your data
@@ -92,6 +90,7 @@ walk: normal: Settings › Your data › Transfer between devices
 walk: normal: Settings › Your data › Transfer between devices › Save to a folder
 walk: normal: Settings › Your data › Transfer between devices › Share
 walk: normal: Settings › Your data › Transfer between devices › Send to a device nearby
+walk: normal: Settings › Your data › Transfer between devices › From a file
 walk: normal: Settings › Your data › Transfer between devices › From a file
 walk: normal: Settings › Your data › Bring in notes
 walk: normal: Settings › Your data › What's stored
@@ -127,7 +126,8 @@ walk: normal: Settings › About › Core version, 0.33.0
 walk: normal: Settings › About › Made by, Plenty Software
 walk: normal: Settings › About › What's new
 walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: normal: Settings › About › Privacy
-looks at the screen: 478; shard 3 of 3 walked 5 of the 16 top-level Settings rows it saw
-37 screenshots, 0 problems: out/report.md
+looks at the screen: 488; shard 3 of 3 walked 5 of the 16 top-level Settings rows it saw
+38 screenshots, 0 problems: out/report.md
 ```

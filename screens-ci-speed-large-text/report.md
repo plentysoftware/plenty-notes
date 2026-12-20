@@ -1,0 +1,232 @@
+# Screens check: org.plentysoftware.notes.debug
+
+## Problems
+
+None.
+
+# Shard 1 of 3
+## large-text
+
+- `001.png` large-text: Join Plenty Connect
+- `002.png` large-text: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` large-text: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` large-text: main screen
+- `005.png` large-text: the Folders tab
+  - Folders tab: pictured
+- `006.png` large-text: the Tags tab
+  - Tags tab: pictured
+- `007.png` large-text: Settings
+  - (shard 1 of 3: walks Plenty Connect, Backups, Templates, Accessibility, Privacy and security, Plenty Software of Settings' 16 rows)
+- `008.png` large-text: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `009.png` large-text: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+  - Backups: did nothing on screen
+  - Templates: did nothing on screen
+- `010.png` large-text: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `011.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `012.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `013.png` large-text: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `014.png` large-text: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `015.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `016.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `017.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `018.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `019.png` large-text: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `020.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `021.png` large-text: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `022.png` large-text: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `023.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `024.png` large-text: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+  - Privacy and security: did nothing on screen
+  - Plenty Software: opened another app or Android's own screen
+
+# Shard 2 of 3
+## large-text
+
+- `001.png` large-text: Join Plenty Connect
+- `002.png` large-text: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` large-text: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` large-text: main screen
+- `005.png` large-text: the Folders tab
+  - Folders tab: pictured
+- `006.png` large-text: the Tags tab
+  - Tags tab: pictured
+- `007.png` large-text: Settings
+  - (shard 2 of 3: walks Other ways to sync, Recycle bin, Permissions, Language and region, Help of Settings' 16 rows)
+- `008.png` large-text: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `009.png` large-text: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `010.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `011.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `012.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `013.png` large-text: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `014.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `015.png` large-text: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `016.png` large-text: Settings › Permissions
+  - Permissions: opened Permissions
+  - Camera, Not allowed. Take a photo for a note, and scan a code to join Plenty Connect or for Transfer between devices.: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `017.png` large-text: Settings › Language and region
+  - Language and region: opened Language and region
+- `018.png` large-text: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `019.png` large-text: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+  - Region, As the phone: Australia: opened a list of 9 choices
+- `020.png` large-text: Settings › Language and region › Format
+  - Format: opened Format
+- `021.png` large-text: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `022.png` large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `023.png` large-text: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
+  - Currency, Region default: AUD: opened a list of 9 choices
+- `024.png` large-text: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `025.png` large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `026.png` large-text: Settings › Language and region › Format › Date format, Region default: 20/12/2026 (a list of 9)
+  - Date format, Region default: 20/12/2026: opened a list of 9 choices
+- `027.png` large-text: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `028.png` large-text: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `029.png` large-text: Settings › Help (over the page)
+  - Help: opened a dialog
+
+# Shard 3 of 3
+## large-text
+
+- `001.png` large-text: Join Plenty Connect
+- `002.png` large-text: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` large-text: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` large-text: main screen
+- `005.png` large-text: the Folders tab
+  - Folders tab: pictured
+- `006.png` large-text: the Tags tab
+  - Tags tab: pictured
+- `007.png` large-text: Settings
+  - (shard 3 of 3: walks Your data, Notes folder, Make it yours, Format, About of Settings' 16 rows)
+- `008.png` large-text: Settings › Your data
+  - Your data: opened Your data
+- `009.png` large-text: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
+  - Choose what to import: opened another app or Android's own screen
+- `010.png` large-text: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `011.png` large-text: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+  - Share: did nothing on screen
+- `012.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - Bring in notes: did nothing on screen
+- `013.png` large-text: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `014.png` large-text: Settings › Notes folder
+  - Notes folder: opened Notes folder
+  - Pick a folder: opened another app or Android's own screen
+- `015.png` large-text: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the New note widget: opened another app or Android's own screen
+  - Add the A note widget: opened another app or Android's own screen
+  - Add the Pinned notes widget: opened another app or Android's own screen
+  - Add the Quick Settings tile: did nothing on screen
+- `016.png` large-text: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `017.png` large-text: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+- `018.png` large-text: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `019.png` large-text: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `020.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched (no change shown), then back
+- `021.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `022.png` large-text: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `023.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `024.png` large-text: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `025.png` large-text: Settings › Format
+  - Format: opened Format
+- `026.png` large-text: Settings › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `027.png` large-text: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `028.png` large-text: Settings › Format › Currency, Region default: AUD (a list of 9)
+  - Currency, Region default: AUD: opened a list of 9 choices
+- `029.png` large-text: Settings › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `030.png` large-text: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `031.png` large-text: Settings › Format › Date format, Region default: 20/12/2026 (a list of 9)
+  - Date format, Region default: 20/12/2026: opened a list of 9 choices
+- `032.png` large-text: Settings › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `033.png` large-text: Settings › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `034.png` large-text: Settings › About
+  - About: opened About
+- `035.png` large-text: Settings › About › App version, 0.22.1 (over the page)
+  - App version, 0.22.1: changed the page
+- `036.png` large-text: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+
+# Coverage
+
+16 top-level Settings rows, walked by 3 shards:
+
+- Plenty Connect: shard 1
+- Other ways to sync: shard 2
+- Your data: shard 3
+- Backups: shard 1
+- Recycle bin: shard 2
+- Notes folder: shard 3
+- Templates: shard 1
+- Permissions: shard 2
+- Make it yours: shard 3
+- Accessibility: shard 1
+- Language and region: shard 2
+- Format: shard 3
+- Privacy and security: shard 1
+- Help: shard 2
+- About: shard 3
+- Plenty Software: shard 1

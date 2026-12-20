@@ -21,9 +21,12 @@ permissions:
   contents: write
 jobs:
   screens:
-    uses: plentysoftware/plenty-core/.github/workflows/app-screens.yml@73a20c8b566c671b1198a12eea6ed6a1f1440f2b
+    uses: plentysoftware/plenty-core/.github/workflows/app-screens.yml@db7e60e8796474a4bb9b63f5b788d63be6288989
     with:
       apps: '[{"name": "notes", "package": "org.plentysoftware.notes.debug"}]'
       before: bash tools/screens-before.sh "$PKG" tools/screens-seed.sh
       grant: POST_NOTIFICATIONS
+      # three emulators a screen, four for large text: each walk about a quarter of an hour
+      shards: 3
+      long-shards: 4
       result-name: ${{ github.ref_name == 'main' && 'screens' || format('screens-{0}', github.ref_name) }}

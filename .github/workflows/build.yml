@@ -16,6 +16,6 @@ permissions:
   contents: read
 jobs:
   build:
-    uses: plentysoftware/plenty-core/.github/workflows/app-build.yml@73a20c8b566c671b1198a12eea6ed6a1f1440f2b
+    uses: plentysoftware/plenty-core/.github/workflows/app-build.yml@db7e60e8796474a4bb9b63f5b788d63be6288989
     with:
       artifact: plenty-notes-debug

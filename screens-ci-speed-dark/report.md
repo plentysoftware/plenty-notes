@@ -40,6 +40,7 @@ None.
   - Templates: opened Templates
 - `017.png` dark: Settings › Templates › New template (over the page)
   - New template: opened a dialog
+  - (Accessibility did nothing: the list scrolled up, and it's tapped again)
 - `018.png` dark: Settings › Accessibility
   - Accessibility: opened Accessibility
 - `019.png` dark: Settings › Accessibility › Text size, Normal (over the page)
@@ -79,7 +80,6 @@ None.
   - Hide from screenshots: switched on, then back
 - `036.png` dark: Settings › Privacy and security › Close open locked notes (over the page)
   - Close open locked notes: changed the page
-  - (Plenty Software did nothing: the list scrolled up, and it's tapped again)
   - Plenty Software: opened another app or Android's own screen
 
 # Shard 2 of 3
@@ -175,7 +175,8 @@ None.
   - No password: opened another app or Android's own screen
 - `013.png` dark: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
-  - From a file: did nothing on screen
+  - (From a file did nothing: the list scrolled up, and it's tapped again)
+  - From a file: opened another app or Android's own screen
   - Bring in notes: opened another app or Android's own screen
 - `014.png` dark: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
@@ -204,35 +205,39 @@ None.
   - Style, Plenty: opened a dialog
 - `024.png` dark: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-  - Spacing, Normal: did nothing on screen
-- `025.png` dark: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - (Spacing, Normal did nothing: the list scrolled up, and it's tapped again)
+- `025.png` dark: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `026.png` dark: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `026.png` dark: Settings › Format
+- `027.png` dark: Settings › Format
   - Format: opened Format
-- `027.png` dark: Settings › Format › Units, Region default: Metric (over the page)
+- `028.png` dark: Settings › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `028.png` dark: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `029.png` dark: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `029.png` dark: Settings › Format › Currency, Region default: AUD (a list of 9)
+- `030.png` dark: Settings › Format › Currency, Region default: AUD (a list of 9)
   - Currency, Region default: AUD: opened a list of 9 choices
-- `030.png` dark: Settings › Format › Thousands marks, $1,234.00 (over the page)
+- `031.png` dark: Settings › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `031.png` dark: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `032.png` dark: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `032.png` dark: Settings › Format › Date format, Region default: 20/12/2026 (a list of 9)
+- `033.png` dark: Settings › Format › Date format, Region default: 20/12/2026 (a list of 9)
   - Date format, Region default: 20/12/2026: opened a list of 9 choices
-- `033.png` dark: Settings › Format › Time format, Region default: 12-hour (over the page)
+- `034.png` dark: Settings › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `034.png` dark: Settings › Format › First day of the week, Region default: Monday (over the page)
+- `035.png` dark: Settings › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `035.png` dark: Settings › About
+- `036.png` dark: Settings › About
   - About: opened About
-- `036.png` dark: Settings › About › App version, 0.22.1 (over the page)
+- `037.png` dark: Settings › About › App version, 0.22.1 (over the page)
   - App version, 0.22.1: changed the page
-- `037.png` dark: Settings › About › Core version, 0.33.0 (over the page)
+- `038.png` dark: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
+  - (What's new did nothing: the list scrolled up, and it's tapped again)
   - What's new: opened another app or Android's own screen
+  - (This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure. did nothing: the list scrolled up, and it's tapped again)
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
   - Privacy: opened another app or Android's own screen
 

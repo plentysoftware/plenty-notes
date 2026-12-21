@@ -1,9 +1,9 @@
 # household-household-connect-0350-release: failure
 
-- commit: 4c6c4dd91adeac38bea40ef966779c9acb334e9b
+- commit: 9dee13d7d11f812fc365ef9bc42b610ec5dd7640
 - ref: household-connect-0350
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50736085083
-- time: 2026-12-21T05:43:52Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50738849348
+- time: 2026-12-21T06:08:44Z
 
 ## Errors
 ```
@@ -21,9 +21,8 @@ Unable to strip the following libraries, packaging them as they are: libplenty_c
 > Task :shell:parseReleaseLocalResources
 > Task :app:checkReleaseDuplicateClasses
 > Task :app:generateReleaseResources
-> Task :app:packageReleaseResources
 > Task :shell:generateReleaseRFile
-> Task :app:processReleaseNavigationResources
+> Task :app:packageReleaseResources
 > Task :shell:compileReleaseKotlin NO-SOURCE
 
 > Task :shell:compileReleaseJavaWithJavac
@@ -32,16 +31,17 @@ Note: Recompile with -Xlint:deprecation for details.
 
 > Task :shell:mergeReleaseGeneratedProguardFiles
 > Task :shell:exportReleaseConsumerProguardFiles
+> Task :app:processReleaseNavigationResources
 > Task :app:parseReleaseLocalResources
-> Task :app:generateReleaseRFile
 > Task :shell:bundleLibCompileToJarRelease
 > Task :app:javaPreCompileRelease
+> Task :app:generateReleaseRFile
 > Task :app:compileReleaseKotlin NO-SOURCE
 > Task :app:compileReleaseJavaWithJavac
 > Task :shell:prepareReleaseArtProfile
 > Task :app:mergeReleaseArtProfile
-> Task :app:mapReleaseSourceSetPaths
 > Task :shell:writeReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
 > Task :app:checkReleaseAarMetadata
 > Task :app:compileReleaseNavigationResources
 > Task :app:createReleaseCompatibleScreenManifests
@@ -49,15 +49,12 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :shell:extractDeepLinksRelease
 > Task :app:mergeReleaseResources
 > Task :shell:mapReleaseSourceSetPaths
-> Task :shell:compileReleaseLibraryResources
-> Task :shell:bundleLibRuntimeToJarRelease
-> Task :app:extractProguardFiles
 
 > Task :shell:processReleaseManifest
 /home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/app/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:135:9-136:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:135 to replace other declarations but no other declaration present
 
-> Task :app:compressReleaseJavaRes NO-SOURCE
+> Task :shell:compileReleaseLibraryResources
 
 > Task :app:processReleaseMainManifest
 /home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/app/android/app/src/main/AndroidManifest.xml:7:86-119 Warning:
@@ -65,8 +62,11 @@ Note: Recompile with -Xlint:deprecation for details.
 The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
 
 > Task :app:processReleaseManifest
-> Task :shell:compressReleaseJavaRes NO-SOURCE
 > Task :app:processReleaseManifestForPackage
+> Task :shell:bundleLibRuntimeToJarRelease
+> Task :app:extractProguardFiles
+> Task :app:compressReleaseJavaRes NO-SOURCE
+> Task :shell:compressReleaseJavaRes NO-SOURCE
 > Task :app:mergeReleaseJavaResource
 > Task :app:mergeReleaseStartupProfile
 > Task :app:generateReleaseAssets UP-TO-DATE
@@ -117,7 +117,7 @@ There are no .so files available to package in the APK for arm64-v8a.
 
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797831766947.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797833237922.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/app/android/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 1s
+BUILD SUCCESSFUL in 1m 20s
 83 actionable tasks: 83 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```

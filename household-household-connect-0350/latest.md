@@ -1,9 +1,9 @@
 # household-household-connect-0350: failure
 
-- commit: 4c6c4dd91adeac38bea40ef966779c9acb334e9b
+- commit: 9dee13d7d11f812fc365ef9bc42b610ec5dd7640
 - ref: household-connect-0350
-- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50736085083
-- time: 2026-12-21T05:45:01Z
+- run: https://github.com/plentysoftware/plenty-notes/actions/runs/50738849348
+- time: 2026-12-21T06:08:06Z
 
 ## Errors
 ```
@@ -15,7 +15,7 @@
    Compiling plenty-shell v0.34.0 (/home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/app/plenty-core/crates/plenty-shell)
    Compiling slint v1.20.0 (/home/runner/work/plenty-notes/plenty-notes/.household/slint/api/rs/slint)
    Compiling connect-api v0.35.0 (/home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/app/crates/api)
-    Finished `release` profile [optimized] target(s) in 4m 32s
+    Finished `release` profile [optimized] target(s) in 5m 01s
      Copying libraries to /home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/app/crates/app/jniLibs
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -62,11 +62,11 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
 > Task :app:compileDebugNavigationResources
-> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
-> Task :app:mergeDebugResources
+> Task :app:mergeLibDexDebug
 > Task :shell:mapDebugSourceSetPaths
 > Task :shell:compileDebugLibraryResources
 
@@ -117,7 +117,7 @@ There are no .so files available to package in the APK for arm64-v8a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797831859665.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797833236834.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-notes/plenty-notes/.household/plenty-connect/app/android/build/reports/problems/problems-report.html
 
@@ -127,7 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 40s
+BUILD SUCCESSFUL in 44s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```

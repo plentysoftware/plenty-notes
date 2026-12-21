@@ -16,12 +16,13 @@ permissions:
   contents: write
 jobs:
   household:
-    uses: plentysoftware/plenty-apps/.github/workflows/household.yml@main
+    uses: plentysoftware/plenty-apps/.github/workflows/household.yml@household-rust-connect
     with:
       build: '-p android :app:checkDebug'
       apk: 'android/app/build/outputs/apk/debug'
       release-build: '-p android :app:checkRelease'
       release-apk: 'android/app/build/outputs/apk/release'
       dir: '.'
+      connect-ref: connect-0350-app
       shared: 'plenty-apps'
       name: ${{ github.ref_name == 'main' && 'household' || format('household-{0}', github.ref_name) }}

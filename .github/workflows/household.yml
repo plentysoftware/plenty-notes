@@ -24,5 +24,6 @@ jobs:
       release-apk: 'android/app/build/outputs/apk/release'
       dir: '.'
       connect-ref: connect-0350-app
+      tools-ref: household-rust-connect
       shared: 'plenty-apps'
       name: ${{ github.ref_name == 'main' && 'household' || format('household-{0}', github.ref_name) }}
